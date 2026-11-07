@@ -1,0 +1,447 @@
+{
+  "id": "proto",
+  "version": "0.1.0",
+  "look": "cutout",
+  "seed": 0,
+  "description": "Parametric prototype rig: one drawing module, characters are parameter dicts (body, build, hair, hairStyle, skin, top, pants, shoe, outfit, eyes, hands, height). All lengths in head units (1 head = 64 px = 0.25 m; see video/world.json). Hand = 0.75 head by construction.",
+  "module": {
+    "file": "art/proto_cut.js",
+    "registers": {
+      "rig": "HF.RIGS.proto",
+      "data": "HF.RIG.proto",
+      "expressions": "HF.EXPR",
+      "poses": "HF.POSES",
+      "characters": "HF.CHARS",
+      "helpers": "HF.PROTO",
+      "looks": "HF.LOOKS"
+    },
+    "purity": "pure function of (st, ch); no randomness",
+    "also": [
+      "art/looks/paper.js",
+      "art/looks/vadik.js",
+      "art/looks/mihalych.js",
+      "art/looks/mama.js",
+      "art/looks/hooded.js",
+      "art/looks/monster.js"
+    ]
+  },
+  "space": {
+    "origin": "neck base",
+    "y_axis": "down",
+    "units": "px",
+    "head_px": 64,
+    "floor_y": "computed per body and pose: HF.PROTO.geometry(ch,pose).A.floor_y (adult_m standing 376)"
+  },
+  "dim": {
+    "head": 64,
+    "neck_gap": 8,
+    "crown_to_neck_base": 72
+  },
+  "units": {
+    "head_m": 0.25,
+    "bodies_heads": {
+      "adult_m": 7.0,
+      "adult_f": 6.75,
+      "elder": 6.5,
+      "child": 5.0
+    },
+    "hand_heads": 0.75,
+    "split_of_neck_to_floor": {
+      "torso": 0.409,
+      "thigh": 0.281,
+      "shin": 0.26,
+      "ankle": 0.05
+    },
+    "arm_of_neck_to_floor": {
+      "upper": 0.22,
+      "fore": 0.186
+    }
+  },
+  "anchors": [
+    "head_top",
+    "neck",
+    "pelvis",
+    "sh_L",
+    "sh_R",
+    "el_L",
+    "el_R",
+    "wr_L",
+    "wr_R",
+    "hip_L",
+    "hip_R",
+    "kn_L",
+    "kn_R",
+    "an_L",
+    "an_R",
+    "ft_L",
+    "ft_R"
+  ],
+  "palette": {
+    "skin": "#e2bd98",
+    "hair": "#5a3d2a",
+    "top": "#8d9299",
+    "pants": "#4a5160",
+    "shoe": "#2b2b33",
+    "eye": "#2a2230",
+    "lip": "#b8665a"
+  },
+  "parts": [
+    {
+      "name": "hair_back",
+      "draw": "Pt.hair_back"
+    },
+    {
+      "name": "legs",
+      "draw": "Pt.legs"
+    },
+    {
+      "name": "torso",
+      "draw": "Pt.torso"
+    },
+    {
+      "name": "neck",
+      "draw": "Pt.neck"
+    },
+    {
+      "name": "head",
+      "draw": "Pt.head"
+    },
+    {
+      "name": "arms",
+      "draw": "Pt.arms"
+    },
+    {
+      "name": "hand",
+      "draw": "Pt.hand"
+    }
+  ],
+  "pivots": {
+    "root": {
+      "at": "floor between feet"
+    },
+    "neck": {
+      "at": [
+        0,
+        0
+      ],
+      "note": "origin"
+    },
+    "pelvis": {
+      "at": "anchor pelvis",
+      "parent": "neck"
+    },
+    "shoulder_L_R": {
+      "at": "anchors sh_L/sh_R"
+    },
+    "elbow_L_R": {
+      "at": "IK"
+    },
+    "wrist_L_R": {
+      "at": "pose target h (heads from neck base)"
+    },
+    "hip_L_R": {
+      "at": "anchors hip_L/hip_R"
+    },
+    "knee_L_R": {
+      "at": "IK"
+    },
+    "ankle_L_R": {
+      "at": "IK"
+    }
+  },
+  "expressions": {
+    "neutral": {},
+    "glad": {},
+    "worried": {},
+    "angry": {},
+    "sad": {},
+    "surprised": {},
+    "afraid": {},
+    "wince": {}
+  },
+  "poses": [
+    "stand",
+    "sit",
+    "arm_raised",
+    "hands_on_hips",
+    "arms_crossed",
+    "shrug",
+    "point",
+    "phone_ear",
+    "cover_face",
+    "flinch",
+    "reach_side",
+    "slump_sit"
+  ],
+  "pose_keys": [
+    "lean",
+    "sh",
+    "head{tilt,yaw,dx,dy}",
+    "L/R{h:[x,y] in heads from the neck base, bend:0|1|-1, hand:kind, rot, abs}",
+    "legs{mode:stand|sit,spread}"
+  ],
+  "parameters": {
+    "body": {
+      "values": [
+        "adult_m",
+        "adult_f",
+        "elder",
+        "child"
+      ]
+    },
+    "build": {
+      "values": [
+        "slim",
+        "average",
+        "broad"
+      ]
+    },
+    "hairStyle": {
+      "values": [
+        "bald",
+        "bob",
+        "buzz",
+        "long",
+        "ponytail",
+        "scarf",
+        "short",
+        "sides",
+        "spiky"
+      ]
+    },
+    "outfit": {
+      "values": [
+        "tee",
+        "dress",
+        "coat"
+      ]
+    },
+    "eyes": {
+      "values": [
+        "dots",
+        "pits",
+        "pupils"
+      ]
+    },
+    "hands": {
+      "values": [
+        "mitten",
+        "fingers"
+      ]
+    },
+    "height": {
+      "default": 1,
+      "note": "uniform scale of the whole figure, applied last"
+    },
+    "colours": [
+      "skin",
+      "hair",
+      "top",
+      "pants",
+      "shoe",
+      "eye",
+      "lip"
+    ],
+    "style": {
+      "values": [
+        "real",
+        "serious",
+        "stylized",
+        "cute"
+      ]
+    },
+    "accent": {
+      "type": "colour",
+      "note": "one saturated accent: tie, scarf, lanyard"
+    },
+    "face": {
+      "values": [
+        "oval",
+        "round",
+        "square"
+      ]
+    },
+    "brows": {
+      "values": [
+        "wedge",
+        "bushy",
+        "none"
+      ]
+    },
+    "nose": {
+      "values": [
+        "ball",
+        "button",
+        "long",
+        "none"
+      ]
+    },
+    "glasses": {
+      "values": [
+        "none",
+        "round",
+        "square",
+        "sun"
+      ]
+    },
+    "beard": {
+      "values": [
+        "none",
+        "mustache",
+        "goatee"
+      ]
+    },
+    "neckline": {
+      "values": [
+        "crew",
+        "v",
+        "scoop",
+        "collar",
+        "turtle"
+      ]
+    },
+    "acc": {
+      "values": [
+        "none",
+        "scarf",
+        "lanyard"
+      ]
+    },
+    "cheeks": {
+      "type": "bool"
+    },
+    "hood": {
+      "type": "bool",
+      "note": "hooded head; draw state reveal 0..1 controls how much of the face is lit"
+    },
+    "hoodC": {
+      "type": "colour"
+    },
+    "asym": {
+      "type": "0..1",
+      "note": "3 degree lean, 4 degree head tilt, small head offset; breaks the symmetric mannequin look"
+    },
+    "tatter": {
+      "type": "0..1",
+      "note": "coat hem roughness"
+    },
+    "flare": {
+      "type": "0..1",
+      "note": "coat hem widening, lab-coat A-line"
+    },
+    "beardC": {
+      "type": "colour",
+      "note": "beard/mustache colour override (grey on dark hair)"
+    },
+    "ears": {
+      "type": "number",
+      "note": "ear scale, 1 default"
+    },
+    "glassT": {
+      "type": "number",
+      "note": "frame thickness scale"
+    },
+    "spike": {
+      "type": "number",
+      "note": "spiky hair height scale"
+    },
+    "lapel": {
+      "type": "flag",
+      "note": "bool, coat lapels"
+    },
+    "pocket": {
+      "type": "flag",
+      "note": "coat breast pocket: true|tubes"
+    },
+    "cig": {
+      "type": "flag",
+      "note": "bool, cigarette behind ear"
+    },
+    "look": {
+      "values": [
+        "paper",
+        "vadik",
+        "mihalych",
+        "mama",
+        "hooded",
+        "monster"
+      ],
+      "note": "which look (set of part renderers) draws the character; the core skeleton is the same for all"
+    },
+    "pal": {
+      "type": "object",
+      "note": "look-specific palette overrides (vadik look)"
+    },
+    "v": {
+      "type": "object",
+      "note": "look-specific head variants (vadik look)"
+    },
+    "prop": {
+      "type": "object",
+      "note": "proportion overrides merged over the style tier (sk, lw, handk, eyeK, headW, heads{}) so a look can fit its own body"
+    },
+    "glove": {
+      "type": "colour",
+      "note": "hooded look: hand colour; default is the coat colour lightened 50%"
+    },
+    "mon": {
+      "type": "object",
+      "note": "monster look feature slots: horns 0..1, fangs bool, eyes n extra, claws bool, spots colour, brow bool"
+    },
+    "horn": {
+      "type": "colour"
+    },
+    "claw": {
+      "type": "colour"
+    }
+  },
+  "requires": {
+    "engine_api": 1,
+    "engine_verbs": [
+      "pose",
+      "express"
+    ],
+    "engine_globals": [],
+    "draw_state": [
+      "uid",
+      "pose",
+      "expr"
+    ]
+  },
+  "draw_order": [
+    "hair back",
+    "legs",
+    "torso (rotated by lean about the pelvis)",
+    "neck",
+    "head",
+    "arms+hands",
+    "one flat offset shadow under the whole figure"
+  ],
+  "known_weaknesses": [
+    "no yaw beyond a small feature shift; no back or profile view",
+    "no gaze wiring: expression gx/gy only",
+    "front view only: elbows cannot come toward the camera, so a hand at the face with elbows low is out of reach (cover_face keeps elbows out)",
+    "sit poses have no chair",
+    "grip fingers barely show without a prop (rail, cup are set pieces)",
+    "sleeves and skirt are simple shapes; elder stoop skews a coat hem"
+  ],
+  "hand_kinds": {
+    "open": "relaxed; style from ch.hands (mitten|fingers)",
+    "flat": "palm shown, fingers together, thumb spread",
+    "fist": "closed",
+    "point": "index finger out",
+    "grip": "wrapped round a rod or cup",
+    "phone": "holds an upright phone"
+  },
+  "looks": {
+    "contract": "HF.LOOKS.<name>={parts:{hair_back,legs,torso,neck,head,arms},handKind,hand,expr?}; core owns skeleton, IK, poses, expression channels, draw order; a look owns appearance only and may ignore any character parameter; optional whole(G,ch,st) lets a look draw the entire figure itself",
+    "registered": [
+      "paper",
+      "vadik",
+      "mihalych",
+      "mama",
+      "hooded",
+      "monster"
+    ]
+  }
+}

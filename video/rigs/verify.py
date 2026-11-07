@@ -56,6 +56,10 @@ def static_check(rig_dir: Path, manifest: dict) -> list[str]:
     if not module.is_file():
         return [f"module missing: {module.name}"]
     src = module.read_text(encoding="utf-8")
+    for extra in manifest["module"].get("also", []):  # look files that register more parts of the same rig
+        if not (rig_dir / extra).is_file():
+            return [f"module file missing: {extra}"]
+        src += "\n" + (rig_dir / extra).read_text(encoding="utf-8")
     errors += [
         f"part {p['name']!r}: {p['draw']} not defined in module"
         for p in manifest["parts"]

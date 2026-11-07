@@ -1,0 +1,20 @@
+{
+ "id": "proto",
+ "version": "0.1.0",
+ "algorithm": "sha256-tree-v1",
+ "sha256": "bcf180fb1a3ddc87384038ead6fff6cfb08743863582c772d53368070e4c906f",
+ "files": {
+  "RIG.md": "88bdfd0642697ad6c91de05b3df0840e69801e8c960001ed695fbccf7ebf9eae",
+  "art/looks/hooded.js": "af8fbcd974cebe4e88ed40185c3f6ad819b3fe8a4da3aa3ba225eb5e1d96c372",
+  "art/looks/mama.js": "add41ee643e500310599a877b82ce13373eb10b770cc8de6ef9fa2ff9b65be70",
+  "art/looks/mihalych.js": "41a184c901e217a0695e24187c92771ee333ac0204c244d11f41f9542b6bf7ed",
+  "art/looks/monster.js": "a9b500b1b10d2c2f49a33411ed379c06d1672cc3474a4e81eb0ead361b32396a",
+  "art/looks/paper.js": "e06ffd179769b09c9f25408e42459fa6af7bd6827986b7d26d53f95693e72b80",
+  "art/looks/vadik.js": "aba74ca99366eda5076af79a0df0dc96f651b9448eda9568d4a3f1d1d791c8eb",
+  "art/proto_cut.js": "760154c958b289d24abf4a786e3e245f8b837cab60a1c3c1e71e37b81e58d209",
+  "golden/harness/load.mjs": "ff032883eb36612fa6542fc37f7f803077586aca8f8bde3a37cc38bc0eb267d0",
+  "golden/harness/sheet.mjs": "829ccbd8250bc5635d61112b69afdd4c85945aecc44ff3e470deb0d7616f129f",
+  "rig.json": "c680f0c52be3646485461592cfd175ae73af8af32d0ffe603d1a7cb452e11a18",
+  "variants/variants.json": "9e3eccbae28d9782497af045809e19114a4b02610f3fab650d126428ec20ccac"
+ }
+}
