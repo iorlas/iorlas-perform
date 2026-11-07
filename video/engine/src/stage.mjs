@@ -32,6 +32,7 @@ export function enrichActors(shots, facts) {
     if (!f) throw new Error(`actor ${a.id}: rig ${a.rig} not verified`);
     if (!a.kind) a.kind = f.manifest.body_type === "object" ? "object" : "character";
     a.art = f.manifest.module.file;
+    a.also = f.manifest.module.also || []; // extra files loaded after the module, in order (proto looks)
   }
   return shots;
 }
