@@ -1,0 +1,125 @@
+{
+  "schema": "world-scale/1",
+  "note": "One unit chain for every film: head unit (rigs) -> metres (sets, props) -> frame fraction (shots). Edit numbers here, nowhere else.",
+  "head_m": 0.25,
+  "bodies": {
+    "adult_m": {
+      "heads": 7.0
+    },
+    "adult_f": {
+      "heads": 6.75
+    },
+    "elder": {
+      "heads": 6.5,
+      "note": "effective height: stoop + neck forward, not a shorter skeleton"
+    },
+    "child": {
+      "heads": 5.0,
+      "note": "age 7-10; 4.5 reads as a toddler"
+    }
+  },
+  "hand": {
+    "length_heads": 0.75,
+    "palm_length_heads": 0.4,
+    "palm_width_heads": 0.34,
+    "finger_length_heads": 0.35,
+    "wrist_ratio_max": 1.3
+  },
+  "objects_m": {
+    "door": {
+      "h": 2.0,
+      "w": 0.9
+    },
+    "ceiling": {
+      "h": 2.7
+    },
+    "table": {
+      "h": 0.75
+    },
+    "counter": {
+      "h": 0.9
+    },
+    "island": {
+      "h": 0.9
+    },
+    "seat": {
+      "h": 0.45
+    },
+    "bed": {
+      "h": 0.55
+    },
+    "sill": {
+      "h": 0.9
+    },
+    "window_top": {
+      "h": 2.1
+    },
+    "fridge": {
+      "h": 1.8
+    },
+    "printer": {
+      "h": 0.4
+    },
+    "candle": {
+      "h": 0.2
+    },
+    "phone": {
+      "h": 0.15,
+      "w": 0.07
+    },
+    "cup": {
+      "h": 0.1
+    },
+    "stair_riser": {
+      "h": 0.17
+    },
+    "lamp_post": {
+      "h": 4.0
+    },
+    "bus": {
+      "h": 3.0
+    },
+    "car": {
+      "h": 1.5
+    }
+  },
+  "audit_tolerance": 0.15,
+  "layers": {
+    "sky": 0.0,
+    "back": 0.6,
+    "bg": 0.9,
+    "mid": 0.95,
+    "cast": 1.0,
+    "mid_front": 1.05,
+    "fg": 1.15
+  },
+  "eye_line_m": 1.6,
+  "shots": {
+    "extreme_wide": {
+      "head_frac": 0.05,
+      "note": "head <= 1/20 of frame height; body <= 1/3"
+    },
+    "wide": {
+      "head_frac": 0.083,
+      "note": "feet in frame"
+    },
+    "medium": {
+      "head_frac": 0.2,
+      "note": "waist up"
+    },
+    "medium_close": {
+      "head_frac": 0.333,
+      "note": "chest up"
+    },
+    "close": {
+      "head_frac": 0.5,
+      "note": "one subject"
+    },
+    "extreme_close": {
+      "eyes_band_frac": 0.25
+    },
+    "insert": {
+      "object_width_frac": 0.6
+    }
+  }
+}

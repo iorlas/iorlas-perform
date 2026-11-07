@@ -1,4 +1,6 @@
 {
+ "m_px": 240.6,
+ "m_px_source": "median of cast slots (worldscale.py scale)",
  "set": "setA_kitchen",
  "version": "0.1.0",
  "look": "Вырезка (flat cut paper)",

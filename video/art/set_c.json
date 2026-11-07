@@ -1,4 +1,6 @@
 {
+ "m_px": 232.3,
+ "m_px_source": "median of cast slots (worldscale.py scale)",
  "set": "setC_meeting",
  "version": "0.4.0",
  "look": "Вырезка (flat cut paper)",

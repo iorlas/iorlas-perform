@@ -1,4 +1,6 @@
 {
+ "m_px": 240.8,
+ "m_px_source": "median of cast slots (worldscale.py scale)",
  "set": "setE_marshrutka",
  "version": "0.2.0",
  "look": "Вырезка (flat cut paper)",
