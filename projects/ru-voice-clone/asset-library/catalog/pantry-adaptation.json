@@ -1,0 +1,44 @@
+{
+  "source_asset": "ithappy.Interior_Realistic.cupboard_006",
+  "source_sha256": "a4e68696263b003848fcda203f2a7d471aa8d3ddac41f55f9c83c40487ca25b7",
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/pantry-door-v1-pbr.glb",
+  "glb_sha256": "49d4d38a11e3884a167e4f417aca37cee6eabe6907fbcc714f27fdb49c71c74c",
+  "dimensions_m": [
+    0.5491204038262367,
+    2.1018802285543643,
+    0.5952466875314713
+  ],
+  "grip_anchor_m": [
+    -0.2146410159766674,
+    1.1421341657987796,
+    0.29300203174352646
+  ],
+  "hinge_node": "DoorHinge",
+  "grip_node": "GripTarget",
+  "adaptation": "Original single door and handle articulated on their right hinge; original two lower drawers retained; solid source front hollowed into a framed compartment; two interior timber shelves added; uniform scale 0.75",
+  "surfaces": {
+    "lower_shelf": {
+      "origin_m": [
+        0,
+        0.7582631707540712,
+        -0.0225
+      ],
+      "size_m": [
+        0.5025,
+        0.4875
+      ]
+    },
+    "upper_shelf": {
+      "origin_m": [
+        0,
+        1.3957631707540714,
+        -0.0225
+      ],
+      "size_m": [
+        0.5025,
+        0.4875
+      ]
+    }
+  },
+  "material_policy": "diffuse-nonmetal-v1"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "film.timber-floor.v1",
+  "kind": "floor",
+  "name": "Aged dark timber plank floor",
+  "aliases": [
+    "floor",
+    "aged dark timber plank floor",
+    "timber-floor"
+  ],
+  "features": [
+    "timber",
+    "planks"
+  ],
+  "appearance": {
+    "description": "Aged dark timber plank floor",
+    "analogy": "Real timber plank texture at its source scale, tiled and trimmed to an 8\u00d76m room",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    8.0,
+    1.6659553239151137e-06,
+    6.0
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/timber-floor-v1-pbr.glb",
+  "glb_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 2,
+      "columns": 5,
+      "page": "pages/035.png",
+      "row": 3,
+      "rows": 4
+    },
+    "notes": "Four original 4m timber tiles joined and trimmed to 8\u00d76m; UV scale retained, not stretched",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+    "source_asset": "ithappy.Interior_Realistic.floor_002",
+    "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": [
+    "y"
+  ]
+}

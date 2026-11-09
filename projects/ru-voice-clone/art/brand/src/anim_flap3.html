@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var START=['Д','Ж','У','Н','',''], MID=['М','И','Д','Л','',''], FIN='СЕНЬОР', RND='ЕОАРСКМТ', V='ВАДИК', FD=0.09;
+var T_STUCK=1.15,T_KICK=2.0;
+function tries(t){var T=[[1.15,0.2,0.42],[1.5,0.2,0.5],[1.8,0.14,0.34]];for(var k=0;k<T.length;k++){var u=(t-T[k][0])/T[k][1];if(u>=0&&u<1)return T[k][2]*Math.sin(Math.PI*u)}return 0}
+function flips(i){var a=[],t2=0.5+0.06*i;
+  if(i<5){a.push({t:t2,to:RND[(i*3)%8]});a.push({t:t2+0.11,to:FIN[i]})}
+  return a}
+function vflips(j){var t=2.35+0.07*j;return [{t:t,to:RND[(j*5+1)%8]},{t:t+0.11,to:V[j]}]}
+function state(list,start,t){var cur=start,old=start,nw=start,p=0;
+  for(var k=0;k<list.length;k++){var f=list[k];
+    if(t>=f.t+FD){cur=f.to;old=f.to;nw=f.to;p=0}
+    else if(t>=f.t){old=cur;nw=f.to;p=(t-f.t)/FD;break}}
+  return {old:old,nw:nw,p:p}}
+function cell(x,y,w,h,old,nw,p,sz,fc,fc2){
+  var half=h/2,top=function(l,sy){return '<g transform="translate(0,'+half+') scale(1,'+sy+') translate(0,'+(-half)+')"><g clip-path="url(#ct'+w+')">'+RR(0,0,w,h,16,fc)+T(l,w/2,h*0.72,sz,P.ink)+'</g></g>'};
+  var bot=function(l,sy){return '<g transform="translate(0,'+half+') scale(1,'+sy+') translate(0,'+(-half)+')"><g clip-path="url(#cb'+w+')">'+RR(0,0,w,h,16,fc2)+T(l,w/2,h*0.72,sz,P.ink)+'</g></g>'};
+  var s='<g transform="translate('+x+','+y+')"><g transform="translate(7,8)">'+RR(0,0,w,h,16,P.ink)+'</g>';
+  s+=top(p>0?nw:old,1)+bot(p<1?old:nw,1);
+  if(p>0&&p<0.5)s+=top(old,Math.max(0.001,1-2*p));
+  if(p>=0.5&&p<1)s+=bot(nw,Math.max(0.001,2*p-1));
+  return s+'</g>'}
+function frame(t){
+  var defs='';[135,170].forEach(function(w){var hh=w==135?100:115;defs+='<clipPath id="ct'+w+'"><rect x="0" y="0" width="'+w+'" height="'+hh+'"/></clipPath><clipPath id="cb'+w+'"><rect x="0" y="'+hh+'" width="'+w+'" height="'+hh+'"/></clipPath>'});
+  var u=t-T_KICK,kick=0,krot=0; if(u>0){kick=-12*Math.exp(-u*13)*Math.cos(u*34);krot=1.1*Math.exp(-u*9)*Math.sin(u*28)}
+  var b='';
+  for(var i=0;i<6;i++){var st;
+    if(i<5)st=state(flips(i),START[i],t);
+    else{
+      if(t<T_STUCK)st={old:'',nw:'',p:0};
+      else if(t<T_KICK)st={old:'',nw:'Р',p:tries(t)};
+      else st={old:'',nw:'Р',p:clamp(0.3+(t-T_KICK)/0.07*0.7,0,1)};
+      if(t>=T_KICK+0.07)st={old:'Р',nw:'Р',p:0}}
+    var sw=t>T_KICK+0.03*i?-8*Math.exp(-(t-T_KICK-0.03*i)*14)*Math.sin((t-T_KICK-0.03*i)*30):0;
+    b+=cell(197+i*150,110+sw,135,200,st.old,st.nw,st.p,150,P.cream,P.creamD)}
+  for(var j=0;j<5;j++){var sw2=t>T_KICK+0.05+0.03*j?-5*Math.exp(-(t-T_KICK-0.05-0.03*j)*14)*Math.sin((t-T_KICK-0.05-0.03*j)*30):0;b+=cell(175+j*190,380+sw2,170,230,V[j],V[j],0,190,P.cream,P.creamD)}
+  return SVG(P.night,'<g transform="translate(0,'+kick+') rotate('+krot+' 640 360)">'+b+'</g>',defs)}
+window.frame=frame;window.__ok=1;
+</script>

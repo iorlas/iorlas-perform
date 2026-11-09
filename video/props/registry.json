@@ -1,0 +1,1025 @@
+{
+  "schema": "prop-registry/1",
+  "units": "metres",
+  "props": {
+    "phone": {
+      "size_m": [
+        0.07,
+        0.15
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ],
+        "screen": [
+          0.5,
+          0.42
+        ]
+      },
+      "states": [
+        "idle",
+        "lit",
+        "lifted"
+      ],
+      "initial": "idle",
+      "sprites": {
+        "idle": "sprites/phone_idle.svg",
+        "lit": "sprites/phone_lit.svg",
+        "lifted": "sprites/phone_lifted.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "screen_box": [
+        13,
+        9,
+        74,
+        73
+      ]
+    },
+    "door": {
+      "size_m": [
+        0.9,
+        2
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "hinge": [
+          0.04,
+          0.5
+        ],
+        "handle": [
+          0.85,
+          0.52
+        ]
+      },
+      "states": [
+        "shut",
+        "open"
+      ],
+      "initial": "shut",
+      "sprites": {
+        "shut": "sprites/door_shut.svg",
+        "open": "sprites/door_open.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "state_anchors": {
+        "open": {
+          "handle": [
+            0.25,
+            0.52
+          ]
+        }
+      }
+    },
+    "mug": {
+      "size_m": [
+        0.12,
+        0.1
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "full",
+        "empty"
+      ],
+      "initial": "full",
+      "sprites": {
+        "full": "sprites/mug_full.svg",
+        "empty": "sprites/mug_empty.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "plate": {
+      "size_m": [
+        0.24,
+        0.04
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.15,
+          0.7
+        ]
+      },
+      "states": [
+        "empty",
+        "full"
+      ],
+      "initial": "empty",
+      "sprites": {
+        "empty": "sprites/plate_empty.svg",
+        "full": "sprites/plate_full.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "chair": {
+      "size_m": [
+        0.46,
+        0.88
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "seat": [
+          0.5,
+          0.48863636363636365
+        ]
+      },
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "initial": "empty",
+      "sprites": {
+        "empty": "sprites/chair_empty.svg",
+        "occupied": "sprites/chair_occupied.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "seat_m": 0.45
+    },
+    "table": {
+      "size_m": [
+        1.2,
+        0.75
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "clear",
+        "set"
+      ],
+      "initial": "clear",
+      "sprites": {
+        "clear": "sprites/table_clear.svg",
+        "set": "sprites/table_set.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "paper": {
+      "size_m": [
+        0.21,
+        0.297
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "blank",
+        "printed"
+      ],
+      "initial": "blank",
+      "sprites": {
+        "blank": "sprites/paper_blank.svg",
+        "printed": "sprites/paper_printed.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "folder": {
+      "size_m": [
+        0.24,
+        0.32
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "closed",
+        "open"
+      ],
+      "initial": "closed",
+      "sprites": {
+        "closed": "sprites/folder_closed.svg",
+        "open": "sprites/folder_open.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "bag": {
+      "size_m": [
+        0.36,
+        0.4
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "grip": [
+          0.5,
+          0.12
+        ]
+      },
+      "states": [
+        "closed",
+        "open"
+      ],
+      "initial": "closed",
+      "sprites": {
+        "closed": "sprites/bag_closed.svg",
+        "open": "sprites/bag_open.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "parcel": {
+      "size_m": [
+        0.35,
+        0.25
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "sealed",
+        "open"
+      ],
+      "initial": "sealed",
+      "sprites": {
+        "sealed": "sprites/parcel_sealed.svg",
+        "open": "sprites/parcel_open.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "window": {
+      "size_m": [
+        0.95,
+        1.2
+      ],
+      "anchor": "wall",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "closed",
+        "open"
+      ],
+      "initial": "closed",
+      "sprites": {
+        "closed": "sprites/window_closed.svg",
+        "open": "sprites/window_open.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "mount_m": 0.9
+    },
+    "lamp": {
+      "size_m": [
+        0.28,
+        0.5
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.65
+        ],
+        "bulb": [
+          0.5,
+          0.42
+        ]
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "initial": "off",
+      "sprites": {
+        "off": "sprites/lamp_off.svg",
+        "on": "sprites/lamp_on.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "candle": {
+      "size_m": [
+        0.07,
+        0.2
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.72
+        ],
+        "flame": [
+          0.5,
+          0.12
+        ]
+      },
+      "states": [
+        "unlit",
+        "lit"
+      ],
+      "initial": "unlit",
+      "sprites": {
+        "unlit": "sprites/candle_unlit.svg",
+        "lit": "sprites/candle_lit.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "clock": {
+      "size_m": [
+        0.28,
+        0.28
+      ],
+      "anchor": "wall",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "running",
+        "stopped"
+      ],
+      "initial": "running",
+      "sprites": {
+        "running": "sprites/clock_running.svg",
+        "stopped": "sprites/clock_stopped.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "mount_m": 1.4,
+      "clock": "12:00"
+    },
+    "tv": {
+      "size_m": [
+        0.96,
+        0.58
+      ],
+      "anchor": "wall",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "screen": [
+          0.5,
+          0.42
+        ]
+      },
+      "states": [
+        "off",
+        "on"
+      ],
+      "initial": "off",
+      "sprites": {
+        "off": "sprites/tv_off.svg",
+        "on": "sprites/tv_on.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "mount_m": 1.4,
+      "screen_box": [
+        5,
+        6,
+        90,
+        77
+      ]
+    },
+    "bin": {
+      "size_m": [
+        0.3,
+        0.45
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "empty",
+        "full"
+      ],
+      "initial": "empty",
+      "sprites": {
+        "empty": "sprites/bin_empty.svg",
+        "full": "sprites/bin_full.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "printer": {
+      "size_m": [
+        0.45,
+        0.4
+      ],
+      "anchor": "table",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "idle",
+        "printing",
+        "error"
+      ],
+      "initial": "idle",
+      "sprites": {
+        "idle": "sprites/printer_idle.svg",
+        "printing": "sprites/printer_printing.svg",
+        "error": "sprites/printer_error.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "bed": {
+      "size_m": [
+        2,
+        0.55
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "made",
+        "unmade"
+      ],
+      "initial": "made",
+      "sprites": {
+        "made": "sprites/bed_made.svg",
+        "unmade": "sprites/bed_unmade.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "sofa": {
+      "size_m": [
+        1.9,
+        0.9
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "seat": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "initial": "empty",
+      "sprites": {
+        "empty": "sprites/sofa_empty.svg",
+        "occupied": "sprites/sofa_occupied.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "seat_m": 0.45
+    },
+    "car": {
+      "size_m": [
+        4.2,
+        1.5
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "parked",
+        "moving"
+      ],
+      "initial": "parked",
+      "sprites": {
+        "parked": "sprites/car_parked.svg",
+        "moving": "sprites/car_moving.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "bus": {
+      "size_m": [
+        8,
+        3
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "parked",
+        "moving"
+      ],
+      "initial": "parked",
+      "sprites": {
+        "parked": "sprites/bus_parked.svg",
+        "moving": "sprites/bus_moving.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "bench": {
+      "size_m": [
+        1.4,
+        0.8
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "seat": [
+          0.5,
+          0.4375
+        ]
+      },
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "initial": "empty",
+      "sprites": {
+        "empty": "sprites/bench_empty.svg",
+        "occupied": "sprites/bench_occupied.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "seat_m": 0.45
+    },
+    "stairs": {
+      "size_m": [
+        1.2,
+        0.85
+      ],
+      "anchor": "floor",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "states": [
+        "clear"
+      ],
+      "initial": "clear",
+      "sprites": {
+        "clear": "sprites/stairs_clear.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "steps": 5,
+      "riser_m": 0.17
+    },
+    "key": {
+      "size_m": [
+        0.065,
+        0.025
+      ],
+      "anchor": "hand",
+      "anchors": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "states": [
+        "free",
+        "inserted"
+      ],
+      "initial": "free",
+      "sprites": {
+        "free": "sprites/key_free.svg",
+        "inserted": "sprites/key_inserted.svg"
+      },
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ]
+    }
+  }
+}

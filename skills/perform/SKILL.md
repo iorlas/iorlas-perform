@@ -1,9 +1,12 @@
 ---
 name: perform
-description: Render a ready Markdown scenario file (cast table, ## scenes, tagged turns as list items) into a multi-voice Russian audio scene, local on Apple Silicon. Casts each character to a bundled or newly designed voice, lints, then renders with scene.py (Fish Drama 3) to a wav plus a timeline.json. Use for "/perform", "render this scenario", "voice this scene". Writing or fixing the script itself is the scenario skill; given only an idea, run scenario first. For a single voice reading a text, use the voice skill.
+description: >-
+  Render a ready Markdown scenario file (cast table, ## scenes, tagged turns as list items) into a multi-voice Russian audio scene, local on Apple Silicon. Casts each character to a bundled or newly designed voice, lints, then renders with scene.py (Fish Drama 3) to a wav plus a timeline.json. Use for "/perform", "render this scenario", "voice this scene". Writing or fixing the script itself is the scenario skill; given an audio-story idea, run scenario first; film ideas start with film. For a single voice reading a text, use the voice skill.
 ---
 
 # perform
+
+For a movie idea or film screenplay, develop it with `../film/SKILL.md` first. Render its extracted dialogue here; keep the screen-action master and silent beats intact. Speech lint is not a screenplay-quality gate.
 
 Ready scenario -> cast -> approval -> lint + render -> wav + timeline. Writing the script is the `scenario` skill; turning the result into a video is the `video` skill (`${CLAUDE_SKILL_DIR}/../video/SKILL.md`), a vertical Short the `shorts` skill.
 Scripts: `${CLAUDE_SKILL_DIR}/../../scripts`, called `$S` below. Requirements, voices, engines

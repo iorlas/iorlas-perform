@@ -1,9 +1,13 @@
 ---
 name: scenario
-description: Design and write, or fix, a script for an audio story, radio play or narrated multi-voice episode, inside a profile (a series folder with its world, entities, characters, relationships, voices, taste and past episodes) and a mode (the craft of one language and genre that any world uses; found with `profiles.py modes`). Works structure first: premise and game, beat sheet, joke map, scene plan, then turns, so a listener with closed eyes always knows who speaks, where and when, and every beat causes the next. Output is a lint-clean Markdown scenario (.md) ready for /perform. Use for "write a scenario", "pilot", "next episode", "script this story", "fix this script", or as step 1 of /perform. A brand-new world or series starts in the `world-bootstrap` skill, which comes back here for step 0. For rendering, use perform; for a single voice reading text, use voice.
+description: >-
+  Design and write, or fix, a script for an audio story, radio play or narrated multi-voice episode, inside a profile (a series folder with its world, entities, characters, relationships, voices, taste and past episodes) and a mode (the craft of one language and genre that any world uses; found with `profiles.py modes`). Works structure first: premise and game, beat sheet, joke map, scene plan, then turns, so a listener with closed eyes always knows who speaks, where and when, and every beat causes the next. Output is a lint-clean Markdown scenario (.md) ready for /perform. Use for "write a scenario", "pilot", "next episode", "script this story", "fix this script", or as step 1 of /perform. A brand-new world or series starts in the `world-bootstrap` skill, which comes back here for step 0. Cinematic film scripts start with the film skill; this workflow writes audio stories. For rendering, use perform; for a single voice reading text, use voice.
 ---
 
 # scenario
+
+## Route by medium
+For films and animated cinematic shorts, first use `../film/SKILL.md`. This workflow remains the audio-story route. Do not require narrator introductions, closed-eyes comprehension or a joke map for the film screenplay; derive spoken excerpts later if `perform` needs them.
 
 Design an episode the way a writers' room does, then write it, check it, and record it.
 
@@ -26,6 +30,10 @@ Scripts: `${CLAUDE_SKILL_DIR}/../../scripts`, called `$S` below.
 | `${CLAUDE_SKILL_DIR}/craft.md` | the sources behind the rules (the long research is `docs/research/scenario-structure.md` in the repo, not loaded) |
 | `${CLAUDE_SKILL_DIR}/modes.md`, `modes/NAME/mode.md` | modes: craft for one language and genre, layered between this file and a profile (list below) |
 | the `voice` skill | delivery tags and what the TTS engine does with them |
+
+## Physical objects and continuity
+
+For object-bearing scenarios, maintain a source-bound `story-objects/1` sidecar as described in `../../docs/OBJECT-STORY.md`. Describe physical entities once or reference existing design IDs, including items initially hidden in pockets or outside the frame. Distinguish ownership, location/holder and audience visibility. Use ordered beat events and explicit transitions; a mention, cut or first appearance does not create or teleport an item. Run the attached-sidecar lint and review its source/state packet for prose mismatches before production. JSON needs no extra dependency; YAML commands use `uv run --with pyyaml`.
 
 ## Modes
 

@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var SY=345,FS=110;
+function frame(t){
+  // block descends 0.55-0.95, presses to 1.08, lifts 1.08-1.55
+  var dy=-520;
+  if(t>=0.55&&t<0.95)dy=lerp(-520,0,ei((t-0.55)/0.4));
+  else if(t>=0.95&&t<1.08)dy=0;
+  else if(t>=1.08)dy=lerp(0,-520,eo((t-1.08)/0.47));
+  var press=(t>=0.95&&t<1.12)?7:0;
+  var printed=t>=0.95;
+  var word=printed?'СЕНЬОР':'ДЖУНИОР';
+  var col=printed?P.red:P.roseD;
+  var sc=printed?lerp(1.05,1,eo((t-1.08)/0.2)):1;
+  var txt='<g transform="translate(640,'+(SY-40)+') scale('+sc+') translate(-640,'+(-(SY-40))+')">'+T(word,640,SY,FS,col)+'</g>';
+  var plate='<g transform="translate(0,'+press+') rotate(-3 640 405)">'+RR(150,215,980,380,60,P.cream,P.ink)+txt+T('ВАДИК',640,535,170,P.ink)+'</g>';
+  var blk='<g transform="translate(0,'+dy+')">'
+    +RR(500,SY-250,280,170,44,P.apr,P.roseD,10,12)
+    +RR(250,SY-100,780,130,30,P.mauve,P.night,12,14)+'</g>';
+  return SVG(P.indigo,plate+blk)}
+window.frame=frame;window.__ok=1;
+</script>

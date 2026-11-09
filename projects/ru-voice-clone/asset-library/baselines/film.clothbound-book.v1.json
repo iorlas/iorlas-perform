@@ -1,0 +1,55 @@
+{
+  "id": "film.clothbound-book.v1",
+  "kind": "book",
+  "name": "Closed brown clothbound hardback",
+  "aliases": [
+    "book",
+    "closed brown clothbound hardback",
+    "clothbound-book"
+  ],
+  "features": [
+    "closed",
+    "page-block"
+  ],
+  "appearance": {
+    "description": "Closed brown clothbound hardback",
+    "analogy": "A single closed hardback with visible page block and dark brown cover",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    0.3009597063064575,
+    0.07494865252530047,
+    0.4171837270259857
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_040-7a56403a8bb7-pbr.glb",
+  "glb_sha256": "37a3f02f5b5f8ab131e675eb883b7670e870592dc2d02bd28842a3e6dbf4538b",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 3,
+      "columns": 5,
+      "page": "pages/048.png",
+      "row": 2,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_040.fbx",
+    "source_asset": "ithappy.Interior_Realistic.prop_040",
+    "source_sha256": "7a56403a8bb724f90daafb8df0c5a3afb327c0fdebcf9c9bda935799bf1dc04b",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

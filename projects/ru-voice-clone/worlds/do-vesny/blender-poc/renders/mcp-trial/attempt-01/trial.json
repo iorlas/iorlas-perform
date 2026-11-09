@@ -1,0 +1,531 @@
+{
+  "started_utc": "2026-11-09T13:36:04.970197+00:00",
+  "upstream_revision": "dbbf836ad4b1025f14a2b3b504c43903f39e0b04",
+  "original_sha256": "cbffebdd3f852b6e86c4d3ec7e62115f02e5069f4a1a29fac23fd52b56294265",
+  "copy": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+  "calls": [
+    {
+      "tool": "get_blendfile_summary_datablocks",
+      "seconds": 0.121,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "datablock_counts": {
+              "actions": 56,
+              "all_ids": 615,
+              "cameras": 5,
+              "collections": 1,
+              "images": 16,
+              "libraries": 2,
+              "lights": 6,
+              "materials": 140,
+              "meshes": 158,
+              "node_groups": 1,
+              "objects": 205,
+              "scenes": 1,
+              "screens": 11,
+              "window_managers": 1,
+              "workspaces": 11,
+              "worlds": 1
+            },
+            "render_engine": "CYCLES",
+            "scene_name": "FILM \u2014 impossible exterior",
+            "workspaces": [
+              "Animation",
+              "Compositing",
+              "Geometry Nodes",
+              "Layout",
+              "Modeling",
+              "Rendering",
+              "Scripting",
+              "Sculpting",
+              "Shading",
+              "Texture Paint",
+              "UV Editing"
+            ],
+            "active_workspace": "Layout"
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_blendfile_summary_missing_files",
+      "seconds": 0.097,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "missing_files": [],
+            "total_checked": 3
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_json",
+      "seconds": 0.201,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "window_width": 1600,
+            "window_height": 958,
+            "screen_name": "Layout",
+            "workspace": "Layout",
+            "scene": "FILM \u2014 impossible exterior",
+            "areas": [
+              {
+                "type": "PROPERTIES",
+                "x": 2633,
+                "y": 47,
+                "width": 563,
+                "height": 1477,
+                "space": {
+                  "type": "PROPERTIES",
+                  "context": "OBJECT"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 2633,
+                    "y": 1472,
+                    "width": 563,
+                    "height": 52
+                  },
+                  {
+                    "type": "NAVIGATION_BAR",
+                    "x": 2633,
+                    "y": 47,
+                    "width": 59,
+                    "height": 1425
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 2692,
+                    "y": 47,
+                    "width": 504,
+                    "height": 1425
+                  }
+                ]
+              },
+              {
+                "type": "OUTLINER",
+                "x": 2633,
+                "y": 1531,
+                "width": 563,
+                "height": 332,
+                "space": {
+                  "type": "OUTLINER",
+                  "display_mode": "VIEW_LAYER"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 2633,
+                    "y": 1811,
+                    "width": 563,
+                    "height": 52
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 2633,
+                    "y": 1531,
+                    "width": 563,
+                    "height": 280
+                  }
+                ]
+              },
+              {
+                "type": "DOPESHEET_EDITOR",
+                "x": 4,
+                "y": 47,
+                "width": 2622,
+                "height": 129,
+                "space": {
+                  "type": "DOPESHEET_EDITOR"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 4,
+                    "y": 124,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "FOOTER",
+                    "x": 4,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "CHANNELS",
+                    "x": 4,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "UI",
+                    "x": 2625,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 47,
+                    "width": 2622,
+                    "height": 77
+                  }
+                ]
+              },
+              {
+                "type": "VIEW_3D",
+                "x": 4,
+                "y": 183,
+                "width": 2622,
+                "height": 1680,
+                "space": {
+                  "type": "VIEW_3D",
+                  "view_perspective": "CAMERA",
+                  "view_location": [
+                    0.6436678171157837,
+                    -0.1339259147644043,
+                    1.2581998109817505
+                  ],
+                  "shading_type": "SOLID",
+                  "show_overlays": false
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 4,
+                    "y": 1811,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "TOOL_HEADER",
+                    "x": 4,
+                    "y": 1759,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "ASSET_SHELF",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "ASSET_SHELF_HEADER",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "TOOLS",
+                    "x": 4,
+                    "y": 183,
+                    "width": 113,
+                    "height": 1576
+                  },
+                  {
+                    "type": "UI",
+                    "x": 2625,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "HUD",
+                    "x": 117,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 1023,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 1315,
+                    "y": 183,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 1315,
+                    "y": 1023,
+                    "width": 1311,
+                    "height": 840
+                  }
+                ]
+              }
+            ],
+            "active_object": {
+              "name": "Snowflake 23",
+              "type": "MESH",
+              "mode": "OBJECT",
+              "location": [
+                -1.941499948501587,
+                2.4800000190734863,
+                1.8450000286102295
+              ]
+            },
+            "selected_objects": [],
+            "message": null
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.138,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "snapshot": {
+              "energy": 160.0,
+              "color": [
+                0.5906188488006592,
+                0.7230551242828369,
+                0.7991027235984802
+              ],
+              "frame": 274,
+              "preview_samples": 8,
+              "device": "GPU"
+            },
+            "views": [
+              {
+                "index": 0,
+                "perspective": "ORTHO",
+                "locked": false
+              },
+              {
+                "index": 1,
+                "perspective": "PERSP",
+                "locked": false
+              },
+              {
+                "index": 2,
+                "perspective": "PERSP",
+                "locked": false
+              },
+              {
+                "index": 3,
+                "perspective": "CAMERA",
+                "locked": false
+              }
+            ],
+            "frame": 274,
+            "engine": "CYCLES",
+            "version": "5.2.2 LTS",
+            "objects": 205,
+            "metal_devices": [
+              "Apple M3 Max (GPU - 30 cores)"
+            ],
+            "image_paths": [
+              "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/anton/0001.png"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 3.518,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-before.png"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.178,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "energy": 480.0,
+            "color": [
+              1.0,
+              0.44999998807907104,
+              0.11999999731779099
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 15.405,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-edited.png"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.599,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "energy": 160.0,
+            "color": [
+              0.5906188488006592,
+              0.7230551242828369,
+              0.7991027235984802
+            ],
+            "frame": 274
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 0.053,
+      "is_error": true,
+      "content": [
+        "Error executing tool get_screenshot_of_window_as_image: Cannot connect to Blender at 127.0.0.1:9877. Ensure Blender is running with the MCP addon enabled and the server started."
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.004,
+      "is_error": true,
+      "content": [
+        "Error executing tool execute_blender_code: Cannot connect to Blender at 127.0.0.1:9877. Ensure Blender is running with the MCP addon enabled and the server started."
+      ]
+    }
+  ],
+  "tools": [
+    "execute_blender_code",
+    "execute_blender_code_for_cli",
+    "get_blendfile_summary_datablocks",
+    "get_blendfile_summary_datablocks_for_cli",
+    "get_blendfile_summary_missing_files",
+    "get_blendfile_summary_missing_files_for_cli",
+    "get_blendfile_summary_of_linked_libraries",
+    "get_blendfile_summary_of_linked_libraries_for_cli",
+    "get_blendfile_summary_path_info",
+    "get_blendfile_summary_path_info_for_cli",
+    "get_blendfile_summary_usage_guess",
+    "get_blendfile_summary_usage_guess_for_cli",
+    "get_object_detail_summary",
+    "get_objects_summary",
+    "get_python_api_docs",
+    "get_screenshot_of_area_as_image",
+    "get_screenshot_of_window_as_image",
+    "get_screenshot_of_window_as_json",
+    "jump_to_tab_by_name",
+    "jump_to_tab_by_space_type",
+    "jump_to_view3d_object_by_name",
+    "jump_to_view3d_object_data_by_name",
+    "render_thumbnail_to_path",
+    "render_viewport_to_path",
+    "search_api_docs",
+    "search_manual_docs"
+  ],
+  "configuration": {
+    "snapshot": {
+      "energy": 160.0,
+      "color": [
+        0.5906188488006592,
+        0.7230551242828369,
+        0.7991027235984802
+      ],
+      "frame": 274,
+      "preview_samples": 8,
+      "device": "GPU"
+    },
+    "views": [
+      {
+        "index": 0,
+        "perspective": "ORTHO",
+        "locked": false
+      },
+      {
+        "index": 1,
+        "perspective": "PERSP",
+        "locked": false
+      },
+      {
+        "index": 2,
+        "perspective": "PERSP",
+        "locked": false
+      },
+      {
+        "index": 3,
+        "perspective": "CAMERA",
+        "locked": false
+      }
+    ],
+    "frame": 274,
+    "engine": "CYCLES",
+    "version": "5.2.2 LTS",
+    "objects": 205,
+    "metal_devices": [
+      "Apple M3 Max (GPU - 30 cores)"
+    ],
+    "image_paths": [
+      "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/anton/0001.png"
+    ]
+  },
+  "live_edit": {
+    "energy": 480.0,
+    "color": [
+      1.0,
+      0.44999998807907104,
+      0.11999999731779099
+    ]
+  },
+  "restored": {
+    "energy": 160.0,
+    "color": [
+      0.5906188488006592,
+      0.7230551242828369,
+      0.7991027235984802
+    ],
+    "frame": 274
+  },
+  "status": "failed",
+  "error": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError({'tool': 'get_screenshot_of_window_as_image', 'seconds': 0.053, 'is_error': True, 'content': ['Error executing tool get_screenshot_of_window_as_image: Cannot connect to Blender at 127.0.0.1:9877. Ensure Blender is running with the MCP addon enabled and the server started.']})])])",
+  "cleanup_error": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError({'tool': 'execute_blender_code', 'seconds': 0.004, 'is_error': True, 'content': ['Error executing tool execute_blender_code: Cannot connect to Blender at 127.0.0.1:9877. Ensure Blender is running with the MCP addon enabled and the server started.']})])])",
+  "finished_utc": "2026-11-09T13:37:09.515439+00:00"
+}

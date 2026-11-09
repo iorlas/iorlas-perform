@@ -1,9 +1,12 @@
 ---
 name: world-bootstrap
-description: Create a new world (a series with its own platform, audience, format, style, cast, voices, rigs and sets) the right way round, or bring an existing one up to standard. Runs a staged workflow with human stop points, from the world brief and style bible through the idea matrix and script for the medium to delivery; owns the per-episode distinctness gate against demonetisation. Use for "new world", "new series", "start another show", "bootstrap a channel", "what does a new world need", "pick the next episode idea", "is this episode too similar", "retro-fit this world". Writing the script is scenario, voices voice/perform, drawing video-art, rendering video, vertical packaging shorts, market research platform-research.
+description: >-
+  Create a new world (a series with its own platform, audience, format, style, cast, voices, rigs and sets) the right way round, or bring an existing one up to standard. Runs a staged workflow with human stop points, from the world brief and style bible through the idea matrix and script for the medium to delivery; owns the per-episode distinctness gate against demonetisation. Use for "new world", "new series", "start another show", "bootstrap a channel", "what does a new world need", "pick the next episode idea", "is this episode too similar", "retro-fit this world". Writing a film uses film; audio scripts use scenario, voices voice/perform, drawing video-art, rendering video, vertical packaging shorts, market research platform-research.
 ---
 
 # world-bootstrap
+
+For a film world, use `../film/SKILL.md` for the development route. The staged audio/series outline below is adapted for that medium: story and cast design precede final voices, and individual film casts reuse the shared character substrate. No new rig engine per film is implied.
 
 A world is **made for a medium and an audience**, and that is decided first. The first world was built the other way round (voices, then script, then art) and every assumption about platform, audience, format and style surfaced late. This skill is the order that avoids that. Shape borrowed from an outside creator's two prompts: **bootstrap** installs a studio once per world, **episode** runs one episode, both with human stops.
 

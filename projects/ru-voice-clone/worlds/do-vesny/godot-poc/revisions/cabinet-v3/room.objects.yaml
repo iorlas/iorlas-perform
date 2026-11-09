@@ -1,0 +1,271 @@
+schema: story-objects/1
+script: room.fountain
+libraries:
+- ../../../asset-library/catalog/reusable.json
+entities:
+  room:
+    kind: place
+    appearance:
+      description: Жилая комната с деревянным полом, оштукатуренными стенами и окном
+      analogy: Небольшая старая петербургская квартира
+  anton:
+    kind: character
+    appearance:
+      description: Существующий Антон в тёмной одежде
+      analogy: Антон из video/v2/cast.json
+    slots:
+      right_hand:
+        kind: hand
+        capacity: 1
+      coat_pocket:
+        kind: container
+        capacity: 2
+        conceals: true
+  floor:
+    kind: structure
+    use: film.timber-floor.v1
+    placement_ref: objects.yaml#floor
+  north_wall:
+    kind: structure
+    use: film.north-wall.v1
+    placement_ref: objects.yaml#north_wall
+  west_wall:
+    kind: structure
+    use: film.west-wall.v1
+    placement_ref: objects.yaml#west_wall
+  window:
+    kind: structure
+    use: film.cross-window.v1
+    placement_ref: objects.yaml#window
+  radiator:
+    kind: structure
+    use: film.sectional-radiator.v1
+    placement_ref: objects.yaml#radiator
+  writing_table:
+    kind: structure
+    use: film.wood-table.v1
+    placement_ref: objects.yaml#writing_table
+  table_phone:
+    kind: prop
+    use: film.smartphone.v1
+    placement_ref: objects.yaml#table_phone
+  table_mug:
+    kind: prop
+    use: film.ceramic-mug.v1
+    placement_ref: objects.yaml#table_mug
+  table_book:
+    kind: prop
+    use: film.clothbound-book.v1
+    placement_ref: objects.yaml#table_book
+  chair:
+    kind: structure
+    use: film.timber-chair.v1
+    placement_ref: objects.yaml#chair
+  cupboard:
+    kind: structure
+    use: film.pantry.v1
+    placement_ref: objects.yaml#cupboard
+  preserving_jar:
+    kind: prop
+    use: film.lidded-jar.v1
+    placement_ref: objects.yaml#preserving_jar
+  food_carton:
+    kind: prop
+    use: film.dairy-carton.v1
+    placement_ref: objects.yaml#food_carton
+  sofa:
+    kind: structure
+    use: film.upholstered-sofa.v1
+    placement_ref: objects.yaml#sofa
+  side_table:
+    kind: structure
+    use: film.round-side-table.v1
+    placement_ref: objects.yaml#side_table
+initial:
+  room: {}
+  anton:
+    location:
+      relation: at
+      target: room
+  floor:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  north_wall:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  west_wall:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  window:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  radiator:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  writing_table:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  table_phone:
+    location:
+      relation: 'on'
+      target: writing_table
+      surface: top
+    concealed: false
+  table_mug:
+    location:
+      relation: 'on'
+      target: writing_table
+      surface: top
+    concealed: false
+  table_book:
+    location:
+      relation: 'on'
+      target: writing_table
+      surface: top
+    concealed: false
+  chair:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  cupboard:
+    location:
+      relation: at
+      target: room
+    concealed: false
+    condition:
+      open: false
+  preserving_jar:
+    location:
+      relation: 'on'
+      target: cupboard
+      surface: lower_shelf
+    concealed: true
+  food_carton:
+    location:
+      relation: 'on'
+      target: cupboard
+      surface: lower_shelf
+    concealed: true
+  sofa:
+    location:
+      relation: at
+      target: room
+    concealed: false
+  side_table:
+    location:
+      relation: at
+      target: room
+    concealed: false
+scenes:
+- id: cold_room
+  location: room
+  present:
+  - anton
+  visible:
+  - anton
+  - floor
+  - north_wall
+  - west_wall
+  - window
+  - radiator
+  - writing_table
+  - table_phone
+  - table_mug
+  - table_book
+  - chair
+  - cupboard
+  - sofa
+  - side_table
+  beats:
+  - id: establish_room
+    prose: Установить пространство и мебель; содержимое закрытого шкафа скрыто.
+    source_excerpt: Шкаф закрыт; содержимого не видно.
+    items:
+    - floor
+    - north_wall
+    - west_wall
+    - window
+    - radiator
+    - writing_table
+    - table_phone
+    - table_mug
+    - table_book
+    - chair
+    - cupboard
+    - preserving_jar
+    - food_carton
+    - sofa
+    - side_table
+    events: []
+  - id: anton_approaches
+    prose: Антон подходит к шкафу в пределах той же комнаты.
+    source_excerpt: Антон проходит к шкафу, не задевая стул и стол.
+    items:
+    - anton
+    - cupboard
+    - chair
+    - writing_table
+    events: []
+  - id: anton_reaches
+    prose: Рука касается ручки, но предмет не забирается и шкаф ещё закрыт.
+    source_excerpt: Антон касается левой ручки шкафа правой рукой. Дверца пока закрыта.
+    items:
+    - anton
+    - cupboard
+    events:
+    - op: use
+      item: cupboard
+      actor: anton
+      interaction: in_place
+      requires:
+        open: false
+  - id: pantry_opens
+    prose: Дверца открывается; те же предметы на полке становятся видны, без появления
+      новых экземпляров.
+    source_excerpt: На нижней полке видны банка с крышкой и картонная упаковка.
+    items:
+    - anton
+    - cupboard
+    - preserving_jar
+    - food_carton
+    events:
+    - op: use
+      item: cupboard
+      actor: anton
+      interaction: in_place
+      requires:
+        open: false
+      effects:
+        open: true
+    - op: reveal
+      item: preserving_jar
+    - op: reveal
+      item: food_carton
+    show:
+    - preserving_jar
+    - food_carton
+  - id: warm_hold
+    prose: Открытый шкаф и его содержимое остаются в установленном состоянии.
+    source_excerpt: Антон смотрит внутрь открытого шкафа. Предметы остаются на полке.
+    items:
+    - anton
+    - cupboard
+    - preserving_jar
+    - food_carton
+    events: []
+    show:
+    - preserving_jar
+    - food_carton

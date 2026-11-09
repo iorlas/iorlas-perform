@@ -1,0 +1,85 @@
+{
+  "id": "film.room-doorway.v1",
+  "kind": "doorway",
+  "name": "Panelled apartment doorway in an L partition",
+  "aliases": [
+    "door",
+    "interior door",
+    "partition",
+    "adjoining room"
+  ],
+  "features": [
+    "right-hinge",
+    "left-handle",
+    "full-height-door",
+    "real-aperture",
+    "room-return-wall"
+  ],
+  "appearance": {
+    "description": "Full-height sage panelled door in a thick lime-plaster L partition, ivory architraves, aged brass lever and skirting.",
+    "analogy": "A traditional apartment doorway leading into a furnished adjoining room, rather than a freestanding cabinet.",
+    "materials": "Lime plaster, painted timber, aged brass",
+    "condition": "Maintained older apartment; softened edges"
+  },
+  "dimensions_m": [
+    4.04250019043684,
+    3.200000047683716,
+    2.812499910593033
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/room-doorway-v1.glb",
+  "glb_sha256": "6fa714be4c1700dcc4d801cdcab7cb20630d14b517439ca6242b0752d64313e2",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "candidate",
+  "review": {
+    "by": "session",
+    "owner_approved": false,
+    "authority": "User requested a door in a wall and credible room depth, 2026-11-09"
+  },
+  "provenance": {
+    "author": "Project-authored geometry",
+    "source": "asset-library/tools/build_doorway.py",
+    "license": "project-owned"
+  },
+  "anchors": {
+    "handle_closed_m": [
+      -1.6087500955164433,
+      1.1421341658,
+      1.3937499684095382
+    ]
+  },
+  "hinge_node": "DoorHinge",
+  "grip_node": "GripTarget",
+  "architecture": {
+    "room_origin_m": [
+      2.0287500955164433,
+      0.0,
+      -0.9237499684095383
+    ],
+    "opening_world_m": {
+      "x": [
+        0.25,
+        1.29
+      ],
+      "y": [
+        0,
+        2.32
+      ],
+      "z": 0.28
+    },
+    "adjoining_room_bounds_m": [
+      [
+        0.2,
+        0,
+        -2.17
+      ],
+      [
+        4,
+        3.2,
+        0.2
+      ]
+    ],
+    "ceiling": "Open cutaway for inspection; exterior walls retain physical shadows"
+  }
+}

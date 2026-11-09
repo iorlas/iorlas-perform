@@ -1,0 +1,54 @@
+{
+  "id": "film.upholstered-sofa.v1",
+  "kind": "sofa",
+  "name": "Brown upholstered sofa",
+  "aliases": [
+    "sofa",
+    "brown upholstered sofa",
+    "upholstered-sofa"
+  ],
+  "features": [
+    "upholstered"
+  ],
+  "appearance": {
+    "description": "Brown upholstered sofa",
+    "analogy": "A low brown sofa with shaped arms and individual upholstered cushions",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    2.2993847131729126,
+    1.0765192144497746,
+    1.357238531112671
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/sofa_003-a67ff0742b1e-pbr.glb",
+  "glb_sha256": "3762e03c7a70ad5609c4bd4832542fef5358fa0a1850cbf5c61a1748409a49f6",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 3,
+      "columns": 5,
+      "page": "pages/052.png",
+      "row": 1,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/sofa/sofa_003.fbx",
+    "source_asset": "ithappy.Interior_Realistic.sofa_003",
+    "source_sha256": "a67ff0742b1e7674071cab3335c17e79337084a25a021e91716292be8530f5fd",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

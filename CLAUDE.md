@@ -75,3 +75,12 @@ _Add a brief overview of your project architecture_
 ## Conventions & Patterns
 
 _Add your project-specific conventions here_
+
+## Film project and Blender agent workflow
+
+The cinematic film project is in `projects/ru-voice-clone/`. Read
+`docs/FILM-HANDOVER.md` for the current state and local/private dependencies,
+and `projects/ru-voice-clone/tools/blender-agent/README.md` before agent-driven
+Blender work. Shared substrate code stays in the root `scripts/`, `video/` and
+`skills/` directories. Use source YAML/Fountain plus native CLI workers and
+the pinned live MCP adapter; preserve source/runtime and private-asset boundaries.

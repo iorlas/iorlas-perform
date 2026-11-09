@@ -1,5 +1,8 @@
 # video: QA checklist
 
+## Film story review precedes render QA
+Use `../film/SKILL.md` to review causality, information, setups/payoffs, the ending and cast identity on the screenplay/animatic. The checklist below does not prove those qualities. For films, purposeful stillness, offscreen sound and a mismatch between words and image may be intentional; judge their function rather than mechanically applying items 6–7. Current engine rhythm gates still exist: surface a conflict and resolve it explicitly rather than claiming the authoring exception changes runtime behavior.
+
 Run before showing any render. Tick or fix each; report the ones that stay open by shot id. 1-13 are the 13 defect classes from the Kylo workflow digest (an outside creator's list, merged); P1-P14 are ours, each from a real review.
 
 ## From the outside list (1-13)
@@ -24,7 +27,7 @@ P3. **Zoom makes sense:** the subjects of the line are all in frame; no close-up
 P4. **Right rig for the character:** `id@semver` equals the sheet; compare the first frame to the rig golden.
 P5. **No stand-in:** nobody looks "generic".
 P6. **Poses exist:** seated, rail, phone-to-ear, facing a screen: if the rig has none, the design says what hides it (table, framer), and the shot shows only that.
-P7. **Hands:** wrist-to-hand ratio <= 1.3x, fingers separate; zoom on every close-up.
+P7. **Hands:** wrist-to-hand ratio <= 1.3x, fingers separate; zoom on every close-up. Also check ownership and context in the running sequence: identify the person first, keep the arm visibly connected or naturally continuing beyond the crop, and reject abstract hand/foot panels that read as detached limbs. Correct geometry alone is insufficient.
 P8. **Edge glitch:** no corner or offset edge poking out of a frame, inset or phone (a bottom corner slipping past a rounded frame; an angle on a jaw).
 P9. **Scale:** a person, a desk, a computer, a phone are in proportion (prop height vs actor from the stage `H`; a desk is about 42 % of a standing person, a hip is above its top).
 P10. **Standing on the floor:** feet on `floor_y`, not on a desk front or a plinth; furniture on the junction line.

@@ -1,0 +1,63 @@
+{
+  "id": "film.pocket-shell.v1",
+  "kind": "environment",
+  "name": "Warm room shell in a separate render space",
+  "aliases": [
+    "warm room shell in a separate render space",
+    "timber",
+    "plaster",
+    "separate-space"
+  ],
+  "features": [
+    "timber",
+    "plaster",
+    "separate-space"
+  ],
+  "appearance": {
+    "description": "Warm room shell in a separate render space",
+    "analogy": "A floor, three plaster walls and ceiling; this geometry exists only in the portal destination World3D",
+    "materials": "Source timber/plaster with authored architectural geometry",
+    "condition": "Winter apartment/street"
+  },
+  "dimensions_m": [
+    4.039999961853027,
+    3.259999990463257,
+    2.549999952316284
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.pocket-shell.v1.glb",
+  "glb_sha256": "988a419187253016cc15d94160fed7e5b8ea1d84e4a74abc84b23ea52271537c",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "planar_axes": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "owner_approved": false,
+    "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+    "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+    "source_asset": "ithappy.Interior_Realistic.floor_002",
+    "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+    "derivation": {
+      "tool": "asset-library/tools/build_impossible_set.py",
+      "baseline": "film.timber-floor.v1",
+      "geometry_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+      "additional_geometry": "Project-authored architectural shell where present"
+    }
+  },
+  "architecture": {
+    "world_origin_m": [
+      2.0999999046325684,
+      0.0,
+      -1.0149999856948853
+    ]
+  }
+}

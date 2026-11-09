@@ -1,0 +1,22 @@
+{
+  "generator": "compile_scene.py",
+  "generator_sha256": "565c6dab4b9384bc638ef38e1209cbc3b24634050c8207e7f69cca4bc6b71e42",
+  "inputs": {
+    "../../../asset-library/materials/interior.yaml": "9a055b33de28328eaf0a6e11aff03e57d9696da7f117517916fb36feba0fe69d",
+    "camera.yaml": "e6037f77b3af8bbdd864d6ad1bf5437f3e0bde31f4b581a094ecdc95d450fb88",
+    "look.yaml": "032ecc35b7054c13e7c39ad0310d1fced54763757d99935cf211bdda5e75e564",
+    "objects.yaml": "efa7290ce743e5632b1c4064714a751ed05f514d568e78f01cd2bcadc0aa29a2",
+    "performance.yaml": "c75681e620970173df779e6b9eb19e71046b06a524c3f7b1864ad33a204456eb",
+    "room.film.yaml": "5a7dac89423ceb97d001ad3c555846660571fdd71734ec21afb7ae28f69b4063",
+    "room.fountain": "58e43b518920a22e7576270bc9c2898477d53e231bc543d44bd2e379dfe80770",
+    "room.objects.yaml": "2bfadfca466c4d06b4bfbfd6b9640e85bd00ca3672aeee36700bc7d2a0ba9582",
+    "scene.yaml": "7575da797efdb7dff53adc7d4a60e661e54ec92a4e5e91b2497351e750afceef"
+  },
+  "outputs": {
+    "camera.json": "dc2b1ea8c15fc954f1384697d8c5c9b3d7a00156de1470aef958c34cd61acedb",
+    "look.json": "59945e8e4d14c2a1de2161469f2cfb67d53577d511414fba198aa2404c379087",
+    "performance.json": "a71e788c07952388abb788dc89124e94dc47a9e99b6c50d8ad09b13397838ddc",
+    "room.film.json": "9bf3238d300ced6e4ce0ec4929221a73123141e95361174686553cb601c3a4c2"
+  },
+  "schema": "compiled-scene/1"
+}

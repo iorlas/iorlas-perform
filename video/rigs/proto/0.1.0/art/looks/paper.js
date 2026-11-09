@@ -12,6 +12,12 @@ function capsule(a,b,w0,w1,col,bu){ /* tapered limb between two joints, round at
   var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy)||1,rot=Math.atan2(dy,dx)*180/PI-90,r0=w0/2,r1=w1/2,cx=(r0+r1)/2+2*nz(bu,0),m=f(L/2);
   return '<g transform="translate('+f(a[0])+','+f(a[1])+') rotate('+f(rot)+')"><path d="M'+f(-r0)+',0 Q'+f(-cx)+','+m+' '+f(-r1)+','+f(L)+' A'+f(r1)+','+f(r1)+' 0 0 0 '+f(r1)+','+f(L)+' Q'+f(cx)+','+m+' '+f(r0)+',0 A'+f(r0)+','+f(r0)+' 0 0 0 '+f(-r0)+',0 Z" fill="'+col+'"/></g>';
 }
+/* A shallow proximal curve joins the shoulder without a neck-spanning polygon.
+   This stays local to the limb when the elbow crosses the chest or lifts to the face. */
+function upperArm(a,b,w0,w1,col){
+  var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,r=w0/2,e=w1/2;
+  return '<g transform="translate('+f(a[0])+','+f(a[1])+') rotate('+f(Math.atan2(dy,dx)*180/PI-90)+')"><path d="M'+f(-r)+',0 Q0,'+f(-w0*.8)+' '+f(r)+',0 L'+f(e)+','+f(L)+' Q0,'+f(L+e*.5)+' '+f(-e)+','+f(L)+' Z" fill="'+col+'"/></g>';
+}
 function sideShade(a,b,w0,w1,col,k){ /* flat form-shadow strip on the right side of a limb (light from the top left) */
   var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy)||1,n=[-dy/L,dx/L];if(n[0]<0||(n[0]===0&&n[1]<0))n=[-n[0],-n[1]];
   return capsule([a[0]+n[0]*w0*0.28,a[1]+n[1]*w0*0.28],[b[0]+n[0]*w1*0.28,b[1]+n[1]*w1*0.28],w0*0.4,w1*0.4,shade(col,k||0.88));
@@ -68,12 +74,26 @@ Pt.torso=function(G,ch){
   }
   return out;
 };
-/* hands. Local space: wrist at the origin, fingers toward +y; every kind fits in HAND = 0.75 head long and one palm wide.
+/* hands. Local space: wrist at the origin, fingers toward +y; every kind fits in HAND = 0.75 head long; the spread thumb may extend beyond palm width.
    Kinds: open (relaxed; style from ch.hands), flat (palm shown, fingers together, thumb spread), fist, point (index out), grip (wrapped round a rod or cup), phone (holds a phone). */
 function handKind(G,ch,kind,s){
   var H=HEAD,hd=G.hand,sk=ch.skin,sk2=shade(sk,0.86),sk3=shade(sk,0.975),pw=hd.palm,pl=hd.palm_len,hl=hd.len,fl=hl-pl,t=-s,out="";
   function thumb(x,y,w,l,rot){return '<g transform="translate('+f(x)+','+f(y)+') rotate('+f(rot)+')"><rect x="'+f(-w/2)+'" y="0" width="'+f(w)+'" height="'+f(l)+'" rx="'+f(w/2)+'" fill="'+sk+'"/></g>'}
-  function finger(x,y0,w,l){return '<rect x="'+f(x)+'" y="'+f(y0)+'" width="'+f(w)+'" height="'+f(l)+'" rx="'+f(w/2)+'" fill="'+sk+'"/>'}
+  function finger(x,y0,w,l){
+    return '<path d="M'+f(x)+','+f(y0)+' C'+f(x-w*.08)+','+f(y0+l*.4)+' '+f(x+w*.12)+','+f(y0+l*.72)+' '+f(x+w*.18)+','+f(y0+l-w*.35)+' Q'+f(x+w*.5)+','+f(y0+l+w*.12)+' '+f(x+w*.82)+','+f(y0+l-w*.35)+' C'+f(x+w*.88)+','+f(y0+l*.72)+' '+f(x+w*1.08)+','+f(y0+l*.4)+' '+f(x+w)+','+f(y0)+' Z" fill="'+sk+'"/>';
+  }
+  function spreadHand(flat){
+    // Knuckles and tips form an anatomical arc: little, ring, middle, index.
+    // Narrow gaps begin below the palm, so all digits remain visibly connected.
+    var palm='<path d="M'+f(-pw*.34)+',0 L'+f(pw*.34)+',0 Q'+f(pw*.51)+','+f(pl*.4)+' '+f(pw*.48)+','+f(pl)+' L'+f(-pw*.48)+','+f(pl)+' Q'+f(-pw*.51)+','+f(pl*.4)+' '+f(-pw*.34)+',0 Z" fill="'+sk+'"/>',step=pw*.235,w=step*(flat?.94:.97),ratios=[.70,.94,1,.88];
+    for(var j=0;j<4;j++){
+      var x=-pw*.47+j*step,y=pl-4,tip=pl+fl*ratios[j];
+      palm+=finger(x,y,w,tip-y);
+    }
+    // A broad web joins the thumb to the palm; its tip bends toward the fingers.
+    palm+='<path d="M'+f(pw*.28)+','+f(pl*.24)+' Q'+f(pw*.66)+','+f(pl*.3)+' '+f(pw*(flat?1.02:.72))+','+f(pl*.71)+' Q'+f(pw*(flat?1.13:.83))+','+f(pl*.94)+' '+f(pw*(flat?.94:.64))+','+f(pl*1.02)+' Q'+f(pw*.50)+','+f(pl*.86)+' '+f(pw*.35)+','+f(pl*.72)+' Z" fill="'+sk+'"/>';
+    return '<g transform="scale('+t+',1)">'+palm+'</g>';
+  }
   if(kind==="fist"||kind==="grip"){
     var len=kind==="fist"?pl+fl*0.55:pl+fl*0.95,w=pw*(kind==="fist"?1.04:1.0);
     out='<rect x="'+f(-w/2)+'" y="0" width="'+f(w)+'" height="'+f(len)+'" rx="'+f(w*0.3)+'" fill="'+sk+'"/>';
@@ -90,13 +110,9 @@ function handKind(G,ch,kind,s){
       +'<rect x="'+f(-pwid/2)+'" y="'+f(pl*0.3)+'" width="'+f(pwid)+'" height="'+f(plen)+'" rx="3" fill="#232a36"/><rect x="'+f(-pwid/2+2)+'" y="'+f(pl*0.3+3)+'" width="'+f(pwid-4)+'" height="'+f(plen-9)+'" rx="2" fill="#3f4e63"/>'
       +finger(s>0?pwid/2-pw*0.12:-pwid/2-pw*0.16,pl*0.75,pw*0.28,pl*0.55)+thumb(t*pwid*0.5,pl*0.5,pw*0.26,pl*0.62,t*-10);
   }else if(kind==="flat"){
-    out='<rect x="'+f(-pw/2)+'" y="0" width="'+f(pw)+'" height="'+f(pl)+'" rx="'+f(pw*0.3)+'" fill="'+sk+'"/>';
-    var fw=pw/4-0.8;for(var j=0;j<4;j++)out+=finger(-pw/2+j*(pw/4)+0.4,pl-4,fw,fl+4-(j===0||j===3?3:0));
-    out+=thumb(t*pw*0.5,5,pw*0.28,pl*0.95,t*-48);
+    out=spreadHand(true);
   }else if(ch.hands==="fingers"){
-    out='<rect x="'+f(-pw/2)+'" y="0" width="'+f(pw)+'" height="'+f(pl)+'" rx="'+f(pw*0.3)+'" fill="'+sk+'"/>';
-    var fw2=pw/4-1.2;for(var k=0;k<4;k++)out+=finger(-pw/2+k*(pw/4)+0.6,pl-4,fw2,(k===1||k===2?fl:fl*0.88)+4);
-    out+=thumb(t*pw*0.46,6,pw*0.27,pl*0.62,t*-26);
+    out=spreadHand(false);
   }else{ /* open, mitten style */
     out='<path d="M'+f(-pw/2)+',0 L'+f(pw/2)+',0 L'+f(pw/2)+','+f(pl)+' Q'+f(pw/2)+','+f(hl)+' 0,'+f(hl)+' Q'+f(-pw/2)+','+f(hl)+' '+f(-pw/2)+','+f(pl)+' Z" fill="'+sk+'"/><path d="M0,'+f(pl+4)+' L0,'+f(hl-6)+'" stroke="'+sk2+'" stroke-width="1.5" stroke-linecap="round"/>'+thumb(t*pw*0.46,6,pw*0.27,pl*0.62,t*-26);
   }
@@ -104,22 +120,23 @@ function handKind(G,ch,kind,s){
 }
 Pt.hand=function(G,ch,n,spec){
   var A=G.A,wr=A["wr_"+n],el=A["el_"+n],rot=Math.atan2(wr[1]-el[1],wr[0]-el[0])*180/PI-90,s=n==="L"?-1:1;spec=spec||{};
+  if(!spec.hand&&spec.abs==null)rot*=.2; /* Vadik-world resting hand: nearly vertical, independent of forearm tilt. */
   if(spec.abs!=null)rot=spec.abs;rot+=nz(spec.rot,0);
   return '<g transform="translate('+f(wr[0])+','+f(wr[1])+') rotate('+f(rot)+')">'+handKind(G,ch,spec.hand||"open",s)+'</g>';
 };
 Pt.arms=function(G,ch){
-  var A=G.A,H=HEAD,bk=G.bk*G.S.lw,s="",long=ch.outfit==="coat",tee=ch.outfit==="tee";
+  var A=G.A,H=HEAD,bk=G.bk*G.S.lw,out="",long=ch.outfit==="coat",tee=ch.outfit==="tee",dress=ch.outfit==="dress";
   ["L","R"].forEach(function(n){
-    var sh=A["sh_"+n],el=A["el_"+n],wr=A["wr_"+n],wu=0.44*H*bk,we=0.36*H*bk,wf=0.33*H*bk,ww=0.25*H*bk;
-    s+=capsule(el,wr,wf,ww,long?ch.top:ch.skin,0.01*H);
-    s+=capsule(sh,el,wu,we,ch.outfit==="dress"?ch.skin:ch.top,0.015*H);
-    s+=sideShade(sh,el,wu,we,ch.outfit==="dress"?ch.skin:ch.top,ch.outfit==="dress"?0.95:0.88);
-    if(long)s+=sideShade(el,wr,wf,ww,ch.top);
-    if(tee){var k=0.55,m=[sh[0]+(el[0]-sh[0])*k,sh[1]+(el[1]-sh[1])*k];s+=capsule(m,el,wu*0.8,we,ch.skin)+capsule(sh,m,wu,wu*0.93,ch.top,0.01*H)}
-    if(long)s+='<circle cx="'+f(wr[0])+'" cy="'+f(wr[1])+'" r="'+f(ww*0.6)+'" fill="'+shade(ch.top,0.8)+'"/>';
-    s+=Pt.hand(G,ch,n,G.pose[n]);
+    var sh=A["sh_"+n],el=A["el_"+n],wr=A["wr_"+n],wu=.24*H*bk,we=.20*H*bk,wf=.20*H*bk,ww=.16*H*bk;
+    // Thin overlapping shapes keep the elbow connected without doubled biceps or cuff discs.
+    out+=capsule(el,wr,wf,ww,long?ch.top:ch.skin);
+    if(tee){
+      var k=.50,m=[sh[0]+(el[0]-sh[0])*k,sh[1]+(el[1]-sh[1])*k];
+      out+=upperArm(sh,el,wu,we,ch.skin)+upperArm(sh,m,.36*H*bk,.31*H*bk,ch.top);
+    }else out+=upperArm(sh,el,dress?wu:.32*H*bk,dress?we:.25*H*bk,dress?ch.skin:ch.top);
+    out+=Pt.hand(G,ch,n,G.pose[n]);
   });
-  return s;
+  return out;
 };
 /* neck + neckline slot (crew v collar turtle) + accent accessory slot (scarf lanyard) */
 Pt.neck=function(G,ch){
@@ -144,8 +161,14 @@ Pt.hair_back=function(G,ch){
   if(hs==="ponytail")return '<g transform="rotate(-8 '+f(0.4*H)+' '+f(cy)+')"><path d="M'+f(0.36*H)+','+f(cy-4)+' Q'+f(0.8*H)+','+f(cy+0.1*H)+' '+f(0.68*H)+','+f(cy+0.95*H)+' Q'+f(0.56*H)+','+f(cy+0.4*H)+' '+f(0.34*H)+','+f(cy+10)+' Z" fill="'+hb+'"/></g>';
   return "";
 };
+// Back hair shares both the head-local pose and the upper-body frame applied by the core.
+var hairBack=Pt.hair_back;
+Pt.hair_back=function(G,ch){
+  var hd=G.pose.head||{};
+  return '<g transform="translate('+f(nz(hd.dx,0))+','+f(nz(hd.dy,0))+') rotate('+f(nz(hd.tilt,0))+' 0 -8)">'+hairBack(G,ch)+'</g>';
+};
 Pt.head=function(G,ch,st){
-  var H=HEAD,cy=-0.625*H,pose=G.pose,hd=pose.head||{},ex=st.ex,sk=ch.skin,S=G.S,rx=0.39*H*S.headW,ry=0.5*H,hs=ch.hairStyle,c=ch.hair,out="";
+  var H=HEAD,cy=-0.625*H,pose=G.pose,hd=pose.head||{},ex=st.ex,sk=ch.skin,S=G.S,rx=0.42*H*S.headW,ry=0.5*H,hs=ch.hairStyle,c=ch.hair,out="";
   var gx=cl(nz(ex.gx,0),-1.5,1.5),gy=cl(nz(ex.gy,0),-1.5,1.5),yaw=nz(hd.yaw,0),fx=yaw*0.12*H,fxn=fx*0.5,top=cy-ry,hy=cy-0.75*(ry+7);
   var bc=ch.beardC||shade(c==="#e8e8e8"?"#bdbdbd":c,0.75),woman=ch.body==="adult_f"||ch.body==="child";
   var JF={oval:[0.45,0.62],round:[0.64,0.76],square:[0.84,0.82]}[ch.face]||[0.45,0.62],jf=JF[0],jy=JF[1];
@@ -160,11 +183,11 @@ Pt.head=function(G,ch,st){
   if(!ch.hood)[-1,1].forEach(function(s){var eK=nz(ch.ears,1);out+='<ellipse cx="'+f(s*(rx-1+(eK-1)*0.05*H))+'" cy="'+f(cy+5)+'" rx="'+f(0.07*H*eK)+'" ry="'+f(0.1*H*eK)+'" fill="'+shade(sk,0.975)+'"/><ellipse cx="'+f(s*(rx+(eK-1)*0.05*H))+'" cy="'+f(cy+5)+'" rx="'+f(0.03*H*eK)+'" ry="'+f(0.055*H*eK)+'" fill="'+shade(sk,0.8)+'"/>'});
   if(ch.cig&&!ch.hood)out+='<g transform="rotate(-20 '+f(rx-6)+' '+f(cy-0.08*H)+')"><rect x="'+f(rx-9)+'" y="'+f(cy-0.08*H-1.6)+'" width="'+f(0.26*H)+'" height="3.2" rx="1.2" fill="#f1ede4"/><rect x="'+f(rx-9+0.26*H-4)+'" y="'+f(cy-0.08*H-1.6)+'" width="4" height="3.2" rx="1.2" fill="#d98a3d"/></g>';
   /* face: skull + jaw (oval / round / square) */
-  var jaw=' C'+f(rx)+','+f(cy+ry*jy)+' '+f(rx*jf)+','+f(cy+ry)+' 0,'+f(cy+ry)+' C'+f(-rx*jf)+','+f(cy+ry)+' '+f(-rx)+','+f(cy+ry*jy)+' '+f(-rx)+','+f(cy);
+  var jaw=' C'+f(rx)+','+f(cy+ry*jy)+' '+f(rx*jf)+','+f(cy+ry*.96)+' '+f(rx*.22)+','+f(cy+ry)+' Q0,'+f(cy+ry*1.04)+' '+f(-rx*.22)+','+f(cy+ry)+' C'+f(-rx*jf)+','+f(cy+ry*.96)+' '+f(-rx)+','+f(cy+ry*jy)+' '+f(-rx)+','+f(cy);
   out+='<path d="M'+f(-rx)+','+f(cy)+' C'+f(-rx)+','+f(cy-ry*1.02)+' '+f(rx)+','+f(cy-ry*1.02)+' '+f(rx)+','+f(cy)+jaw+' Z" fill="'+sk+'"/>';
   if(ch.cheeks!=null?ch.cheeks:woman)[-1,1].forEach(function(s){out+='<ellipse cx="'+f(s*0.27*H+fx)+'" cy="'+f(cy+0.2*H)+'" rx="'+f(0.075*H)+'" ry="'+f(0.048*H)+'" fill="#e07a6a" opacity="0.3"/>'});
   /* eyes: white, iris, pupil, highlight, upper lid */
-  var ey=cy+0.06*H,es=0.2*H,eo=cl(ex.open,0.05,1.35),erx=0.12*H*S.eyeK,ery=0.13*H*S.eyeK,ir=0.075*H*S.eyeK,hl=nz(ex.hl,1),pup=nz(ex.pup,1),lidc=sk;
+  var ey=cy+0.06*H,es=0.2*H,eo=cl(ex.open,0.05,1.35),erx=0.105*H*S.eyeK,ery=0.11*H*S.eyeK,ir=0.061*H*S.eyeK,hl=nz(ex.hl,1),pup=nz(ex.pup,1),lidc=sk;
   [-1,1].forEach(function(s){
     var x=s*es+fx;
     if(eo<0.25)out+='<path d="M'+f(x-erx)+','+f(ey)+' Q'+f(x)+','+f(ey+ery*0.95)+' '+f(x+erx)+','+f(ey)+'" stroke="'+ch.eye+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
@@ -175,7 +198,7 @@ Pt.head=function(G,ch,st){
       out+='<ellipse cx="'+f(x)+'" cy="'+f(ey)+'" rx="'+f(erx)+'" ry="'+f(ery)+'" fill="#f7f3ea"/>'
         +'<circle cx="'+f(ix)+'" cy="'+f(iy)+'" r="'+f(ir*(0.85+0.15*pup))+'" fill="'+shade(ch.eye,2)+'"/><circle cx="'+f(ix)+'" cy="'+f(iy)+'" r="'+f(ir*0.52*pup)+'" fill="'+shade(ch.eye,0.5)+'"/>'
         +'<circle cx="'+f(ix+0.03*H)+'" cy="'+f(iy-0.03*H)+'" r="'+f(0.025*H*S.eyeK)+'" fill="#fff" opacity="'+f(hl)+'"/>';
-      if(cover>0.02)out+='<path d="M'+f(x-hw)+','+f(yl)+' L'+f(x+hw)+','+f(yl)+' A'+f(erx)+','+f(ery)+' 0 '+(cover>0.5?1:0)+' 0 '+f(x-hw)+','+f(yl)+' Z" fill="'+lidc+'"/>';
+      if(cover>0.02)out+='<rect x="'+f(x-erx-1)+'" y="'+f(ey-ery-1)+'" width="'+f(2*erx+2)+'" height="'+f(yl-ey+ery+1)+'" fill="'+lidc+'"/>';
       out+=cover>0.02?'<path d="M'+f(x-hw-0.5)+','+f(yl)+' L'+f(x+hw+0.5)+','+f(yl)+'" stroke="'+shade(ch.eye,0.8)+'" stroke-width="'+(woman?2.2:1.8)+'" stroke-linecap="round"/>':'<path d="M'+f(x-erx)+','+f(ey)+' A'+f(erx)+','+f(ery)+' 0 0 1 '+f(x+erx)+','+f(ey)+'" stroke="'+shade(ch.eye,0.8)+'" stroke-width="'+(woman?2.2:1.8)+'" fill="none" stroke-linecap="round"/>';
     }
   });
@@ -192,26 +215,39 @@ Pt.head=function(G,ch,st){
   if(bs!=="none")[-1,1].forEach(function(s){
     var x=s*es+fx,tv=(s<0?ex.bl:ex.br),by=ey-0.21*H+ex.by*0.4-(s<0?nz(ex.bdL,0):nz(ex.bdR,0))*0.4,bw=(bs==="bushy"?0.1:0.085)*H,th=bs==="bushy"?7:3.6,ar=bs==="bushy"?2.4:1.6;
     out+='<g transform="translate('+f(x)+','+f(by)+') rotate('+f(s*tv)+')"><path d="M'+f(-s*bw)+','+f(-th/2)+' Q0,'+f(-th/2-ar)+' '+f(s*bw)+',-0.9 L'+f(s*bw)+',0.9 Q0,'+f(th/2-ar*0.5)+' '+f(-s*bw)+','+f(th/2)+' Z" fill="'+bc+'" stroke="'+bc+'" stroke-width="1.4" stroke-linejoin="round"/></g>'});
-  /* nose: a filled shape, never a line */
-  var ns=ch.nose||"button",ny=cy+0.17*H;
-  if(ns==="long")out+='<path d="M'+f(fxn-0.03*H)+','+f(ny-0.09*H)+' L'+f(fxn+0.03*H)+','+f(ny-0.09*H)+' L'+f(fxn+0.055*H)+','+f(ny+0.02*H)+' Q'+f(fxn)+','+f(ny+0.07*H)+' '+f(fxn-0.055*H)+','+f(ny+0.02*H)+' Z" fill="'+shade(sk,0.9)+'"/>';
-  else if(ns==="ball")out+='<circle cx="'+f(fxn)+'" cy="'+f(ny)+'" r="'+f(0.052*H)+'" fill="'+shade(sk,0.88)+'"/>';
-  else if(ns!=="none")out+='<ellipse cx="'+f(fxn)+'" cy="'+f(ny)+'" rx="'+f(0.04*H)+'" ry="'+f(0.03*H)+'" fill="'+shade(sk,0.88)+'"/>';
-  if(ns!=="none")out+='<ellipse cx="'+f(fxn-0.018*H)+'" cy="'+f(ny-0.012*H)+'" rx="'+f(0.016*H)+'" ry="'+f(0.012*H)+'" fill="#fff" opacity="0.28"/>';
+  /* Nose has a bridge and a rounded tip, plus one flat shadow plane. */
+  var ns=ch.nose||"button",ny=cy+0.18*H;
+  if(ns==="long")out+='<path d="M'+f(fxn-.025*H)+','+f(ny-.17*H)+' L'+f(fxn+.025*H)+','+f(ny-.17*H)+' L'+f(fxn+.065*H)+','+f(ny+.02*H)+' Q'+f(fxn)+','+f(ny+.085*H)+' '+f(fxn-.065*H)+','+f(ny+.02*H)+' Z" fill="'+shade(sk,.87)+'"/>';
+  else if(ns==="ball")out+='<circle cx="'+f(fxn)+'" cy="'+f(ny)+'" r="'+f(.062*H)+'" fill="'+shade(sk,.85)+'"/>';
+  else if(ns!=="none"){
+    out+='<path d="M'+f(fxn-.022*H)+','+f(ny-.135*H)+' Q'+f(fxn-.034*H)+','+f(ny-.065*H)+' '+f(fxn-.035*H)+','+f(ny-.028*H)+' C'+f(fxn-.085*H)+','+f(ny-.018*H)+' '+f(fxn-.08*H)+','+f(ny+.065*H)+' '+f(fxn)+','+f(ny+.065*H)+' C'+f(fxn+.08*H)+','+f(ny+.065*H)+' '+f(fxn+.085*H)+','+f(ny-.018*H)+' '+f(fxn+.035*H)+','+f(ny-.028*H)+' Q'+f(fxn+.034*H)+','+f(ny-.065*H)+' '+f(fxn+.022*H)+','+f(ny-.135*H)+' Z" fill="'+shade(sk,.94)+'"/>';
+    out+='<path d="M'+f(fxn+.012*H)+','+f(ny-.12*H)+' Q'+f(fxn+.01*H)+','+f(ny-.04*H)+' '+f(fxn+.045*H)+','+f(ny-.025*H)+' Q'+f(fxn+.085*H)+','+f(ny+.04*H)+' '+f(fxn+.005*H)+','+f(ny+.065*H)+' Q'+f(fxn+.035*H)+','+f(ny+.025*H)+' '+f(fxn+.012*H)+','+f(ny-.12*H)+' Z" fill="'+shade(sk,.81)+'"/>';
+  }
+  if(ns!=="none"){
+    out+='<ellipse cx="'+f(fxn-.018*H)+'" cy="'+f(ny+.01*H)+'" rx="'+f(.024*H)+'" ry="'+f(.017*H)+'" fill="'+shade(sk,1.12)+'"/>';
+    [-1,1].forEach(function(sd){out+='<ellipse cx="'+f(fxn+sd*.037*H)+'" cy="'+f(ny+.038*H)+'" rx="'+f(.01*H)+'" ry="'+f(.007*H)+'" fill="'+shade(sk,.68)+'"/>'});
+  }
   /* mustache sits between nose and mouth */
   var ym=cy+0.285*H;
   if(ch.beard==="mustache"||ch.beard==="goatee")out+='<path d="M'+f(-0.21*H+fxn)+','+f(ym+2)+' Q'+f(-0.1*H+fxn)+','+f(ym-6)+' '+f(fxn)+','+f(ym-1.5)+' Q'+f(0.1*H+fxn)+','+f(ym-6)+' '+f(0.21*H+fxn)+','+f(ym+2)+' Q'+f(0.1*H+fxn)+','+f(ym+4)+' '+f(fxn)+','+f(ym+1)+' Q'+f(-0.1*H+fxn)+','+f(ym+4)+' '+f(-0.21*H+fxn)+','+f(ym+2)+' Z" fill="'+bc+'"/>';
-  /* mouth: lip + lower lip, or open with tongue and teeth */
-  var my=cy+0.35*H,mw=0.15*H*ex.mw,mc=ex.mc*0.06*H,mo=ex.mo*0.09*H,mk=nz(ex.ms,0)*mw*0.5+fxn;
-  if(mo>0.6){
-    out+='<path d="M'+f(-mw+fxn)+','+f(my)+' Q'+f(mk)+','+f(my+mc*2)+' '+f(mw+fxn)+','+f(my)+' Q'+f(mk)+','+f(my+mo*1.6)+' '+f(-mw+fxn)+','+f(my)+' Z" fill="#5b2a2a"/>'
-      +'<ellipse cx="'+f(mk)+'" cy="'+f(my+mo*0.62)+'" rx="'+f(mw*0.4)+'" ry="'+f(mo*0.19)+'" fill="#c4574f"/>';
-    var th=Math.min(3.2,mo*0.55),pts=[],q=[],t;
-    for(var i=0;i<=8;i++){t=0.12+0.76*i/8;var xx=(1-t)*(1-t)*(mw+fxn)+2*t*(1-t)*mk+t*t*(-mw+fxn),yy=my+4*mc*t*(1-t);pts.push([xx,yy])}
-    out+='<path d="M'+pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' L')+' L'+pts.slice().reverse().map(function(p){return f(p[0])+','+f(p[1]+th)}).join(' L')+' Z" fill="#f4efe6"/>';
-  }else{
-    out+='<path d="M'+f(-mw+fxn)+','+f(my)+' Q'+f(mk)+','+f(my+mc*2)+' '+f(mw+fxn)+','+f(my)+'" stroke="'+ch.lip+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  }
+  /* Speech opens in the centre; the corners stay on the expression's resting line. */
+  var eff=1-(1-cl(nz(ex.mo,0),0,1))*(1-cl(nz(st.mouth,0),0,1)),
+      my=cy+.35*H,mw=.15*H*ex.mw,mc=ex.mc*.06*H,
+      mouthLeft=my,mouthRight=my-nz(ex.ms,0)*.025*H,mid=(mouthLeft+mouthRight)/2+mc*(1-eff*.65),
+      topY=mid-eff*.018*H,bottomY=mid+eff*.11*H,mouthId='pr'+(G.uid||0)+'paperMouth';
+  var upper='M'+f(fxn-mw)+','+f(mouthLeft)+' C'+f(fxn-mw*.7)+','+f(mouthLeft)+' '+f(fxn-mw*.4)+','+f(topY)+' '+f(fxn)+','+f(topY)
+    +' C'+f(fxn+mw*.4)+','+f(topY)+' '+f(fxn+mw*.7)+','+f(mouthRight)+' '+f(fxn+mw)+','+f(mouthRight);
+  var lower=' C'+f(fxn+mw*.7)+','+f(mouthRight+eff*.012*H)+' '+f(fxn+mw*.5)+','+f(bottomY)+' '+f(fxn)+','+f(bottomY)
+    +' C'+f(fxn-mw*.5)+','+f(bottomY)+' '+f(fxn-mw*.7)+','+f(mouthLeft+eff*.012*H)+' '+f(fxn-mw)+','+f(mouthLeft);
+  out+='<g data-slot="mouth" data-open="'+f(eff)+'">';
+  if(eff>.035){
+    var opening=upper+lower+' Z',depth=bottomY-topY,teeth=Math.min(.024*H,depth*.22);
+    out+='<defs><clipPath id="'+mouthId+'"><path d="'+opening+'"/></clipPath></defs><path data-aperture="mouth" d="'+opening+'" fill="#512a2b"/>';
+    out+='<g clip-path="url(#'+mouthId+')"><path d="'+upper+' L'+f(fxn+mw)+','+f(topY+teeth)+' Q'+f(fxn)+','+f(topY+teeth*1.25)+' '+f(fxn-mw)+','+f(topY+teeth)+' Z" fill="#f4efe6"/>';
+    if(eff>.5)out+='<ellipse cx="'+f(fxn)+'" cy="'+f(bottomY-depth*.17)+'" rx="'+f(mw*.32)+'" mouthRight="'+f(depth*.15)+'" fill="#ad6266"/>';
+    out+='</g><path d="M'+f(fxn+mw)+','+f(mouthRight)+lower+'" stroke="'+ch.lip+'" stroke-width="1.1" stroke-linecap="round" fill="none"/>';
+  }else out+='<path d="'+upper+'" stroke="'+ch.lip+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  out+='</g>';
   if(ch.beard==="goatee")out+='<ellipse cx="'+f(fxn)+'" cy="'+f(cy+0.47*H)+'" rx="'+f(0.09*H)+'" ry="'+f(0.05*H)+'" fill="'+bc+'"/>';
   /* hair front: 3 shapes = back mass (above), cap with a scalloped fringe, highlight crescent */
   var crescent='<path d="M'+f(-rx*0.78)+','+f(cy-ry*0.45)+' Q'+f(-rx*0.5)+','+f(hy-0.5)+' '+f(rx*0.2)+','+f(hy+0.8)+' Q'+f(-rx*0.3)+','+f(hy+0.1*H)+' '+f(-rx*0.78)+','+f(cy-ry*0.45)+' Z" fill="'+shade(c,1.3)+'" opacity="0.85"/>';
@@ -247,5 +283,7 @@ Pt.head=function(G,ch,st){
 };
 
 
-HF.LOOKS.paper={name:"paper",parts:{hair_back:Pt.hair_back,legs:Pt.legs,torso:Pt.torso,neck:Pt.neck,head:Pt.head,arms:Pt.arms},handKind:handKind,hand:Pt.hand,util:{capsule:capsule,sideShade:sideShade}};
+var originalHandKind=handKind;
+handKind=function(G,ch,kind,side){return '<g transform="scale(.72)">'+HF.PROTO.handPaint(originalHandKind(G,ch,kind,side),G.handTint!==undefined?G.handTint:ch.handTint,{skin:ch.skin})+'</g>'};
+HF.LOOKS.paper={name:"paper",parts:{hair_back:Pt.hair_back,legs:Pt.legs,torso:Pt.torso,neck:Pt.neck,head:Pt.head,arms:Pt.arms},handKind:handKind,hand:Pt.hand,util:{capsule:capsule,sideShade:sideShade,handScale:.72},fit:{prop:{armHang:.02,armStraight:true}}};
 })();

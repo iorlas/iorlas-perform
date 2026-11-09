@@ -1,0 +1,266 @@
+{
+  "source_root": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic",
+  "private_cache": "/private/tmp/ru-film-private-assets/Interior_Realistic",
+  "count": 12,
+  "assets": [
+    {
+      "id": "ithappy.chair_001",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_001.fbx",
+      "source_sha256": "f3732db165228842de6558a05c84736b8ae9a21467a83afb7c3a579ea416a513",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_001.glb",
+      "glb_sha256": "2506781aad2c47b1bed1c7a514dfd42a6b6635b220b401eca921f6f0954122da",
+      "dimensions_m": [
+        0.5465933680534363,
+        0.4120445372728696,
+        0.5345781743526459
+      ],
+      "mesh_count": 1,
+      "triangles": 160,
+      "material_slots": [
+        "color_medium_rough"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.chair_002",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_002.fbx",
+      "source_sha256": "6b2d0368f24a131ae15dcf82140df8074ea8135c347d5e421580492b6d29c35d",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_002.glb",
+      "glb_sha256": "8ef48c266dc9127102f46ac5226e1d103dfe74f14cdb74395b226df00a9f9461",
+      "dimensions_m": [
+        0.892196923494339,
+        0.4128826048508927,
+        0.4564954936504364
+      ],
+      "mesh_count": 1,
+      "triangles": 136,
+      "material_slots": [
+        "color_medium_rough.001"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.chair_003",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_003.fbx",
+      "source_sha256": "0a734f448d4aaaf0d51e1465a6b98d3bdcdf40fd7b415eb3442d3b3da4dc7d0e",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_003.glb",
+      "glb_sha256": "7e1956ae338b6574cc18d6d405589ce51c008515a2bab9ade4ff7001c4653428",
+      "dimensions_m": [
+        0.5771811306476593,
+        0.4617412571398418,
+        0.5771850645542145
+      ],
+      "mesh_count": 1,
+      "triangles": 142,
+      "material_slots": [
+        "color_medium_rough.002"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.chair_004",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_004.fbx",
+      "source_sha256": "23ca0c3d356b384de2e03ea1925dc727faaa88fc77ffc7d7da11a3ccf27ae809",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_004.glb",
+      "glb_sha256": "fee01d938d395b390ea7bef920b5d24e4c27107907f3ba3fd6b7c109d9bf6bb7",
+      "dimensions_m": [
+        0.7097132802009583,
+        0.5099466505732622,
+        0.709714412689209
+      ],
+      "mesh_count": 1,
+      "triangles": 130,
+      "material_slots": [
+        "color_medium_rough.003"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.chair_005",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_005.fbx",
+      "source_sha256": "731e2159a288f8186d7a5078a023bd5be5f82c5c25fa1f30b91357cf49ace0bc",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_005.glb",
+      "glb_sha256": "7fbdec1fbc6e8aaea3b596f03afbf9e241ab53e83866efb6757aa9500a69b6da",
+      "dimensions_m": [
+        0.8518604338169098,
+        0.6828572258835806,
+        0.8518672287464142
+      ],
+      "mesh_count": 1,
+      "triangles": 130,
+      "material_slots": [
+        "color_medium_rough.004"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.chair_006",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_006.fbx",
+      "source_sha256": "a041a30771247f990fe5a7fc115a4bde5706acdba370ab8f409ed11bdab67c38",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/chair_006.glb",
+      "glb_sha256": "27489b8009e7b7f59576ee3e2e91a85329e05e242c09e58fc1ef3b792fc16920",
+      "dimensions_m": [
+        0.7040649652481079,
+        0.4041656190700671,
+        0.7040581107139587
+      ],
+      "mesh_count": 1,
+      "triangles": 106,
+      "material_slots": [
+        "color_medium_rough.005"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.kitchen_table_001",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_001.fbx",
+      "source_sha256": "463b860aaf8fa01c279476895282d8285952431adf7e30b041b6e7ea79127b9f",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/kitchen_table_001.glb",
+      "glb_sha256": "c1ab7816c72742c0277490133f73a4adc5e7647fc53b395ef74b0560c60efe25",
+      "dimensions_m": [
+        1.9921842217445374,
+        0.9385683786089487,
+        1.9918898344039917
+      ],
+      "mesh_count": 1,
+      "triangles": 248,
+      "material_slots": [
+        "color_high_rough",
+        "metal_medium_rough"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.kitchen_table_002",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_002.fbx",
+      "source_sha256": "4825915a557e6cb0f9ef4b27869a8128b662096d38e1521a7a3bc534ee934d02",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/kitchen_table_002.glb",
+      "glb_sha256": "573a341e5131baa4c1d910eed9b3fe9268f45beb763adc37804e699cd16ae436",
+      "dimensions_m": [
+        2.684167265892029,
+        0.9437777662924134,
+        1.263274610042572
+      ],
+      "mesh_count": 1,
+      "triangles": 152,
+      "material_slots": [
+        "metal_low_rough",
+        "wood_2"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.kitchen_table_003",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_003.fbx",
+      "source_sha256": "cc16657f527d6ac2bf08fc0e612aee2dd15e5e49c53847754fe4d10d3ecfcb00",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/kitchen_table_003.glb",
+      "glb_sha256": "3a806b780a3fcef5fec3a8f0baefbc01fe0817ccd2729dc970fefc12cb2ab357",
+      "dimensions_m": [
+        2.044076442718506,
+        0.9171701287851022,
+        1.228991448879242
+      ],
+      "mesh_count": 1,
+      "triangles": 100,
+      "material_slots": [
+        "wood_2.001"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.work_table_001",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/work_table/work_table_001.fbx",
+      "source_sha256": "1260ba8ee485119a460f7b35f2a5bdd55e444da20bf2ecc57001616c3e924b0c",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/work_table_001.glb",
+      "glb_sha256": "3249ba53d1f248ddf1af7e83cae23c34838531a47568c9038b95db83e62305bf",
+      "dimensions_m": [
+        1.6737839579582214,
+        0.6293695387430489,
+        0.8344898223876953
+      ],
+      "mesh_count": 1,
+      "triangles": 686,
+      "material_slots": [
+        "color_high_rough.001",
+        "color_low_rough",
+        "color_medium_rough.006"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.work_table_002",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/work_table/work_table_002.fbx",
+      "source_sha256": "21ab108ca765687a9706ffc12867736c4b77ba9374464ca20f896f8231c0fb37",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/work_table_002.glb",
+      "glb_sha256": "6e33123405afee23183fd67823784d016542f27c012a4174386bc49dd780479a",
+      "dimensions_m": [
+        1.6470168232917786,
+        0.9149622725782791,
+        0.8283268213272095
+      ],
+      "mesh_count": 1,
+      "triangles": 326,
+      "material_slots": [
+        "metal_medium_rough.001",
+        "wood_6"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    },
+    {
+      "id": "ithappy.work_table_003",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/work_table/work_table_003.fbx",
+      "source_sha256": "a2bb56188593c704b5be4b7f48d10a30d2a4e9ecc0075f17891f7688b5bd3154",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/work_table_003.glb",
+      "glb_sha256": "54be00eb0b0a39193da1bfe606649368457310ef0b689edfd7a2fc19e1c943a0",
+      "dimensions_m": [
+        1.6470166444778442,
+        0.9149623102232454,
+        0.8150279223918915
+      ],
+      "mesh_count": 1,
+      "triangles": 342,
+      "material_slots": [
+        "color_high_rough.002",
+        "metal_low_rough.001",
+        "wood_3"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "unreviewed",
+      "redistribute_raw": false
+    }
+  ]
+}

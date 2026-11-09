@@ -21,5 +21,7 @@ try {
   const file = join(cacheDir, `${key}.mp4`), hit = existsSync(file), t0 = Date.now();
   if (!hit) await render(publicDir, id, file, { chrome, concurrency: opt("concurrency") ? +opt("concurrency") : undefined });
   rmSync(publicDir, { recursive: true, force: true });
-  console.log(JSON.stringify({ id, key, file, hit, seconds: (Date.now() - t0) / 1000, engine: ENGINE, adapter: ADAPTER_VERSION, codec: CODEC }));
+  // The CLI owns no persistent service. Bundler handles can otherwise keep a completed batch scene alive.
+  await new Promise((resolve, reject) => process.stdout.write(JSON.stringify({ id, key, file, hit, seconds: (Date.now() - t0) / 1000, engine: ENGINE, adapter: ADAPTER_VERSION, codec: CODEC }) + "\n", err => err ? reject(err) : resolve()));
+  process.exit(0);
 } catch (e) { console.error(e.message); process.exit(1); }

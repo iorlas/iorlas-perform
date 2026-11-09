@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+function strip(x,y,col,sign,txt,tcol,signX,signOp){
+  return RR(x,y,1020,150,36,col,P.ink)+(signOp>0.01?'<g opacity="'+signOp+'">'+RR(x,y,110,150,36,P.ink)+T(sign,x+55,y+108,100,P.cream)+'</g>':'')+T(txt,x+lerp(510,570,signOp),y+104,84,tcol)}
+function frame(t){
+  var b='';
+  // red strip: present at start, pulled out left at 1.2
+  var rx=130,ry=170,gy=380,gx=130,sg=1;
+  var pull=(t-1.2)/0.22; if(pull>0){rx=130-ei(pull)*1300}
+  var up=ease((t-1.3)/0.4); gy=lerp(380,285,up);
+  sg=1-ease((t-1.55)/0.2);
+  // green strip slams in at 0.45
+  var show=t>=0.45, a=(t-0.45)/0.1, sc=1,sd=14,sdy=16;
+  if(show&&a<1){sc=lerp(1.35,1,a*a);sd=lerp(36,14,a);sdy=lerp(42,16,a)}
+  var kick=0;if(t>0.55)kick=7*Math.exp(-(t-0.55)*14)*Math.cos((t-0.55)*30);
+  var gx2=130;
+  if(rx>-1100)b+=strip(rx,ry+kick,P.red,'−','− ДЖУНИОР ВАДИК'.slice(2),P.cream,rx,1);
+  if(show)b+='<g transform="translate(640,'+(gy+75)+') scale('+sc+') translate(-640,'+(-(gy+75))+')">'
+     +strip(gx2,gy,P.teal,'+','СЕНЬОР ВАДИК',P.cream,gx2,sg)+'</g>';
+  return SVG(P.night,b)}
+window.frame=frame;window.__ok=1;
+</script>

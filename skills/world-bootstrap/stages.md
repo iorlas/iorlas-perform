@@ -1,5 +1,8 @@
 # world-bootstrap: stages
 
+## Film adaptation
+For a cinematic short, any aspect ratio or length, `../film/SKILL.md` supersedes the sketch beat sheets and voice-before-design ordering below. Use treatment → screenplay and cast briefs → rough storyboard/animatic → performances and edit → production art/assembly. A shared style bible and character mechanics can support a new film-specific cast. Do not require recurring gags, a comic tag, a narrator, or stock cast reuse. Existing user authorization governs where a new decision is needed.
+
 Each stage: **in**, **make**, **out (file)**, **stop (what Denis approves)**, **owner**, **done-test**.
 
 ## 0 World brief

@@ -1,0 +1,12 @@
+<!doctype html><html><body><script src="rigs.js"></script><script>
+function J(x){return JSON.parse(JSON.stringify(x))}
+var n=0;
+function A(id,ch,pose,expr,extra){var st={ch:ch,uid:'u'+(++n),pose:J(pose),expr:J(expr),mouth:0,gaze:{x:0,y:0,cam:0},key:1,stand:true,t:.6,shake:{x:0,y:0,r:0}};for(var k in (extra||{}))st[k]=extra[k];return HF.drawActor(st)}
+var o='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#ddd"/><line x1="0" x2="1280" y1="600" y2="600" stroke="red"/>';
+var P=HF.RIG.palych,V=HF.POSES.stand_still,K=HF.POSES_F.sit_front;
+o+='<g transform="translate(200,300) scale(.62)">'+A('palych','palych_cut',P.poses.stand_still,P.expr.proud)+'</g>';
+o+='<g transform="translate(400,300) scale(.62)">'+A('palych','palych_cut',P.poses.point_order,P.expr.bark)+'</g>';
+o+='<g transform="translate(650,300) scale(.62)">'+A('k','kristina',K,HF.EXPR_F.kristina.smile)+'</g>';
+o+='<g transform="translate(900,300) scale(.62)">'+A('v','vadik_cut',V,HF.EXPR.neutral_anxious)+'</g>';
+document.body.innerHTML=o+'</svg>';window.__ok=1;
+</script></body></html>

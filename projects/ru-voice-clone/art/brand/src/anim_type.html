@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var OLD='ДЖУНИОР',NEW='СЕНЬОР',PITCH=118,CW=104,CH=128;
+var TBS=0.5,DBS=0.075,TTY=1.2,DTY=0.115;               // backspace start/step, typing start/step
+function nOld(t){return Math.max(0,7-Math.floor(Math.max(0,t-TBS)/DBS+1e-9)-(t>=TBS?1:0)+0)}
+function state(t){ // chips: old remaining count, new typed count
+  var del=t<TBS?0:Math.min(7,Math.floor((t-TBS)/DBS)+1);
+  var typ=t<TTY?0:Math.min(6,Math.floor((t-TTY)/DTY)+1);
+  return {del:del,typ:typ}}
+function chip(x,y,ch,col,sc,rot,sz){var w=CW*sz,h=CH*sz;
+  return '<g transform="translate('+(x+w/2)+','+(y+h/2)+') rotate('+rot+') scale('+sc+') translate('+(-w/2)+','+(-h/2)+')">'+RR(0,0,w,h,18*sz,col,P.ink,9*sz,11*sz)+T(ch,w/2,h*0.80,h*0.68,P.ink)+'</g>'}
+function frame(t){
+  var s=state(t),b='';
+  var n=(7-s.del)+s.typ,w=n*PITCH;
+  var x0=640-w/2-6,y=190;
+  // falling chips
+  for(var i=0;i<s.del;i++){var td=TBS+i*DBS,u=t-td;var idx=7-1-i;     // deleted from the end
+    var bx=640-(7*PITCH)/2-6+idx*PITCH+40*(((i*7)%5)-2)/2*0, vx=[14,-18,22,-10,16,-22,8][i];
+    var yy=y+ 1100*u*u+ 0*u, xx=bx+vx*u, rr=(i%2?1:-1)*70*u;
+    if(yy<800)b+=chip(xx,yy,OLD[idx],P.rose,1,rr,1)}
+  // remaining old chips (they stay in place at the left start, centred row shifts) -> recompute centred positions
+  var row='';
+  var cx=x0;
+  for(var i=0;i<7-s.del;i++){row+=chip(cx,y,OLD[i],P.rose,1,0,1);cx+=PITCH}
+  for(var j=0;j<s.typ;j++){var born=TTY+j*DTY,a=(t-born)/0.08,sc=a<1?lerp(1.4,1,a):1;row+=chip(cx,y,NEW[j],P.apr,sc,0,1);cx+=PITCH}
+  b+=row;
+  // cursor
+  var solid=(t>=TBS&&t<TBS+7*DBS+0.1)||(t>=TTY&&t<TTY+6*DTY+0.15);
+  var on=solid||Math.floor(t/0.22)%2==0;
+  if(t<2.35&&on)b+=RR(cx+4,y+4,16,CH-8,6,P.cream);
+  // second line static
+  var V='ВАДИК',vx0=640-(5*166)/2+6;
+  for(var k=0;k<5;k++)b+=chip(vx0+k*166,380,V[k],P.cream,1,0,1.4);
+  return SVG(P.indigo,b)}
+window.frame=frame;window.__ok=1;
+</script>

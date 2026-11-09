@@ -1,0 +1,7 @@
+{
+  "baseline": "film.smartphone.v1",
+  "baseline_hash": "e1951d1b008b7b82fb97ef77700a5b9f546e390e613a8b0df1536ee700f8b83b",
+  "mutations": {
+    "scale": 0.5
+  }
+}

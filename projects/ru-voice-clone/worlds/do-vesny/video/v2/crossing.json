@@ -1,0 +1,55 @@
+[
+  {
+    "id": "anton",
+    "x_m": 5.25,
+    "pose": "stand",
+    "pose_override": {
+      "L": {
+        "h": [
+          -0.2,
+          1.87
+        ],
+        "hand": "open",
+        "abs": 0
+      }
+    }
+  },
+  {
+    "id": "lena",
+    "x_m": 4.9,
+    "pose": "stand",
+    "pose_override": {
+      "R": {
+        "h": [
+          0.4,
+          1.67
+        ],
+        "hand": "open",
+        "abs": 0
+      }
+    }
+  },
+  {
+    "id": "nika",
+    "x_m": 5.1,
+    "pose": "stand",
+    "pose_override": {
+      "L": {
+        "h": [
+          -0.4,
+          0.57
+        ],
+        "hand": "fist",
+        "abs": 180
+      },
+      "R": {
+        "h": [
+          0.4,
+          0.57
+        ],
+        "hand": "fist",
+        "abs": 180
+      }
+    }
+  }
+]

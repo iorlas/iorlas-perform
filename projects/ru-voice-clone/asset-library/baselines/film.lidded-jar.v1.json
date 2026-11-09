@@ -1,0 +1,55 @@
+{
+  "id": "film.lidded-jar.v1",
+  "kind": "jar",
+  "name": "Small preserving jar with timber lid",
+  "aliases": [
+    "jar",
+    "small preserving jar with timber lid",
+    "lidded-jar"
+  ],
+  "features": [
+    "cylindrical",
+    "lid"
+  ],
+  "appearance": {
+    "description": "Small preserving jar with timber lid",
+    "analogy": "A small pale cylindrical storage jar with a separate flat wooden lid",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    0.10499599575996399,
+    0.14155916351719,
+    0.10499626398086548
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_034-dbb89da58038-pbr.glb",
+  "glb_sha256": "1714dec6f16f9ae526e550d967a9645aa97d64569da9d2c707bd2758b07751d8",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 2,
+      "columns": 5,
+      "page": "pages/048.png",
+      "row": 1,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_034.fbx",
+    "source_asset": "ithappy.Interior_Realistic.prop_034",
+    "source_sha256": "dbb89da5803894ad9b326c0ba0d42b2c6a3c7e7a36d4b5df795bb76c423b1e4f",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

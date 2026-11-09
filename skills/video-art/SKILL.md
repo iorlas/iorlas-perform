@@ -1,9 +1,12 @@
 ---
 name: video-art
-description: Art rules for flat cut-paper puppets and sets: the look, set tiers A/B/C, style grammar and attention rules AR1-AR7, set census, hand and body proportions, one flat base plus one flat shadow, scale and relight checks, rig versions and the rig-gap list, the review process, and the anti-list of AI-template looks. Use before drawing or judging any rig, set, prop, card or overlay, for "design a set", "new character", "add a pose", "this looks wrong", or when planning places for a new scenario. Pipeline and render are the video skill.
+description: >-
+  Art rules for flat cut-paper puppets and sets: the look, set tiers A/B/C, style grammar and attention rules AR1-AR7, set census, hand and body proportions, one flat base plus one flat shadow, scale and relight checks, rig versions and the rig-gap list, the review process, and the anti-list of AI-template looks. Use before drawing or judging any rig, set, prop, card or overlay, for "design a set", "new character", "add a pose", "this looks wrong", or when planning places for a new scenario. Pipeline and render are the video skill.
 ---
 
 # video-art
+
+For a film-specific cast, read `../film/references/cast-brief.md`. Reuse the existing character substrate while designing distinct people in silhouette, face, clothing and performance; do not equate recoloring a stock look with cast design. The no-generic-stand-in requirement applies before final art. Props may be justified by visible actions as well as spoken lines.
 
 The look is **flat cut paper**: every part is a flat base plus one flat shadow shape; light is one direction; the paper is the style. Everything else (gradients, glow, 3D, glass) breaks it.
 

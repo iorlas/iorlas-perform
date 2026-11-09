@@ -50,3 +50,7 @@ Today `layout.json` is global (cast map, cameras, looks, 1280x720, 30 fps). Spec
 ## Audio facts the video depends on
 - Mouth envelope comes from the **per-turn** audio RMS, normalised per turn. Per-scene normalisation: after a shout the whisper fell below the mouth-open threshold and the jaw never moved (lessons, 2026-11-05).
 - Word-level times (spec, timeline v3: forced alignment on the clean TTS audio; MFA Russian or faster-whisper as fallback, accept <= 60 ms median error on a hand-marked test) will drive the "spoken noun on screen within +-0.3 s" check and karaoke subtitles.
+
+## Action-authored films
+
+Films may supply `film-timeline/1` instead of a speech-led timeline. Explicit frame ranges preserve silent scenes; action/sound/speech events become ordinary design beats, and only speech creates mouth/caption windows. Storyboard, animatic, gates and final render accept this input. The audio-led stages above remain unchanged. Read [the contract and commands](../../docs/FILM-TIMELINE.md) for authoring, mix-duration checks, resampling and current limits.

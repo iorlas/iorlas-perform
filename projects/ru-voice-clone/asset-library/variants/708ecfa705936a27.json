@@ -1,0 +1,7 @@
+{
+  "baseline": "film.clothbound-book.v1",
+  "baseline_hash": "c946a4ff126b9a21002d614055a0499da5c7f4008e0c994ecd9898fb68d6a8ed",
+  "mutations": {
+    "scale": 0.6
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hold": {},
+  "push": {"scale": 0.9},
+  "pull": {"scale": 1.1},
+  "drift": {"dx": 0.04, "dy": 0.0},
+  "snap": {"scale": 0.85, "duration": 0.22, "easing": "out_cubic"}
+}

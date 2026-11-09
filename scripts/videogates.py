@@ -22,6 +22,8 @@ from typing import Any
 import scenario
 import videocapability
 import videopreprod
+import videocamera
+import videoprops
 
 CHAR_W = 0.55  # glyph width / font size for the engine's sans text (core.js uses the same constant)
 READ_CPS = 14.0  # characters a viewer reads per second
@@ -51,7 +53,15 @@ def run(plan: dict[str, Any], *, previous: list[Path] | None = None, only: set[s
         out += cast_cut(plan)
         if fmt.get("crop"):
             out += crop_fit(plan)
+    prop_previous={}
     for gid, shots in plan["shots"].items():
+        if want("continuity"):
+            errors,prop_previous=videoprops.audit_scene(shots,prop_previous)
+            out += [finding("continuity","block",e["message"],"declare the prop change, handoff, release location or story time jump",scene=shots["title"],shot=e.get("shot", ""),t=e["t"]) for e in errors]
+        if want("sync"):
+            out += [finding("sync","block",e["message"],"align the sound and picture event at the same beat/cut",scene=shots["title"],t=e["t"]) for e in videoprops.sync_errors(shots)]
+        if want("camera"):
+            out += [finding("camera", "block", error, "carry the previous final zoom, or explicitly set carry_zoom:false for an intentional reset", scene=shots["title"]) for error in videocamera.continuity_errors(shots.get("shots", []))]
         if want("rhythm"):
             out += rhythm(shots, g)
         if want("flicker"):
@@ -87,8 +97,9 @@ def events(shots: dict[str, Any]) -> list[tuple[float, str]]:
         if "slide" in sh.get("inset", {}):
             ev.append((sh["inset"]["slide"]["t0"], "inset"))
     for tr in shots.get("tracks", []):
-        if tr["channel"] in {"pose", "screen", "text", "visible"}:
-            ev += [(k["t"], tr["channel"]) for k in tr["keys"][1:] if k["t"] > 0]
+        if tr["channel"] in {"pose", "screen", "text", "visible", "gaze"}:
+            keys = tr["keys"] if tr["channel"] == "gaze" else tr["keys"][1:]
+            ev += [(k["t"], tr["channel"]) for k in keys if k["t"] > 0]
     for t in shots.get("transitions", []):
         ev += [(t["t0"], "transition"), (t["t1"], "transition")]
     return sorted(ev)
@@ -98,13 +109,18 @@ def rhythm(shots: dict[str, Any], g: dict[str, Any]) -> list[dict[str, Any]]:
     """No static stretch over the limit (a stretch is time with no event and no camera move), no shot under the minimum."""
     out: list[dict[str, Any]] = []
     scene = shots["title"]
-    moves = [(t0, t1) for sh, t0, t1 in videopreprod.shot_spans(shots) if sh.get("camera", {}).get("push_to")]
+    moves = [(t0, min(t1, t0 + sh["camera"].get("move_duration", t1-t0))) for sh, t0, t1 in videopreprod.shot_spans(shots) if sh.get("camera", {}).get("push_to")]
     minor = sorted(k["t"] for tr in shots.get("tracks", []) if tr["channel"] == "expr" for k in tr["keys"][1:] if k["t"] > 0)
     pts = sorted({0.0, shots["duration"], *[t for t, _ in events(shots) if 0 <= t <= shots["duration"]]})
     spans = list(zip(pts, pts[1:], strict=False))
+    event_limit = g.get("event_max_s")
+    if event_limit:
+        for a,b in spans:
+            if b-a > event_limit:
+                out.append(finding("rhythm", "block", f"no new picture event for {b-a:.1f}s (limit {event_limit}s)", "add a cut, pose, screen, overlay or other picture event; camera motion alone does not replace an event", scene=scene, t=a))
     # a camera move counts as motion: a push-in resets the clock at its start and at every second of its length
     for t0, t1 in moves:
-        pts = sorted({*pts, *[t0 + i * 1.0 for i in range(int(t1 - t0) + 1) if t0 + i * 1.0 < t1]})
+        pts = sorted({*pts, t1, *[t0 + i * 1.0 for i in range(int(t1 - t0) + 1) if t0 + i * 1.0 < t1]})
     spans = list(zip(pts, pts[1:], strict=False))
     for a, b in spans:
         if b - a > g["static_warn_s"]:
@@ -114,6 +130,8 @@ def rhythm(shots: dict[str, Any], g: dict[str, Any]) -> list[dict[str, Any]]:
             out.append(finding("rhythm", sev, f"static for {b - a:.1f}s ({a:.1f}-{b:.1f}s, shot {shot}): no cut, overlay, pose, screen or camera move" + (f", only {len(exp)} expression change(s)" if exp else ""),
                                "cut to another angle or an insert, add a push-in, a screen/overlay beat or a pose change inside the stretch", scene=scene, shot=shot, t=a))
     for sh, t0, t1 in videopreprod.shot_spans(shots):
+        if g.get("shot_max_s") and t1-t0 > g["shot_max_s"]:
+            out.append(finding("rhythm", "block", f"shot {sh['id']} holds for {t1-t0:.1f}s (limit {g['shot_max_s']}s)", "cut to another view or an insert", scene=scene, shot=sh["id"], t=t0))
         if t1 - t0 < g["shot_min_s"] and t1 < shots["duration"] - 0.01:
             out.append(finding("rhythm", "warn", f"shot {sh['id']} lasts {t1 - t0:.2f}s (< {g['shot_min_s']}s): too short to read", "merge it with a neighbour or move the beat", scene=scene, shot=sh["id"], t=t0))
     return out
@@ -178,8 +196,11 @@ def zones(shots: dict[str, Any], plan: dict[str, Any], fmt: dict[str, Any]) -> l
             a, b = max(o["t0"], t0), min(o["t1"], t1)
             if sub and y < sub[1] and y + h > sub[0] and any(max(a, s - off) < min(b, e - off) for s, e in speech):
                 out.append(finding("zones", "block", f"overlay {o.get('kind')} on shot {sh['id']} covers the subtitle band ({sub[0]:.0%}-{sub[1]:.0%} of the height) while someone speaks", "move the overlay out of the band or shrink it", scene=shots["title"], shot=sh["id"], t=a))
+            title_safe=fmt.get("title_safe")
+            if title_safe and (o.get("text") or o.get("title")) and (x<title_safe["left"] or y<title_safe["top"] or x+w>1-title_safe["right"] or y+h>1-title_safe["bottom"]):
+                out.append(finding("zones", "warn", f"text overlay on shot {sh['id']} exceeds the 80% title-safe area", "keep title text inside the profile title-safe margins", scene=shots["title"], shot=sh["id"], t=a))
             unsafe = (z.get("top", 0) and y < z["top"] and h > 0) or (z.get("bottom", 0) and y + h > 1 - z["bottom"]) or (z.get("right", 0) and x + w > 1 - z["right"]) or (z.get("left", 0) and x < z["left"])
-            if unsafe and (z.get("right", 0) >= 0.1 or z.get("bottom", 0) >= 0.2):  # the 5% title-safe margin of 16:9 is not worth a warning per overlay
+            if unsafe and (z.get("right", 0) >= 0.1 or z.get("bottom", 0) >= 0.2):  # the 5% action-safe margin of 16:9 is not worth a warning per overlay
                 out.append(finding("zones", "warn", f"overlay {o.get('kind')} on shot {sh['id']} reaches into the platform UI zone", "keep it inside the safe centre", scene=shots["title"], shot=sh["id"], t=a))
     return out
 
@@ -192,10 +213,10 @@ def cast_cut(plan: dict[str, Any]) -> list[dict[str, Any]]:
         casts = plan["report"].get("cast", {}).get(title, {})
         subj = plan["report"].get("shots", {}).get(title, {})
         for sh, _t0, _t1 in videopreprod.shot_spans(shots):
-            if sh.get("cast") and sh["id"] not in subj and sh.get("frame") != "insert":
+            if sh.get("cast") and sh["id"] not in subj and sh.get("frame") != "insert" and not sh.get("framing_subject"):
                 out.append(finding("framing", "warn", f"shot {sh['id']} names no subjects: the framing is not checked", "declare `subjects` (what the line is about) so the camera and the crop check can run", scene=title, shot=sh["id"], t=sh["t0"]))
             for who, (x, y, w, h) in casts.get(sh["id"], {}).items():
-                if who in subj.get(sh["id"], {}):
+                if who in subj.get(sh["id"], {}) or sh.get("frame") == "extreme_close" and sh.get("framing_subject") == who:
                     continue
                 for vx, vy, vw, vh in (sh["camera"]["viewBox"], sh["camera"].get("push_to") or sh["camera"]["viewBox"]):
                     ix = max(0.0, min(x + w, vx + vw) - max(x, vx))

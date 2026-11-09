@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+var L={bg:[],mid:[],crowd_back:[],cast:[],crowd_front:[],mid_front:[],cast_fg:[],fg:[]},OBJS=[],Z=0;
+function add(id,layer,bbox,desc,svg,o){o=o||{};L[layer].push(svg);var r={id:'setE_marshrutka_'+id,layer:layer,z:Z++,bbox:bbox,desc:desc};for(var k in o)r[k]=o[k];r.svg=svg;OBJS.push(r)}
+var E={wall:"#d6d0bc",wallS:"#c3bda8",ceil:"#c2bcab",ceilS:"#aba592",steel:"#98a1a7",steelS:"#7e888e",
+ frame:"#a9a694",frameS:"#8f8c7b",sky:"#cfd6d9",bld1:"#bcc4c8",bld2:"#aeb8bd",bld3:"#c6ccc9",road:"#a3abae",car1:"#8d979d",car2:"#b4a79b",
+ rain:"#a6b1b7",refl:"#e7edee",steam:"#eef2f1",seat:"#bdb9a2",seatS:"#a8a48e",floor:"#aaa8a0",floorS:"#96958e",pud:"#93a3ad",pudH:"#b9c6cc",
+ part:"#8a8f93",partS:"#767b7f",rail:"#e2a52c",railS:"#b9821b",skin:"#e6bd98",ink:"#4d4a44",navy:"#33415a"};
+var FLOOR_Y=650,WFL=560;
+/* ---------- bg: cabin shell ---------- */
+add('ceiling','bg',[0,0,1280,74],'ceiling band',  '<rect width="1280" height="74" fill="'+E.ceil+'"/><rect y="62" width="1280" height="12" fill="'+E.ceilS+'"/>');
+add('wall','bg',[0,74,1280,486],'side wall under the window band','<rect y="74" width="1280" height="486" fill="'+E.wall+'"/><rect y="322" width="1280" height="10" fill="'+E.wallS+'"/>');
+add('floor','bg',[0,560,1280,160],'wet rubber floor, one shade band','<rect y="560" width="1280" height="160" fill="'+E.floor+'"/><rect y="690" width="1280" height="30" fill="'+E.floorS+'"/><rect y="552" width="1280" height="10" fill="'+E.wallS+'"/>');
+/* ---------- weather window band (kit module: weather_window) ---------- */
+var panes=[[24,356],[404,356],[784,336]];
+function windowPane(x,w,i){var s='',y=100,h=222;
+ s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+E.sky+'"/>';
+ var b=[[0,.22,96],[.2,.2,130],[.42,.18,80],[.6,.22,118],[.82,.2,100]];
+ b.forEach(function(q,k){var bw=w*q[1],bx=x+w*q[0],bh=q[2]+(i*17+k*13)%30;s+='<rect x="'+bx.toFixed(0)+'" y="'+(y+h-52-bh)+'" width="'+bw.toFixed(0)+'" height="'+bh+'" fill="'+[E.bld1,E.bld2,E.bld3][(k+i)%3]+'"/>'});
+ s+='<rect x="'+x+'" y="'+(y+h-52)+'" width="'+w+'" height="52" fill="'+E.road+'"/>';
+ s+='<rect x="'+(x+40+i*60)+'" y="'+(y+h-62)+'" width="92" height="30" rx="8" fill="'+E.car1+'"/><rect x="'+(x+w-150-i*30)+'" y="'+(y+h-66)+'" width="110" height="34" rx="9" fill="'+E.car2+'"/>';
+ [[.12,.0],[.42,.15],[.7,.05],[.9,.2]].forEach(function(q){var rx=x+w*q[0];s+='<path d="M'+rx.toFixed(0)+' '+(y+10+q[1]*60)+' h20 l-34 120 h-20Z" fill="'+E.rain+'"/>'});
+ [[.3,.1],[.62,.0]].forEach(function(q){var rx=x+w*q[0];s+='<path d="M'+rx.toFixed(0)+' '+(y+30+q[1]*80)+' h14 l-26 80 h-14Z" fill="'+E.refl+'"/>'});
+ return s}
+panes.forEach(function(p,i){add('window_'+(i+1),'bg',[p[0],100,p[1],222],'window pane '+(i+1)+': rainy grey street (flat blocks, chunky rain slabs, lighter wet-reflection slabs)',windowPane(p[0],p[1],i),{module:'weather_window'})});
+add('window_frames','bg',[0,86,1130,246],'window frames and pillars (cut paper, flat)',
+ '<path fill-rule="evenodd" d="M0 86 H1130 V332 H0Z M24 100 H380 V322 H24Z M404 100 H760 V322 H404Z M784 100 H1120 V322 H784Z" fill="'+E.frame+'"/><rect y="322" width="1130" height="10" fill="'+E.frameS+'"/>',{module:'vehicle_shell'});
+add('window_steam','bg',[420,210,330,112],'steamed lower part of pane 2 (flat pale rounded shape)','<rect x="416" y="208" width="332" height="114" rx="16" fill="'+E.steam+'" fill-opacity=".5"/><rect x="450" y="236" width="150" height="34" rx="16" fill="'+E.sky+'" fill-opacity=".8"/>',{module:'weather_window'});
+add('window_sticker','bg',[1070,122,38,48],'tiny quiet sticker on pane 3: cream plate with an exclamation mark',prect(1072,124,34,44,5,'#cfd3cc','#b7bcb8',3)+'<rect x="1086" y="131" width="7" height="19" rx="3.5" fill="#a9afa9"/><rect x="1086" y="154" width="7" height="7" rx="2" fill="#a9afa9"/>',{module:'vehicle_shell',note:'quiet: lighter than glass, one pictogram'});
+add('ceiling_bar','bg',[0,60,1130,22],'ceiling handrail with brackets','<rect x="0" y="66" width="1130" height="16" fill="'+E.steelS+'"/><rect x="0" y="62" width="1130" height="16" fill="'+E.steel+'"/>'+[120,520,920].map(function(x){return '<rect x="'+x+'" y="62" width="14" height="22" fill="'+E.steelS+'"/>'}).join(''),{module:'vehicle_shell'});
+/* ---------- mid: seat backs (behind the crowd, toned down) ---------- */
+function seatBack(x,w){return ppath('M'+x+' 520 V380 Q'+x+' 350 '+(x+28)+' 350 H'+(x+w-28)+' Q'+(x+w)+' 350 '+(x+w)+' 380 V520Z',E.seat,E.seatS,5,5)+prect(x+w/2-30,326,60,30,8,E.seat,E.seatS,4)}
+add('seats','mid',[24,326,1090,200],'three tone-on-tone seat backs and headrests along the wall',[[40,230],[300,230],[560,230],[820,260]].map(function(s){return seatBack(s[0],s[1])}).join(''),{module:'vehicle_shell',note:'seat cushions hidden by the crowd; tone on tone with the wall (AR3)'});
+add('seat_scratch','mid',[1040,404,40,30],'scratched initials on the right seat back, tone on tone','<g transform="rotate(-5 1060 420)">'+tx(1060,422,15,'ДМБ','#a8a48d')+'<rect x="1042" y="428" width="36" height="4" rx="2" fill="#a8a48d"/></g>',{module:'vehicle_shell',story_text:'ДМБ (scratched, tone-on-tone)'});
+add('puddle','bg',[540,656,230,46],'puddle on the floor under the umbrellas: flat blob + one lighter reflection slab','<path d="M556 676 Q548 660 600 658 Q690 654 748 662 Q776 668 752 684 Q690 700 610 698 Q564 696 556 676Z" fill="'+E.pud+'"/><path d="M640 664 h34 l-12 30 h-34Z" fill="'+E.pudH+'"/>',{module:'weather_window',note:'floor puddle'});
+add('floor_shadow_row','bg',[0,636,1280,40],'wall-to-passenger contact shadow of the crowd drawn per person (see crowd_*)','',{});
+/* ---------- cab partition: driver side (right) ---------- */
+add('partition','mid',[1130,0,150,560],'driver partition, right edge (cropped, calm)','<rect x="1130" y="0" width="150" height="560" fill="'+E.part+'"/><rect x="1130" y="0" width="12" height="560" fill="'+E.partS+'"/><rect x="1142" y="90" width="138" height="170" fill="'+E.sky+'"/><path d="M1180 100 h20 l-30 110 h-20Z M1250 110 h16 l-26 90 h-16Z" fill="'+E.rain+'"/>',{module:'vehicle_shell'});
+add('driver_mirror','mid',[1166,60,100,120],'driver rear-view mirror on a stalk, with dangling air freshener (pine tree) and a small icon',
+ '<rect x="1214" y="70" width="12" height="38" fill="'+E.steelS+'"/>'+prect(1166,104,100,32,8,E.partS,'#5d6266',4)+'<rect x="1174" y="110" width="84" height="20" rx="5" fill="#b9c6cb"/>'+
+ '<rect x="1181" y="136" width="7" height="32" fill="#6b5a40"/>'+ppath('M1184.5 166 L1203 192 H1166Z M1184.5 182 L1212 214 H1157Z M1184.5 202 L1220 238 H1149Z','#5f9a64','#467a4d',4,4)+'<rect x="1180" y="238" width="9" height="9" fill="#6b5a40"/>'+
+ '<rect x="1240" y="136" width="8" height="22" fill="#6b5a40"/>'+prect(1226,156,36,46,5,'#e9c46a','#b8944a',4)+'<rect x="1232" y="162" width="24" height="34" rx="3" fill="#b5483a"/><rect x="1240" y="168" width="8" height="22" rx="2" fill="#e9c46a"/>',{module:'vehicle_shell',note:'icon+freshener are the story-trace of the driver'});
+add('fare_tray','mid',[1136,420,140,44],'fare-collection tray on the partition ledge: coins as small squares and folded notes',
+ prect(1136,440,140,14,3,E.steelS,'#5f686d',3)+ppath('M1148 440 L1156 418 H1260 L1268 440Z','#8b7a60','#6e5f4a',4,4)+
+ [[1166,424],[1186,428],[1210,424],[1236,428]].map(function(c){return '<rect x="'+c[0]+'" y="'+c[1]+'" width="14" height="10" rx="3" fill="#e0b24a"/>'}).join('')+'<rect x="1196" y="420" width="30" height="14" rx="2" fill="#a9b79a" transform="rotate(-6 1210 427)"/>',{module:'vehicle_shell'});
+add('poster','mid',[1146,476,112,78],'poster «Передаём за проезд», tiny tone-on-tone type',
+ prect(1148,478,108,74,4,'#cfc9b4','#a39e8a',4)+'<rect x="1160" y="490" width="30" height="30" rx="4" fill="#c1bba5"/>'+
+ tx(1224,508,10,'ПЕРЕДАЁМ','#b7b19b')+tx(1224,522,10,'ЗА ПРОЕЗД','#b7b19b')+'<rect x="1196" y="530" width="56" height="8" rx="3" fill="#c1bba5"/>',{module:'vehicle_shell',story_text:'передаём за проезд (tone-on-tone)'});
+/* ---------- crowd (kit module: crowd) ---------- */
+function person(o){var s=o.s,x=o.x,fy=o.fy,c=o.coat,cs=o.coatS,sk=o.skin||'#d3ae90',skS='#b99476',h=o.hair||'#5b524a';
+ var g='<g transform="translate('+x+','+fy+') scale('+s+')">';
+ g+='<path d="M-74 0 H78 L70 10 H-68Z" fill="#000" fill-opacity="'+(o.back?.10:.16)+'" transform="translate(6,4)"/>'; /* floor shadow */
+ g+=ppath('M-30 -158 H-4 V-6 H-32Z M6 -158 H32 V-6 H4Z',o.pant||'#6c6c72','#5a5a60',3,3);
+ g+=prect(-40,-18,38,18,7,'#4a4a50',null)+prect(4,-18,40,18,7,'#4a4a50',null);
+ g+=ppath('M-58 -334 Q-58 -352 -36 -352 H36 Q58 -352 58 -334 L66 -150 Q66 -134 50 -134 H-50 Q-66 -134 -66 -150Z',c,cs,5,5);
+ if(o.coat2)g+='<path d="M-6 -352 H6 L6 -134 H-6Z" fill="'+cs+'"/>';
+ if(o.profile){g+=prect(-10,-366,22,22,5,sk,null);
+  g+=ppath('M30 -378 Q40 -448 0 -450 Q-24 -450 -24 -420 L-22 -380 L-14 -352 H26Z','#9a6f78','#7b5560',4,4);
+  g+=ppath('M-22 -416 Q-22 -430 -6 -430 H12 Q18 -430 18 -420 V-378 Q18 -364 4 -364 H-12 Q-20 -364 -20 -374 L-20 -388 L-31 -396 L-22 -402Z',sk,skS,3,3);
+  g+='<path d="M-24 -418 Q-22 -438 -2 -438 H12 Q22 -436 22 -422 Q4 -424 -20 -410Z" fill="#9a6f78"/>';
+  g+='<rect x="-20" y="-412" width="12" height="8" rx="3" fill="#f7f3e6"/><rect x="-20" y="-411" width="6" height="6" rx="2" fill="#33302c"/><rect x="-24" y="-419" width="18" height="5" rx="2.5" fill="#5b4148" transform="rotate(8 -15 -416)"/><path d="M-22 -376 q6 2 12 0" stroke="#a5776b" stroke-width="3.5" fill="none" stroke-linecap="round"/>';}
+ else {if(o.type=='scarf')g+=ppath('M-34 -372 Q-40 -444 0 -446 Q40 -444 34 -372 L24 -356 H-24Z','#9a6f78','#7b5560',4,4);
+ g+=prect(-12,-362,24,16,5,sk,null);
+ g+=ppath('M-24 -420 Q-24 -428 -14 -428 H14 Q24 -428 24 -420 V-376 Q24 -362 12 -362 H-12 Q-24 -362 -24 -376Z',sk,skS,4,4);}
+ if(o.profile){}else if(o.type=='scarf')g+='<path d="M-27 -405 Q-26 -436 0 -436 Q26 -436 27 -405 Q12 -418 0 -418 Q-12 -418 -27 -405Z" fill="#9a6f78"/>';
+ else if(o.type=='hood')g+=ppath('M-32 -372 Q-36 -440 0 -442 Q36 -440 32 -372 L22 -364 Q22 -400 0 -402 Q-22 -400 -22 -364Z',c,cs,4,4);
+ else if(o.type=='hat')g+=ppath('M-30 -418 H30 L24 -440 H-24Z M-34 -416 H34 V-408 H-34Z',h,'#403934',4,4);
+ else g+=ppath('M-26 -412 Q-28 -436 0 -436 Q28 -436 26 -412 Q14 -424 0 -420 Q-14 -424 -26 -412Z',h,'#403934',4,4);
+ if(o.umb)g+=ppath('M62 -128 H74 L72 -6 H64Z',E.navy,'#262f42',3,3)+hand(68,-130,sk,skS);
+ if(o.bag)g+=ppath('M-62 -108 H-26 L-22 -44 H-66Z','#a8826b','#876650',4,4)+'<rect x="-48" y="-130" width="8" height="24" fill="#876650"/>'+hand(-44,-132,sk,skS);
+ if(o.phone)g+='<rect x="-12" y="-262" width="26" height="42" rx="5" fill="#2a3040"/><rect x="-8" y="-258" width="18" height="30" rx="3" fill="#9fc3d9"/><rect x="-14" y="-236" width="30" height="18" rx="7" fill="'+sk+'"/><rect x="-18" y="-244" width="9" height="16" rx="4" fill="'+skS+'"/>';
+ if(o.back_pack)g+=ppath('M-76 -330 H-50 V-200 H-72Z','#b5483a','#8f372b',3,3);
+ if(o.look&&!o.profile){g+='<rect x="-22" y="-406" width="14" height="9" rx="3" fill="#f7f3e6"/><rect x="-18" y="-405" width="8" height="7" rx="2" fill="#33302c"/><path d="M-26 -415 L-6 -412" stroke="#5b524a" stroke-width="5" stroke-linecap="round"/><path d="M-26 -396 L-34 -388 L-24 -386Z" fill="'+skS+'"/>'}
+ return g+'</g>'}
+function hand(cx,cy,sk,skS){return '<g transform="translate('+cx+','+cy+')"><rect x="-11" y="-2" width="22" height="25" rx="5" fill="'+skS+'"/>'+prect(-8,-12,15,15,5,sk,null)+[1,8.5,16].map(function(y){return '<rect x="-11" y="'+y+'" width="21" height="6" rx="3" fill="'+sk+'"/>'}).join('')+'<rect x="6" y="-8" width="6" height="12" rx="3" fill="'+skS+'"/></g>'}
+var CROWD=[
+ {id:'back1',layer:'crowd_back',x:250,fy:606,s:.7,coat:'#a3a9ac',coatS:'#8f969a',type:'hat',hair:'#7d7a74',umb:1,desc:'back row: man in grey coat and hat, closed umbrella'},
+ {id:'back2',layer:'crowd_back',x:520,fy:606,s:.7,coat:'#b3ab9f',coatS:'#a19a8e',type:'hood',desc:'back row: hooded beige coat'},
+ {id:'back3',layer:'crowd_back',x:800,fy:606,s:.7,coat:'#a1aca6',coatS:'#8f9b95',hair:'#6b6258',desc:'back row: woman in sage coat'},
+ {id:'back4',layer:'crowd_back',x:990,fy:606,s:.7,coat:'#aca8b0',coatS:'#9b97a2',hair:'#4b4540',phone:1,desc:'back row: man with phone, lilac-grey coat'},
+ {id:'front1',layer:'crowd_front',x:120,fy:662,s:.88,coat:'#909989',coatS:'#7d8774',hair:'#4b4540',umb:1,pant:'#4a4b46',desc:'front row: broad man in olive coat with closed wet umbrella, left edge'},
+ {id:'front2_grandma',layer:'crowd_front',x:640,fy:660,s:.84,coat:'#85727d',coatS:'#6f5d68',type:'scarf',bag:1,profile:1,desc:'front row: grandmother in headscarf, shopping bag, side-eyes Вадик (insert subject)'},
+ {id:'front3_kid',layer:'crowd_front',x:760,fy:664,s:.5,coat:'#c19b84',coatS:'#a98569',hair:'#5b3d2c',back_pack:1,desc:'front row: kid in brown jacket with red backpack, with grandma'},
+ {id:'front4',layer:'crowd_front',x:910,fy:664,s:.86,coat:'#a3a096',coatS:'#8c897f',hair:'#6a5a4a',umb:1,coat2:1,desc:'front row: woman in grey coat, wet umbrella'}];
+CROWD.forEach(function(p){var o={};for(var k in p)o[k]=p[k];o.back=p.layer=='crowd_back';add('crowd_'+p.id,p.layer,[p.x-80*p.s,p.fy-440*p.s,200*p.s,450*p.s],p.desc,person(o),{module:'crowd',slot:p.id})});
+add('floor_bag','crowd_front',[552,614,56,60],'plastic bag with a bread loaf at the grandmother feet','<path d="M560 670 H600 L590 636 H566Z" fill="#c3c9c9" transform="translate(4,4)"/><path d="M560 670 H600 L590 636 H566Z" fill="#e1e5e4"/><rect x="566" y="622" width="40" height="15" rx="7.5" fill="#b88a3e" transform="rotate(-20 586 630) translate(3,3)"/><rect x="566" y="622" width="40" height="15" rx="7.5" fill="#d9a85a" transform="rotate(-20 586 630)"/><rect x="575" y="624" width="5" height="9" rx="2.5" fill="#c0904a" transform="rotate(-20 586 630)"/><rect x="585" y="624" width="5" height="9" rx="2.5" fill="#c0904a" transform="rotate(-20 586 630)"/><rect x="595" y="624" width="5" height="9" rx="2.5" fill="#c0904a" transform="rotate(-20 586 630)"/><path d="M572 640 L582 628 L586 640Z" fill="#e1e5e4"/>',{module:'crowd',note:'story trace: bread'});
+/* ---------- fg: the rail Вадик holds (accent) + his phone ---------- */
+var RAILX=436;
+add('rail_pole','mid_front',[RAILX-6,70,16,590],'yellow vertical stanchion the hero holds (the set accent)','<rect x="'+(RAILX+3)+'" y="74" width="12" height="590" fill="'+E.railS+'"/><rect x="'+RAILX+'" y="74" width="12" height="590" fill="'+E.rail+'"/><rect x="'+(RAILX-14)+'" y="640" width="40" height="14" rx="6" fill="'+E.railS+'"/>',{module:'vehicle_shell'});
+add('rail_fist','cast_fg',[430,419,24,34],'hand on the rail: palm, 3 separate fingers wrapping the pole in front, thumb behind; flat shadow shape + rig-style soft drop shadow (rig mitten is clipped out, see vclip)','<path d="M430.6 421 H434.4 L431.8 447.5 H430.6Z" fill="#7c838b"/><g style="filter:drop-shadow(0 1.5px 2px rgba(70,55,40,.4))"><rect x="432.5" y="427" width="17.5" height="23" rx="5" fill="#cf9f7a"/><rect x="446.5" y="424.5" width="4.5" height="9" rx="2.2" fill="#cf9f7a"/><path d="M436 420.5 H447 L449 432 Q449.5 439 444 440 H438 Q435 439 435 432Z" fill="#e6bd98"/>'+[430.5,437,443.5].map(function(y){return '<rect x="433.5" y="'+y+'" width="16.5" height="5.5" rx="2.8" fill="#e6bd98"/>'}).join('')+'</g>',{module:'vehicle_shell',note:'finger geometry fits the rig wrist x436-447 at scale .6'});
+add('vadik_hand_patch_left','cast_fg',[365,421,6,27],'shirt patch where the rig mitten is clipped out (left hand)','<path d="M365.8 421 H369.8 V447.5 H367Z" fill="#8b9199"/><path d="M367.2 438 H369.8 V447.5 H367Z" fill="#7f868e"/>',{});
+function sceneParts(layers){return layers.map(function(l){return L[l].join('')}).join('')}
+/* ---------- cast ---------- */
+var n=0;function A(ch,pose,expr,extra){var st={ch:ch,uid:'sc'+(++n),pose:J(pose),expr:J(expr),mouth:0,gaze:{x:0,y:0,cam:0},key:1,stand:true,t:.6,shake:{x:0,y:0,r:0}};for(var k in (extra||{}))st[k]=extra[k];return HF.drawActor(st)}
+var VS=.6,VX=400,VY=FLOOR_Y-612*VS;
+function vadik(){return '<defs><clipPath id="vclip"><path clip-rule="evenodd" d="M0 0H1280V720H0Z M434 421 H449.5 L451 430 L450.8 440 L447 449 L437 451.5 L433 447 L431 441 L430.6 429 L432 424Z M349 421 H364 L369.6 427 V438 L365 441 L363.5 447 L361 451.5 H353 L350 445 L349 432Z"/></clipPath></defs><g clip-path="url(#vclip)"><g id="slot_vadik" transform="translate('+VX+','+VY+') scale('+VS+')">'+A('vadik_cut',HF.POSES.stand_still,HF.EXPR.side_glance,{gaze:{x:.8,y:0,cam:0}})+'</g></g>'}
+function J(x){return JSON.parse(JSON.stringify(x))}
+add('shadow_vadik','bg',[VX-80,FLOOR_Y-4,170,22],'flat contact shadow under Вадик','<path d="M'+(VX-70)+' '+(FLOOR_Y-2)+' H'+(VX+78)+' L'+(VX+88)+' '+(FLOOR_Y+14)+' H'+(VX-80)+'Z" fill="#000" fill-opacity=".18"/>',{});
+function phoneProp(){var sk='#e6bd98',skS='#cf9f7a';return '<g id="vadik_phone" style="filter:drop-shadow(0 1.5px 2px rgba(70,55,40,.4))"><rect x="352" y="421" width="13" height="30" rx="5" fill="'+skS+'"/>'+prect(347,426,23,40,6,'#23283a','#14182a',3)+'<rect x="350" y="430" width="17" height="32" rx="3" fill="#bfe0ee"/><rect x="352.5" y="435" width="12" height="5.5" rx="2" fill="#6aa0c0"/><rect x="352.5" y="443" width="9" height="5.5" rx="2" fill="#8bb8d0"/>'+[441,447,453].map(function(y){return '<rect x="368.5" y="'+y+'" width="6" height="5" rx="2.5" fill="'+sk+'"/>'}).join('')+'<rect x="347" y="438" width="6" height="12" rx="3" fill="'+skS+'" transform="translate(1.2,1.2)"/><rect x="347" y="438" width="6" height="12" rx="3" fill="'+sk+'"/></g>'}
+function earbud(){return '<rect id="earbud" x="'+(VX-39)+'" y="206" width="9" height="13" rx="4" fill="#f7f3e6"/>'}
+function overlayAI(){return '<g id="overlay_ai_line" transform="translate(-116,-8)"><path d="M180 346 H430 Q444 346 444 360 V420 Q444 434 430 434 H400 L388 452 L384 434 H180 Q166 434 166 420 V360 Q166 346 180 346Z" fill="#fbf6e6" transform="translate(5,6)" fill-opacity=".35"/><path d="M180 346 H430 Q444 346 444 360 V420 Q444 434 430 434 H400 L388 452 L384 434 H180 Q166 434 166 420 V360 Q166 346 180 346Z" fill="#fbf6e6"/>'+tx(178,368,11,'НЕЙРОСЕТЬ','#8a8372',{a:'start'})+tx(178,390,17,'Врать можно только про опыт.','#3a3a44',{a:'start'})+tx(178,414,17,'Про файл — нельзя, Вадим.','#3a3a44',{a:'start'})+'</g>'}
+function build(mode){var sc=sceneParts(['bg','mid','crowd_back'])+(mode=='empty'?'':'')+'';
+ var body=sceneParts(['bg','mid','crowd_back']);
+ if(mode!='empty')body+='';
+ body+=sceneParts(['crowd_front','mid_front']);
+ if(mode!='empty')body+=vadik()+sceneParts(['cast_fg'])+earbud()+phoneProp();
+ body+=sceneParts(['fg']);
+ return body}
+function svgWrap(inner,vb,w,h){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+vb+'">'+inner+'</svg>'}
+var m=location.hash.slice(1)||'cast';
+var FR=[['Общий · субъект: Вадик среди толпы · establish','0 0 1280 720',0],['Средний · субъект: Вадик на поручне','215 168 400 225',0],['Крупно · субъект: телефон и строка нейросети','30 300 420 236.25',1],['Вставка · субъект: бабка косится на Вадика','540 240 340 191.25',0]];
+if(m=='frames'){var scene='<g id="scene">'+build('cast')+'</g>',W=1280,H=830,fw=622,fh=394,g=12,ih=350;
+ var o='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="'+W+'" height="'+H+'" fill="#1f2638"/><g id="sceneDef" style="display:none">'+scene+'</g><g style="display:none">'+overlayAI()+'</g>';
+ FR.forEach(function(f,i){var x=12+(i%2)*(fw+g),y=34+Math.floor(i/2)*(fh+g);
+  o+='<clipPath id="fcl'+i+'"><rect x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" rx="10"/></clipPath><g clip-path="url(#fcl'+i+')"><svg x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" viewBox="'+f[1]+'"><use href="#scene"/>'+(f[2]?'<use href="#overlay_ai_line"/>':'')+'</svg></g><rect x="'+x+'" y="'+(y+ih)+'" width="'+fw+'" height="44" fill="#f3ead6"/>'+tx(x+14,y+ih+28,19,(i+1)+' · '+f[0],'#2c3040',{a:'start'})});
+ o+='<text x="20" y="24" font-size="19" font-family="'+F+'" font-weight="700" fill="#efe7d2">Set E · Маршрутка · кадры</text></svg>';document.body.innerHTML=o}
+else document.body.innerHTML=svgWrap(build(m),'0 0 1280 720',1280,720);
+document.body.style.margin=0;window.__objs=OBJS;window.__ok=1;
+</script></body></html>

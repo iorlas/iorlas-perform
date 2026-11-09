@@ -1,0 +1,1587 @@
+{
+  "schema": "story-objects-report/1",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "final_state": {
+    "apartment": {},
+    "hallway": {},
+    "anton": {
+      "location": {
+        "relation": "at",
+        "target": "hallway"
+      }
+    },
+    "lena": {
+      "location": {
+        "relation": "at",
+        "target": "hallway"
+      }
+    },
+    "watch_123": {
+      "owner": "anton",
+      "concealed": false,
+      "condition": {
+        "running": true
+      },
+      "location": {
+        "relation": "on",
+        "target": "hall_table",
+        "surface": "top"
+      }
+    },
+    "hall_table": {
+      "location": {
+        "relation": "at",
+        "target": "hallway"
+      }
+    }
+  },
+  "history": [
+    {
+      "scene": "living_room",
+      "beat": "watch_mentioned",
+      "event": {
+        "op": "mention",
+        "item": "watch_123",
+        "actor": "anton"
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": true,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "in",
+            "target": "anton",
+            "slot": "coat_pocket"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": true,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "in",
+            "target": "anton",
+            "slot": "coat_pocket"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "visible": [
+        "anton",
+        "lena"
+      ]
+    },
+    {
+      "scene": "living_room",
+      "beat": "watch_taken",
+      "event": {
+        "op": "take",
+        "item": "watch_123",
+        "actor": "anton",
+        "from": {
+          "relation": "in",
+          "target": "anton",
+          "slot": "coat_pocket"
+        },
+        "hand": "right_hand"
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": true,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "in",
+            "target": "anton",
+            "slot": "coat_pocket"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "anton",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "visible": [
+        "anton",
+        "lena",
+        "watch_123"
+      ]
+    },
+    {
+      "scene": "living_room",
+      "beat": "watch_taken",
+      "event": {
+        "op": "use",
+        "item": "watch_123",
+        "actor": "anton",
+        "requires": {
+          "running": true
+        }
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "anton",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "anton",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "visible": [
+        "anton",
+        "lena",
+        "watch_123"
+      ]
+    },
+    {
+      "scene": "living_room",
+      "beat": "watch_given",
+      "event": {
+        "op": "give",
+        "item": "watch_123",
+        "actor": "anton",
+        "to_actor": "lena",
+        "hand": "right_hand"
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "anton",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "visible": [
+        "anton",
+        "lena",
+        "watch_123"
+      ]
+    },
+    {
+      "scene": "hallway",
+      "beat": "transition",
+      "event": {
+        "op": "travel",
+        "item": "anton",
+        "from": {
+          "relation": "at",
+          "target": "apartment"
+        },
+        "to": {
+          "relation": "at",
+          "target": "hallway"
+        },
+        "offscreen": true
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      }
+    },
+    {
+      "scene": "hallway",
+      "beat": "transition",
+      "event": {
+        "op": "travel",
+        "item": "lena",
+        "from": {
+          "relation": "at",
+          "target": "apartment"
+        },
+        "to": {
+          "relation": "at",
+          "target": "hallway"
+        },
+        "offscreen": true
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "apartment"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      }
+    },
+    {
+      "scene": "hallway",
+      "beat": "watch_placed",
+      "event": {
+        "op": "put",
+        "item": "watch_123",
+        "actor": "lena",
+        "to": {
+          "relation": "on",
+          "target": "hall_table",
+          "surface": "top"
+        }
+      },
+      "before": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "held_by",
+            "target": "lena",
+            "slot": "right_hand"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "after": {
+        "apartment": {},
+        "hallway": {},
+        "anton": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "lena": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        },
+        "watch_123": {
+          "owner": "anton",
+          "concealed": false,
+          "condition": {
+            "running": true
+          },
+          "location": {
+            "relation": "on",
+            "target": "hall_table",
+            "surface": "top"
+          }
+        },
+        "hall_table": {
+          "location": {
+            "relation": "at",
+            "target": "hallway"
+          }
+        }
+      },
+      "visible": [
+        "anton",
+        "hall_table",
+        "lena",
+        "watch_123"
+      ]
+    }
+  ],
+  "semantic_review": {
+    "status": "required",
+    "instructions": "Compare each source segment with its declared entities and events. Find undeclared physical nouns, ambiguous pronouns, prose/action mismatches, impossible reach/support, dropped possessions across cuts, and mistaken claims of ownership. A deterministic pass does not establish semantic or artistic correctness.",
+    "beats": [
+      {
+        "scene": "living_room",
+        "beat": "watch_mentioned",
+        "prose": "Антон говорит о часах, но не достаёт их. Зритель их ещё не видит.",
+        "source_segment": "Антон касается внутреннего кармана пальто. Часов пока не видно.\nАНТОН\nОт отца остались только эти часы.",
+        "items": {
+          "anton": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующий Антон в зимнем пальто; дизайн не меняется",
+              "analogy": "Антон из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/anton",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              },
+              "coat_pocket": {
+                "kind": "container",
+                "capacity": 2,
+                "conceals": true
+              }
+            }
+          },
+          "watch_123": {
+            "kind": "prop",
+            "appearance": {
+              "description": "Серебряные круглые механические карманные часы, потёртая крышка и короткая цепочка",
+              "analogy": "Классические семейные карманные часы типа Молния без копирования маркировки"
+            },
+            "dimensions_m": [
+              0.05,
+              0.06,
+              0.012
+            ],
+            "asset_status": "design-only; no matching mesh selected in this example"
+          }
+        },
+        "events": [
+          {
+            "op": "mention",
+            "item": "watch_123",
+            "actor": "anton"
+          }
+        ],
+        "state_changes": [
+          {
+            "scene": "living_room",
+            "beat": "watch_mentioned",
+            "event": {
+              "op": "mention",
+              "item": "watch_123",
+              "actor": "anton"
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": true,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "in",
+                  "target": "anton",
+                  "slot": "coat_pocket"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": true,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "in",
+                  "target": "anton",
+                  "slot": "coat_pocket"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "visible": [
+              "anton",
+              "lena"
+            ]
+          }
+        ]
+      },
+      {
+        "scene": "living_room",
+        "beat": "watch_taken",
+        "prose": "Антон достаёт те же часы из кармана в правую руку и проверяет ход.",
+        "source_segment": "Антон достаёт серебряные карманные часы правой рукой и проверяет, идут ли они.\nТихое тиканье.",
+        "items": {
+          "anton": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующий Антон в зимнем пальто; дизайн не меняется",
+              "analogy": "Антон из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/anton",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              },
+              "coat_pocket": {
+                "kind": "container",
+                "capacity": 2,
+                "conceals": true
+              }
+            }
+          },
+          "watch_123": {
+            "kind": "prop",
+            "appearance": {
+              "description": "Серебряные круглые механические карманные часы, потёртая крышка и короткая цепочка",
+              "analogy": "Классические семейные карманные часы типа Молния без копирования маркировки"
+            },
+            "dimensions_m": [
+              0.05,
+              0.06,
+              0.012
+            ],
+            "asset_status": "design-only; no matching mesh selected in this example"
+          }
+        },
+        "events": [
+          {
+            "op": "take",
+            "item": "watch_123",
+            "actor": "anton",
+            "from": {
+              "relation": "in",
+              "target": "anton",
+              "slot": "coat_pocket"
+            },
+            "hand": "right_hand"
+          },
+          {
+            "op": "use",
+            "item": "watch_123",
+            "actor": "anton",
+            "requires": {
+              "running": true
+            }
+          }
+        ],
+        "state_changes": [
+          {
+            "scene": "living_room",
+            "beat": "watch_taken",
+            "event": {
+              "op": "take",
+              "item": "watch_123",
+              "actor": "anton",
+              "from": {
+                "relation": "in",
+                "target": "anton",
+                "slot": "coat_pocket"
+              },
+              "hand": "right_hand"
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": true,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "in",
+                  "target": "anton",
+                  "slot": "coat_pocket"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "anton",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "visible": [
+              "anton",
+              "lena",
+              "watch_123"
+            ]
+          },
+          {
+            "scene": "living_room",
+            "beat": "watch_taken",
+            "event": {
+              "op": "use",
+              "item": "watch_123",
+              "actor": "anton",
+              "requires": {
+                "running": true
+              }
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "anton",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "anton",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "visible": [
+              "anton",
+              "lena",
+              "watch_123"
+            ]
+          }
+        ]
+      },
+      {
+        "scene": "living_room",
+        "beat": "watch_given",
+        "prose": "Антон передаёт часы Лене, не дарит их: владелец остаётся Антон.",
+        "source_segment": "Антон передаёт часы в правую руку Лены.\nЛЕНА\nОни тёплые.",
+        "items": {
+          "anton": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующий Антон в зимнем пальто; дизайн не меняется",
+              "analogy": "Антон из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/anton",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              },
+              "coat_pocket": {
+                "kind": "container",
+                "capacity": 2,
+                "conceals": true
+              }
+            }
+          },
+          "lena": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующая Лена в зимнем пальто; дизайн не меняется",
+              "analogy": "Лена из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/lena",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              }
+            }
+          },
+          "watch_123": {
+            "kind": "prop",
+            "appearance": {
+              "description": "Серебряные круглые механические карманные часы, потёртая крышка и короткая цепочка",
+              "analogy": "Классические семейные карманные часы типа Молния без копирования маркировки"
+            },
+            "dimensions_m": [
+              0.05,
+              0.06,
+              0.012
+            ],
+            "asset_status": "design-only; no matching mesh selected in this example"
+          }
+        },
+        "events": [
+          {
+            "op": "give",
+            "item": "watch_123",
+            "actor": "anton",
+            "to_actor": "lena",
+            "hand": "right_hand"
+          }
+        ],
+        "state_changes": [
+          {
+            "scene": "living_room",
+            "beat": "watch_given",
+            "event": {
+              "op": "give",
+              "item": "watch_123",
+              "actor": "anton",
+              "to_actor": "lena",
+              "hand": "right_hand"
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "anton",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "visible": [
+              "anton",
+              "lena",
+              "watch_123"
+            ]
+          }
+        ]
+      },
+      {
+        "scene": "hallway",
+        "beat": "hallway_cut",
+        "kind": "transition",
+        "prose": "Минутой позже оба персонажа переходят в прихожую, Лена несёт те же часы.",
+        "source_segment": "INT. ПРИХОЖАЯ — МИНУТОЙ ПОЗЖЕ\nАнтон и Лена выходят в прихожую. Часы по-прежнему у Лены в правой руке.",
+        "items": {
+          "anton": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующий Антон в зимнем пальто; дизайн не меняется",
+              "analogy": "Антон из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/anton",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              },
+              "coat_pocket": {
+                "kind": "container",
+                "capacity": 2,
+                "conceals": true
+              }
+            }
+          },
+          "lena": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующая Лена в зимнем пальто; дизайн не меняется",
+              "analogy": "Лена из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/lena",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              }
+            }
+          },
+          "watch_123": {
+            "kind": "prop",
+            "appearance": {
+              "description": "Серебряные круглые механические карманные часы, потёртая крышка и короткая цепочка",
+              "analogy": "Классические семейные карманные часы типа Молния без копирования маркировки"
+            },
+            "dimensions_m": [
+              0.05,
+              0.06,
+              0.012
+            ],
+            "asset_status": "design-only; no matching mesh selected in this example"
+          }
+        },
+        "events": [
+          {
+            "op": "travel",
+            "item": "anton",
+            "from": {
+              "relation": "at",
+              "target": "apartment"
+            },
+            "to": {
+              "relation": "at",
+              "target": "hallway"
+            },
+            "offscreen": true
+          },
+          {
+            "op": "travel",
+            "item": "lena",
+            "from": {
+              "relation": "at",
+              "target": "apartment"
+            },
+            "to": {
+              "relation": "at",
+              "target": "hallway"
+            },
+            "offscreen": true
+          }
+        ],
+        "state_changes": [
+          {
+            "scene": "hallway",
+            "beat": "transition",
+            "event": {
+              "op": "travel",
+              "item": "anton",
+              "from": {
+                "relation": "at",
+                "target": "apartment"
+              },
+              "to": {
+                "relation": "at",
+                "target": "hallway"
+              },
+              "offscreen": true
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            }
+          },
+          {
+            "scene": "hallway",
+            "beat": "transition",
+            "event": {
+              "op": "travel",
+              "item": "lena",
+              "from": {
+                "relation": "at",
+                "target": "apartment"
+              },
+              "to": {
+                "relation": "at",
+                "target": "hallway"
+              },
+              "offscreen": true
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "apartment"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "hallway",
+        "beat": "watch_placed",
+        "prose": "Лена кладёт часы на верхнюю поверхность существующего столика.",
+        "source_segment": "Лена кладёт часы на круглый столик у входа.",
+        "items": {
+          "lena": {
+            "kind": "character",
+            "appearance": {
+              "description": "Существующая Лена в зимнем пальто; дизайн не меняется",
+              "analogy": "Лена из video/v2/cast.json"
+            },
+            "appearance_ref": "../../video/v2/cast.json#/lena",
+            "slots": {
+              "right_hand": {
+                "kind": "hand",
+                "capacity": 1
+              }
+            }
+          },
+          "watch_123": {
+            "kind": "prop",
+            "appearance": {
+              "description": "Серебряные круглые механические карманные часы, потёртая крышка и короткая цепочка",
+              "analogy": "Классические семейные карманные часы типа Молния без копирования маркировки"
+            },
+            "dimensions_m": [
+              0.05,
+              0.06,
+              0.012
+            ],
+            "asset_status": "design-only; no matching mesh selected in this example"
+          },
+          "hall_table": {
+            "kind": "structure",
+            "use": "film.round-side-table.v1",
+            "appearance": {
+              "description": "Round grey-top table on splayed timber legs",
+              "analogy": "A small round-to-oval grey tabletop on splayed wooden legs",
+              "materials": "Original textured source materials; declared architectural adaptations only",
+              "condition": "Lived-in domestic room, no branding added"
+            },
+            "dimensions_m": [
+              0.7050806879997253,
+              0.7536459577343706,
+              0.66250941157341
+            ],
+            "surfaces": {
+              "top": {
+                "origin_m": [
+                  0,
+                  0.7536459577343706,
+                  0
+                ],
+                "size_m": [
+                  0.4583024471998215,
+                  0.43063111752271654
+                ]
+              }
+            },
+            "provenance": {
+              "author": "ITHappy Studios",
+              "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/coffee_table/coffee_table_017.fbx",
+              "source_asset": "ithappy.Interior_Realistic.coffee_table_017",
+              "source_sha256": "67e255cf1b0b69e2cfc6380bed8b994339a622d9ab3f2c050f594182fdc40021",
+              "license": "ITHappy One-Time Purchase",
+              "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+            }
+          }
+        },
+        "events": [
+          {
+            "op": "put",
+            "item": "watch_123",
+            "actor": "lena",
+            "to": {
+              "relation": "on",
+              "target": "hall_table",
+              "surface": "top"
+            }
+          }
+        ],
+        "state_changes": [
+          {
+            "scene": "hallway",
+            "beat": "watch_placed",
+            "event": {
+              "op": "put",
+              "item": "watch_123",
+              "actor": "lena",
+              "to": {
+                "relation": "on",
+                "target": "hall_table",
+                "surface": "top"
+              }
+            },
+            "before": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "held_by",
+                  "target": "lena",
+                  "slot": "right_hand"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "after": {
+              "apartment": {},
+              "hallway": {},
+              "anton": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "lena": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              },
+              "watch_123": {
+                "owner": "anton",
+                "concealed": false,
+                "condition": {
+                  "running": true
+                },
+                "location": {
+                  "relation": "on",
+                  "target": "hall_table",
+                  "surface": "top"
+                }
+              },
+              "hall_table": {
+                "location": {
+                  "relation": "at",
+                  "target": "hallway"
+                }
+              }
+            },
+            "visible": [
+              "anton",
+              "hall_table",
+              "lena",
+              "watch_123"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

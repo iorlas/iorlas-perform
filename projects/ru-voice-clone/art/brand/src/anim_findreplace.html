@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var SY=345,FS=110,W1='ДЖУНИОР',W2='СЕНЬОР';
+function ptr(x,y,press,op){var s=1.5*(press?0.88:1);return '<g opacity="'+op+'" transform="translate('+x+','+y+') scale('+s+')"><path d="M0 0 L0 40 L10 31 L18 48 L26 44 L18 28 L31 28 Z" fill="'+P.ink+'" stroke="'+P.cream+'" stroke-width="4" stroke-linejoin="round"/></g>'}
+function frame(t){
+  var fn=clamp(Math.floor((t-0.2)/0.07)+1,0,7), rn=clamp(Math.floor((t-1.0)/0.08)+1,0,6);
+  var done=t>=1.8, hl=t>=0.8&&!done;
+  var wpx=TW(done?W2:W1,FS), x0=640-wpx/2;
+  var word=done?W2:W1;
+  var sc=done?lerp(1.2,1,eo((t-1.8)/0.15)):1;
+  var hlr=hl?RR(x0-16,SY-92,wpx+32,124,22,P.apr):'';
+  var txt=hlr+'<g transform="translate(640,'+(SY-40)+') scale('+sc+') translate(-640,'+(-(SY-40))+')">'+T(word,640,SY,FS,P.roseD)+'</g>';
+  var plate='<g transform="rotate(-3 640 405)">'+RR(150,215,980,380,60,P.cream,P.ink)+txt+T('ВАДИК',640,535,170,P.ink)+'</g>';
+  // panel slides out 2.05-2.4
+  var py=-ei((t-2.05)/0.35)*260;
+  var hold=t>=1.7&&t<1.85;
+  var ftxt=t<0.2?'<text x="195" y="117" font-size="34" fill="'+P.creamD+'" style="'+F+'">найти</text>':T(W1.slice(0,fn),195,118,44,P.ink,'start');
+  var rtxt=rn==0?'<text x="565" y="117" font-size="34" fill="'+P.creamD+'" style="'+F+'">заменить</text>':T(W2.slice(0,rn),565,118,44,P.ink,'start');
+  var cnt=done?'ЗАМЕНЕНО: 1':'1 из 1';
+  var panel='<g transform="translate(0,'+py+')">'+RR(150,20,980,160,40,P.cream,P.ink,12,14)
+    +RR(175,50,360,100,24,'#e9d6b4')+ftxt
+    +RR(555,50,360,100,24,'#e9d6b4')+rtxt
+    +'<g transform="translate(1010,100) scale('+(hold?0.94:1)+') translate(-1010,-100)">'+RR(930,50,170,100,24,done?P.tealD:P.teal)+T('ЗАМЕНИТЬ',1015,106,19,P.cream)+'</g></g>';
+  var pill='';
+  if(t>=0.8){var a=clamp((t-0.8)/0.12,0,1);pill='<g transform="translate(0,'+py*0.6+')" opacity="'+(1-clamp((t-2.1)/0.2,0,1))+'"><g transform="translate(1050,215) scale('+(bo(a)*0.5+0.5*a)+') translate(-1050,-215)">'+RR(cnt.length>6?870:960,185,cnt.length>6?310:180,60,22,P.apr,P.ink,8,10)+T(cnt,cnt.length>6?1025:1050,229,34,P.ink)+'</g></g>'}
+  var b=plate+panel+pill;
+  var pa=(t<1.4?0:clamp((t-1.4)/0.05,0,1))*(1-ease((t-1.95)/0.12));
+  if(pa>0.01){var u=ease((t-1.4)/0.3);b+=ptr(lerp(1200,1000,u),lerp(520,110,u),t>1.7&&t<1.85,pa)}
+  return SVG(P.indigo,b)}
+window.frame=frame;window.__ok=1;
+</script>

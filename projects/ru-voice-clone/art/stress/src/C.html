@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+var P=HF.RIG.palych, Z=HF.RIG.zinaida;
+var LC={dark:'#3b2430',red:'#d9573f',cream:'#f0e2c0'};
+var LOBES=[[110,130,96,70],[205,78,104,64],[305,100,96,70],[335,165,66,56],[245,190,106,54],[130,190,86,52],[205,135,150,86]];
+function cloudShape(fill,extra){return LOBES.map(function(l){return '<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="'+l[2]+'" ry="'+l[3]+'" fill="'+fill+'" '+(extra||'')+'/>'}).join('')}
+function palych(uid){
+  var st={ch:"palych_cut",uid:uid,pose:J(P.poses.point_order),expr:J(P.expr.bark),mouth:.4,gaze:{x:0,y:0,cam:0},key:1,stand:false,t:.3,shake:{x:0,y:0,r:0}};
+  return HF.drawActor(st);
+}
+/* the imagined future: label look (3 flat inks) applied to the real palych rig output through a posterize filter */
+function future(uid){
+  var w='<rect width="400" height="260" fill="'+LC.cream+'"/>';
+  w+='<rect x="262" y="40" width="120" height="170" fill="'+LC.red+'"/><rect x="274" y="52" width="96" height="146" fill="'+LC.dark+'"/><rect x="330" y="124" width="20" height="14" fill="'+LC.cream+'"/>'+tx(322,34,26,'ВЫХОД',{fill:LC.dark});
+  w+='<g filter="url(#duo)" transform="translate(150,206) scale(.72)">'+palych(uid)+'</g>';
+  w+='<rect x="160" y="196" width="200" height="50" fill="'+LC.red+'"/><rect x="152" y="190" width="200" height="50" fill="'+LC.dark+'"/>'+tx(252,226,30,'ВЫ УВОЛЕНЫ',{fill:LC.cream});
+  return w;
+}
+function cloud(k,ox,oy,uid,popped){ /* anchored at its bottom-left tail (0,250) */
+  var w='<g transform="translate('+ox+','+oy+') scale('+k+')">';
+  w+='<g transform="translate(7,9)">'+cloudShape(LC.dark)+'</g>'; /* single flat shadow */
+  w+=cloudShape(LC.dark,'stroke="'+LC.dark+'" stroke-width="16"');
+  w+='<defs><clipPath id="cl'+uid+'">'+LOBES.map(function(l){return '<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="'+l[2]+'" ry="'+l[3]+'"/>'}).join('')+'</clipPath></defs>';
+  w+='<g clip-path="url(#cl'+uid+')">'+future(uid)+'</g>';
+  w+='</g>';
+  return w;
+}
+function tails(ox,oy,k){return [[20,238,17,12],[-2,254,12,8.5],[-18,266,8,6]].map(function(b){return '<ellipse cx="'+(ox+b[0]*k+5)+'" cy="'+(oy+b[1]*k+6)+'" rx="'+b[2]*k+'" ry="'+b[3]*k+'" fill="#8d8368"/><ellipse cx="'+(ox+b[0]*k)+'" cy="'+(oy+b[1]*k)+'" rx="'+b[2]*k+'" ry="'+b[3]*k+'" fill="'+PAPER+'"/>'}).join('')}
+function room(o){
+  var w='<rect width="640" height="344" fill="#d9cdb2"/>';
+  w+=prect(14,22,100,124,8,'#a9c9d6','#8aa9b8',6)+'<rect x="60" y="22" width="8" height="124" fill="#d9cdb2"/><rect x="14" y="78" width="100" height="8" fill="#d9cdb2"/>';
+  w+='<g transform="translate(300,24) scale(.8)">'+Z.draw({uid:'zc'+o.uid,pose:'q',state:'error',screen_text:'Удалить tests?',t:.3})+'</g>';
+  w+=vadik(120,288,.95,{yaw:.45,expr:o.expr,uid:'vc'+o.uid});
+  return w;
+}
+function dim(a){return '<rect width="640" height="344" fill="#0e1430" opacity="'+a+'"/>'}
+var defs='<defs><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".23 .85 .94"/><feFuncG type="discrete" tableValues=".14 .34 .89"/><feFuncB type="discrete" tableValues=".19 .25 .75"/></feComponentTransfer></filter></defs>';
+function burst(cx,cy){var s='';[[0,-1],[.9,-.5],[.95,.5],[.1,1],[-.9,.6],[-.9,-.4]].forEach(function(v,i){var d=60+(i%3)*18,x=cx+v[0]*d,y=cy+v[1]*d*.8;
+  var pts=x+','+(y-18)+' '+(x+22)+','+(y+12)+' '+(x-20)+','+(y+14);
+  s+='<g transform="rotate('+(i*47)+' '+x+' '+y+')"><polygon points="'+pts+'" transform="translate(5,6)" fill="'+LC.dark+'"/><polygon points="'+pts+'" fill="'+(i%2?LC.cream:LC.red)+'"/></g>'});return s}
+var f1=room({uid:1,expr:'neutral_anxious'});
+var f2=room({uid:2,expr:'nervous' in HF.EXPR?'nervous':'side_glance'})+tails(190,60,.5)+cloud(.5,190,60,'2');
+var f3=room({uid:3,expr:'panic'})+dim(.6)+tails(214,2,.92)+cloud(.92,214,2,'3');
+var f4=room({uid:4,expr:'wince'})+burst(330,110)+tx(330,122,34,'пуф',{fill:LC.dark});
+show(sheet('C · облако мысли: вложенная сцена другим «лицом» (этикетка), комната гаснет',[
+ {inner:defs+f1,cap:['Вадик · шёпотом','Да! Нет!']},
+ {inner:defs+f2,cap:['Вадик · в голове что-то рисуется','Подожди…']},
+ {inner:defs+f3,cap:['Палыч · 2 секунды воображаемого будущего','Подожди…']},
+ {inner:defs+f4,cap:['Вадик · облако лопнуло, выбор сделан','Да.']}]));
+</script></body></html>

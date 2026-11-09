@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var L='СЕНЬОР',SY=360,FS=120,W=[],OX=[];
+(function(){var tot=0;for(var i=0;i<6;i++){W.push(TW(L[i],FS));tot+=W[i]+8}tot-=8;var x=640-tot/2;for(var i=0;i<6;i++){OX.push(x+W[i]/2);x+=W[i]+8}})();
+function infl(t){var s=0.5,k;for(k=0;k<6;k++){var t0=0.5+0.3*k,p=clamp((t-t0)/0.18,0,1);s+=0.09*ease(p)}return s}
+function stroke(t){var k=Math.floor((t-0.5)/0.3);if(t<0.5||k>5)return 0;var p=(t-0.5-0.3*k)/0.3;return p<0.6?ease(p/0.6):1-ease((p-0.6)/0.4)}
+function frame(t){
+  var s=infl(t),sag=clamp(1-(s-0.5)/0.5,0,1);
+  if(t>2.0)s=1+0.07*Math.sin((t-2.0)*18)*Math.exp(-(t-2.0)*5);
+  var plate=RR(150,215,980,380,60,P.cream,P.ink)+T('ВАДИК',640,545,170,P.ink);
+  for(var i=0;i<6;i++){var r=(i%2?1:-1)*(10+i*4)*sag,dy=Math.abs(Math.sin(i*1.7))*34*sag;
+    plate+='<g transform="translate(640,'+(SY-40)+') scale('+s+') translate(-640,'+(-(SY-40))+')"><g transform="translate('+OX[i]+','+(SY+dy)+') rotate('+r+')">'+T(L[i],0,0,FS,P.roseD)+'</g></g>'}
+  plate='<g transform="translate(-110,0) rotate(-3 640 405)">'+plate+'</g>';
+  var st=stroke(t),hy=st*70;
+  var hose=0,sw=16+st*8;
+  var pump='<path d="M1100 540 C 1060 700, 700 710, 540 590" fill="none" stroke="'+P.creamD+'" stroke-width="'+sw+'" stroke-linecap="round"/>'
+   +RR(1040,520,150,34,14,P.mauve,P.night,8,10)+RR(1070,360,90,170,20,P.teal,P.tealD,8,10)
+   +RR(1105,250+hy,20,120,8,P.cream,null)+RR(1050,226+hy,140,34,14,P.apr,P.roseD,8,10);
+  return SVG(P.indigo,pump+plate)}
+window.frame=frame;window.__ok=1;
+</script>

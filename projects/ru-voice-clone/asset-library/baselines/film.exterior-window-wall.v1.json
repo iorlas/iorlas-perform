@@ -1,0 +1,63 @@
+{
+  "id": "film.exterior-window-wall.v1",
+  "kind": "environment",
+  "name": "Short exterior wall with existing window aperture",
+  "aliases": [
+    "short exterior wall with existing window aperture",
+    "plaster",
+    "window-aperture",
+    "exterior-corner"
+  ],
+  "features": [
+    "plaster",
+    "window-aperture",
+    "exterior-corner"
+  ],
+  "appearance": {
+    "description": "Short exterior wall with existing window aperture",
+    "analogy": "A window wall ending at the apartment exterior corner; street continues beyond it",
+    "materials": "Source timber/plaster with authored architectural geometry",
+    "condition": "Winter apartment/street"
+  },
+  "dimensions_m": [
+    4.200000286102295,
+    3.1999998092651367,
+    0.15999921411275864
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.exterior-window-wall.v1.glb",
+  "glb_sha256": "713b33807ff71436188c17c420c90c650ff29a43a3af78427acf8a73ea43225f",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "planar_axes": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "owner_approved": false,
+    "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+    "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+    "source_asset": "ithappy.Interior_Realistic.wall_003",
+    "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+    "derivation": {
+      "tool": "asset-library/tools/build_impossible_set.py",
+      "baseline": "film.north-wall.v1",
+      "geometry_sha256": "16b613425b2c1c3ab3f7c5145be6761482b8457d68130d094a95522e89ae977b",
+      "additional_geometry": "Project-authored architectural shell where present"
+    }
+  },
+  "architecture": {
+    "world_origin_m": [
+      -1.8999998569488525,
+      0.0,
+      -3.3527612686157227e-08
+    ]
+  }
+}

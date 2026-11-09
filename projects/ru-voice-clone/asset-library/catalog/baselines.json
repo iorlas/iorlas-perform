@@ -1,0 +1,2462 @@
+{
+  "schema": "object-baselines/1",
+  "assets": [
+    {
+      "id": "paper.floor.v1",
+      "kind": "floor",
+      "name": "Painted timber plank floor",
+      "aliases": [
+        "floor",
+        "floor",
+        "painted timber plank floor"
+      ],
+      "features": [
+        "planks"
+      ],
+      "appearance": {
+        "analogy": "Worn painted floorboards in an older Russian apartment",
+        "silhouette": "Painted timber plank floor",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        8,
+        0.16,
+        6
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            -0.08,
+            0
+          ],
+          "size_m": [
+            8,
+            0.16,
+            6
+          ],
+          "color": "657572",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -4.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -3.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -3.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -2.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -2.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -1.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -1.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            1.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            1.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            2.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            2.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            3.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            3.5,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            4.0,
+            0.002,
+            0
+          ],
+          "size_m": [
+            0.009,
+            0.003,
+            6
+          ],
+          "color": "52635f",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "52635f",
+        "657572"
+      ]
+    },
+    {
+      "id": "paper.wall.v1",
+      "kind": "wall",
+      "name": "Plain plaster wall",
+      "aliases": [
+        "wall",
+        "wall",
+        "plain plaster wall"
+      ],
+      "features": [
+        "skirting"
+      ],
+      "appearance": {
+        "analogy": "A painted interior plaster wall with a dark timber skirting board",
+        "silhouette": "Plain plaster wall",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        8,
+        3.2,
+        0.16
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            1.6,
+            0
+          ],
+          "size_m": [
+            8,
+            3.2,
+            0.16
+          ],
+          "color": "99aaa5",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.09,
+            0.12
+          ],
+          "size_m": [
+            8,
+            0.18,
+            0.07
+          ],
+          "color": "536963",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "536963",
+        "99aaa5"
+      ]
+    },
+    {
+      "id": "paper.window.v1",
+      "kind": "window",
+      "name": "Cross-mullioned blue window",
+      "aliases": [
+        "window",
+        "window",
+        "cross-mullioned blue window"
+      ],
+      "features": [
+        "four-panes",
+        "sill"
+      ],
+      "appearance": {
+        "analogy": "An old timber double window, four blue panes, broad sill",
+        "silhouette": "Cross-mullioned blue window",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        1.8,
+        1.5,
+        0.35
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.75,
+            0
+          ],
+          "size_m": [
+            1.65,
+            1.36,
+            0.16
+          ],
+          "color": "3c535a",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.75,
+            0.1
+          ],
+          "size_m": [
+            1.43,
+            1.13,
+            0.025
+          ],
+          "color": "688fa4",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.75,
+            0.14
+          ],
+          "size_m": [
+            0.055,
+            1.16,
+            0.06
+          ],
+          "color": "c5c8b4",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.75,
+            0.14
+          ],
+          "size_m": [
+            1.48,
+            0.055,
+            0.06
+          ],
+          "color": "c5c8b4",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.04,
+            0.16
+          ],
+          "size_m": [
+            1.8,
+            0.1,
+            0.35
+          ],
+          "color": "c5c8b4",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "3c535a",
+        "688fa4",
+        "c5c8b4"
+      ]
+    },
+    {
+      "id": "paper.radiator.v1",
+      "kind": "radiator",
+      "name": "Nine-section radiator",
+      "aliases": [
+        "radiator",
+        "radiator",
+        "nine-section radiator"
+      ],
+      "features": [
+        "nine-sections"
+      ],
+      "appearance": {
+        "analogy": "An old cast-iron domestic radiator under the window",
+        "silhouette": "Nine-section radiator",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        1.4,
+        0.68,
+        0.16
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            -0.62,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.47,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.32,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.17000000000000004,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.020000000000000018,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.13,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.2799999999999999,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.43000000000000005,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.58,
+            0.34,
+            0
+          ],
+          "size_m": [
+            0.095,
+            0.68,
+            0.16
+          ],
+          "color": "bac1b3",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "bac1b3"
+      ]
+    },
+    {
+      "id": "paper.table.v1",
+      "kind": "table",
+      "name": "Small rectangular writing table",
+      "aliases": [
+        "table",
+        "table",
+        "small rectangular writing table"
+      ],
+      "features": [
+        "four-legs",
+        "rectangular-top"
+      ],
+      "appearance": {
+        "analogy": "A plain four-legged wooden apartment desk with a thick rectangular top",
+        "silhouette": "Small rectangular writing table",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        1,
+        0.805,
+        0.68
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.76,
+            0
+          ],
+          "size_m": [
+            1,
+            0.09,
+            0.68
+          ],
+          "color": "b29970",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.4,
+            0.36,
+            -0.25
+          ],
+          "size_m": [
+            0.055,
+            0.72,
+            0.055
+          ],
+          "color": "6f7563",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.4,
+            0.36,
+            0.25
+          ],
+          "size_m": [
+            0.055,
+            0.72,
+            0.055
+          ],
+          "color": "6f7563",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.4,
+            0.36,
+            -0.25
+          ],
+          "size_m": [
+            0.055,
+            0.72,
+            0.055
+          ],
+          "color": "6f7563",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.4,
+            0.36,
+            0.25
+          ],
+          "size_m": [
+            0.055,
+            0.72,
+            0.055
+          ],
+          "color": "6f7563",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "6f7563",
+        "b29970"
+      ],
+      "surfaces": {
+        "top": {
+          "origin_m": [
+            0,
+            0.805,
+            0
+          ],
+          "size_m": [
+            1,
+            0.68
+          ]
+        }
+      },
+      "clearance_under_m": 0.7
+    },
+    {
+      "id": "paper.chair.v1",
+      "kind": "chair",
+      "name": "Straight-backed timber chair",
+      "aliases": [
+        "chair",
+        "chair",
+        "straight-backed timber chair"
+      ],
+      "features": [
+        "four-legs",
+        "backrest"
+      ],
+      "appearance": {
+        "analogy": "A modest Soviet-style kitchen chair, flat seat and solid backrest",
+        "silhouette": "Straight-backed timber chair",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.46,
+        1.115,
+        0.48
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.46,
+            0
+          ],
+          "size_m": [
+            0.46,
+            0.065,
+            0.48
+          ],
+          "color": "a38b64",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.79,
+            0.22
+          ],
+          "size_m": [
+            0.46,
+            0.65,
+            0.055
+          ],
+          "color": "a38b64",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.18,
+            0.22,
+            -0.17
+          ],
+          "size_m": [
+            0.045,
+            0.44,
+            0.045
+          ],
+          "color": "646c5c",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.18,
+            0.22,
+            0.18
+          ],
+          "size_m": [
+            0.045,
+            0.44,
+            0.045
+          ],
+          "color": "646c5c",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.18,
+            0.22,
+            -0.17
+          ],
+          "size_m": [
+            0.045,
+            0.44,
+            0.045
+          ],
+          "color": "646c5c",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.18,
+            0.22,
+            0.18
+          ],
+          "size_m": [
+            0.045,
+            0.44,
+            0.045
+          ],
+          "color": "646c5c",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "646c5c",
+        "a38b64"
+      ]
+    },
+    {
+      "id": "paper.mug.v1",
+      "kind": "mug",
+      "name": "Plain ceramic tumbler",
+      "aliases": [
+        "mug",
+        "mug",
+        "plain ceramic tumbler"
+      ],
+      "features": [
+        "cream",
+        "cylindrical"
+      ],
+      "appearance": {
+        "analogy": "A small unmarked cream ceramic drinking tumbler",
+        "silhouette": "Plain ceramic tumbler",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.15,
+        0.17,
+        0.15
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0,
+            0.085,
+            0
+          ],
+          "size_m": [
+            0.075,
+            0.17,
+            0.075
+          ],
+          "color": "d0c6aa",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "d0c6aa"
+      ]
+    },
+    {
+      "id": "paper.book.v1",
+      "kind": "book",
+      "name": "Closed dark notebook",
+      "aliases": [
+        "book",
+        "book",
+        "closed dark notebook"
+      ],
+      "features": [
+        "closed",
+        "rectangular"
+      ],
+      "appearance": {
+        "analogy": "A pocket-sized clothbound dark green notebook",
+        "silhouette": "Closed dark notebook",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.24,
+        0.025,
+        0.3
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.0125,
+            0
+          ],
+          "size_m": [
+            0.24,
+            0.025,
+            0.3
+          ],
+          "color": "53625e",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "53625e"
+      ]
+    },
+    {
+      "id": "paper.cupboard.v1",
+      "kind": "cupboard",
+      "name": "Panelled timber cupboard",
+      "aliases": [
+        "cupboard",
+        "cupboard",
+        "panelled timber cupboard"
+      ],
+      "features": [
+        "right-hinge",
+        "left-handle",
+        "two-shelves"
+      ],
+      "appearance": {
+        "analogy": "A narrow freestanding wooden pantry cupboard; right-hand hinge, left vertical handle, two shelves, paper warning label",
+        "silhouette": "Panelled timber cupboard",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        1.12,
+        2.1,
+        0.78
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            1.05,
+            -0.36
+          ],
+          "size_m": [
+            1.06,
+            2.1,
+            0.08
+          ],
+          "color": "33433f",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.53,
+            1.05,
+            0
+          ],
+          "size_m": [
+            0.08,
+            2.1,
+            0.78
+          ],
+          "color": "7f7961",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.53,
+            1.05,
+            0
+          ],
+          "size_m": [
+            0.08,
+            2.1,
+            0.78
+          ],
+          "color": "7f7961",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.05,
+            0
+          ],
+          "size_m": [
+            1.12,
+            0.1,
+            0.78
+          ],
+          "color": "8e8568",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            2.05,
+            0
+          ],
+          "size_m": [
+            1.12,
+            0.1,
+            0.78
+          ],
+          "color": "8e8568",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.61,
+            -0.03
+          ],
+          "size_m": [
+            1,
+            0.055,
+            0.67
+          ],
+          "color": "8e8568",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            1.55,
+            -0.03
+          ],
+          "size_m": [
+            1,
+            0.055,
+            0.67
+          ],
+          "color": "8e8568",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            1.07,
+            -0.302
+          ],
+          "size_m": [
+            0.96,
+            1.9,
+            0.01
+          ],
+          "color": "a78a4a",
+          "name": "",
+          "parent": "",
+          "emission": "7b5424"
+        },
+        {
+          "shape": "pivot",
+          "name": "door",
+          "position_m": [
+            0.5,
+            0,
+            0.37
+          ]
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.5,
+            1.05,
+            0
+          ],
+          "size_m": [
+            1,
+            2.02,
+            0.055
+          ],
+          "color": "9d9273",
+          "name": "",
+          "parent": "door"
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.5,
+            0.2,
+            0.035
+          ],
+          "size_m": [
+            0.82,
+            0.045,
+            0.025
+          ],
+          "color": "7d785f",
+          "name": "",
+          "parent": "door"
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.5,
+            1.9,
+            0.035
+          ],
+          "size_m": [
+            0.82,
+            0.045,
+            0.025
+          ],
+          "color": "7d785f",
+          "name": "",
+          "parent": "door"
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.9,
+            1.05,
+            0.035
+          ],
+          "size_m": [
+            0.04,
+            1.75,
+            0.025
+          ],
+          "color": "7d785f",
+          "name": "",
+          "parent": "door"
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.1,
+            1.05,
+            0.035
+          ],
+          "size_m": [
+            0.04,
+            1.75,
+            0.025
+          ],
+          "color": "7d785f",
+          "name": "",
+          "parent": "door"
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.93,
+            1.15,
+            0.05
+          ],
+          "size_m": [
+            0.035,
+            0.18,
+            0.045
+          ],
+          "color": "3e514d",
+          "name": "handle",
+          "parent": "door"
+        },
+        {
+          "shape": "svg",
+          "name": "label",
+          "parent": "door",
+          "position_m": [
+            -0.5,
+            1.63,
+            0.045
+          ],
+          "file": "res://assets/door-label.svg",
+          "pixel_size": 0.0011
+        }
+      ],
+      "color_slots": [
+        "33433f",
+        "3e514d",
+        "7d785f",
+        "7f7961",
+        "8e8568",
+        "9d9273",
+        "a78a4a"
+      ],
+      "anchors": {
+        "handle_closed_m": [
+          -0.43,
+          1.15,
+          0.42
+        ]
+      },
+      "interior_m": [
+        0.94,
+        1.86,
+        0.65
+      ],
+      "surfaces": {
+        "lower_shelf": {
+          "origin_m": [
+            0,
+            0.6375,
+            -0.03
+          ],
+          "size_m": [
+            0.94,
+            0.65
+          ]
+        },
+        "upper_shelf": {
+          "origin_m": [
+            0,
+            1.5775,
+            -0.03
+          ],
+          "size_m": [
+            0.94,
+            0.65
+          ]
+        }
+      }
+    },
+    {
+      "id": "paper.jar.v1",
+      "kind": "jar",
+      "name": "Preserving jar",
+      "aliases": [
+        "jar",
+        "jar",
+        "preserving jar"
+      ],
+      "features": [
+        "cylindrical",
+        "lid"
+      ],
+      "appearance": {
+        "analogy": "A short opaque preserving jar with a screw lid",
+        "silhouette": "Preserving jar",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.24,
+        0.25,
+        0.24
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0,
+            0.125,
+            0
+          ],
+          "size_m": [
+            0.12,
+            0.25,
+            0.12
+          ],
+          "color": "b7b49b",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0,
+            0.252,
+            0
+          ],
+          "size_m": [
+            0.125,
+            0.025,
+            0.125
+          ],
+          "color": "76806a",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "76806a",
+        "b7b49b"
+      ]
+    },
+    {
+      "id": "paper.carton.v1",
+      "kind": "carton",
+      "name": "Small paper carton",
+      "aliases": [
+        "carton",
+        "carton",
+        "small paper carton"
+      ],
+      "features": [
+        "paper",
+        "rectangular"
+      ],
+      "appearance": {
+        "analogy": "An unbranded folded kraft-paper food carton",
+        "silhouette": "Small paper carton",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.24,
+        0.23,
+        0.29
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.115,
+            0
+          ],
+          "size_m": [
+            0.24,
+            0.23,
+            0.29
+          ],
+          "color": "c1ac7c",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "c1ac7c"
+      ]
+    },
+    {
+      "id": "paper.rotary-phone.v1",
+      "kind": "telephone",
+      "name": "Compact rotary desk telephone",
+      "aliases": [
+        "telephone",
+        "rotary-phone",
+        "compact rotary desk telephone"
+      ],
+      "features": [
+        "rotary-dial",
+        "handset",
+        "coiled-cord",
+        "desk-phone"
+      ],
+      "appearance": {
+        "analogy": "Soviet VEF TA-68-type rotary desk telephone: squat trapezoid-like base, separate horizontal handset, circular finger dial and a short coiled cord; a visual analogy, not an exact branded replica",
+        "silhouette": "Compact rotary desk telephone",
+        "materials": "Matte paper-like muted surfaces; visible thickness and joints",
+        "condition": "Lightly worn, domestic interior"
+      },
+      "dimensions_m": [
+        0.35,
+        0.15,
+        0.25
+      ],
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "review_status": "candidate",
+      "provenance": {
+        "author": "Project-authored procedural geometry",
+        "license": "project-owned",
+        "source": "asset-library/tools/seed_poc_catalog.py"
+      },
+      "recipe": [
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.045,
+            0
+          ],
+          "size_m": [
+            0.26,
+            0.09,
+            0.22
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0,
+            0.1,
+            -0.055
+          ],
+          "size_m": [
+            0.29,
+            0.045,
+            0.055
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            -0.115,
+            0.115,
+            -0.055
+          ],
+          "size_m": [
+            0.065,
+            0.07,
+            0.075
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "box",
+          "position_m": [
+            0.115,
+            0.115,
+            -0.055
+          ],
+          "size_m": [
+            0.065,
+            0.07,
+            0.075
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0,
+            0.092,
+            0.028
+          ],
+          "size_m": [
+            0.065,
+            0.009,
+            0.065
+          ],
+          "color": "b0ac93",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0,
+            0.098,
+            0.028
+          ],
+          "size_m": [
+            0.019,
+            0.004,
+            0.019
+          ],
+          "color": "e1d8bd",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0.0,
+            0.098,
+            0.072
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0.025862551100868818,
+            0.098,
+            0.06359674775249768
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0.04184648671698675,
+            0.098,
+            0.041596747752497686
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0.04184648671698676,
+            0.098,
+            0.014403252247502319
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            0.02586255110086882,
+            0.098,
+            -0.00759674775249768
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            5.388445916248354e-18,
+            0.098,
+            -0.015999999999999997
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.02586255110086881,
+            0.098,
+            -0.007596747752497687
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.04184648671698675,
+            0.098,
+            0.014403252247502309
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.04184648671698676,
+            0.098,
+            0.04159674775249768
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.025862551100868825,
+            0.098,
+            0.06359674775249768
+          ],
+          "size_m": [
+            0.006,
+            0.004,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16,
+            0.012,
+            -0.06
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1548462585020985,
+            0.012,
+            -0.054
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1521164021600923,
+            0.012,
+            -0.048
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.153094325066809,
+            0.012,
+            -0.041999999999999996
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15732009479875275,
+            0.012,
+            -0.036
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16280626582151697,
+            0.012,
+            -0.03
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1669726061793087,
+            0.012,
+            -0.023999999999999994
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16785962090099465,
+            0.012,
+            -0.017999999999999995
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16505013310297859,
+            0.012,
+            -0.011999999999999997
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1598654887961252,
+            0.012,
+            -0.005999999999999998
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1547441072102497,
+            0.012,
+            0.0
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.152094654128984,
+            0.012,
+            0.006000000000000005
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15316320873529377,
+            0.012,
+            0.01200000000000001
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15744721310120519,
+            0.012,
+            0.018000000000000002
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16293183303401543,
+            0.012,
+            0.024000000000000007
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16703756607977335,
+            0.012,
+            0.03
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16783342183321054,
+            0.012,
+            0.036000000000000004
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16494509689789627,
+            0.012,
+            0.04200000000000001
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.1597310156222309,
+            0.012,
+            0.048
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15464344190242718,
+            0.012,
+            0.054000000000000006
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15207514115444104,
+            0.012,
+            0.06
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15323402535085653,
+            0.012,
+            0.066
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.15757505314603437,
+            0.012,
+            0.07200000000000001
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        },
+        {
+          "shape": "cylinder",
+          "position_m": [
+            -0.16305657133747206,
+            0.012,
+            0.07800000000000001
+          ],
+          "size_m": [
+            0.006,
+            0.012,
+            0.006
+          ],
+          "color": "303c3e",
+          "name": "",
+          "parent": ""
+        }
+      ],
+      "color_slots": [
+        "303c3e",
+        "b0ac93",
+        "e1d8bd"
+      ]
+    },
+    {
+      "id": "ithappy.carpet_019",
+      "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/carpet/carpet_019.fbx",
+      "source_sha256": "00ae56221fd549b9f6e540b3a5c267a6b7f466e8eb9e4e54ad44ff97a502a6d8",
+      "private_glb": "/private/tmp/ru-film-private-assets/ithappy-interior/carpet_019.glb",
+      "glb_sha256": "144cd0f5cb50e6170ee7b1f4cfbc02c5388ba0031ad3feab5287bb3cd09e1fd2",
+      "dimensions_m": [
+        2.4533984661102295,
+        0.053307078707092614,
+        2.468209981918335
+      ],
+      "mesh_count": 1,
+      "triangles": 220,
+      "material_slots": [
+        "color_high_rough.003",
+        "color_medium_rough.002"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "candidate",
+      "redistribute_raw": false,
+      "kind": "rug",
+      "name": "Square domestic rug",
+      "aliases": [
+        "rug",
+        "square domestic rug",
+        "carpet_019"
+      ],
+      "features": [
+        "rug",
+        "licensed-mesh"
+      ],
+      "appearance": {
+        "analogy": "A low square woven floor rug, original ITHappy carpet_019",
+        "materials": "Original pack materials, base-colour textures recovered from Unity material GUIDs",
+        "condition": "As supplied; inspect before approval"
+      },
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "provenance": {
+        "author": "ITHappy Studios",
+        "license": "ITHappy One-Time Purchase",
+        "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/carpet/carpet_019.fbx",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      }
+    },
+    {
+      "id": "ithappy.coffee_table_017",
+      "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/coffee_table/coffee_table_017.fbx",
+      "source_sha256": "67e255cf1b0b69e2cfc6380bed8b994339a622d9ab3f2c050f594182fdc40021",
+      "private_glb": "/private/tmp/ru-film-private-assets/ithappy-interior/coffee_table_017.glb",
+      "glb_sha256": "81b74513eb66592b93d72ffe64b54437f431855d14d06520bc1a4143b8ab7d7a",
+      "dimensions_m": [
+        0.7050806879997253,
+        0.7536459577343706,
+        0.66250941157341
+      ],
+      "mesh_count": 1,
+      "triangles": 140,
+      "material_slots": [
+        "color_medium_rough.003",
+        "wood_4"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "candidate",
+      "redistribute_raw": false,
+      "kind": "side-table",
+      "name": "Round grey-top side table",
+      "aliases": [
+        "side-table",
+        "round grey-top side table",
+        "coffee_table_017"
+      ],
+      "features": [
+        "side-table",
+        "licensed-mesh"
+      ],
+      "appearance": {
+        "analogy": "A small round-to-oval grey tabletop on splayed wooden legs, original ITHappy coffee_table_017",
+        "materials": "Original pack materials, base-colour textures recovered from Unity material GUIDs",
+        "condition": "As supplied; inspect before approval"
+      },
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "provenance": {
+        "author": "ITHappy Studios",
+        "license": "ITHappy One-Time Purchase",
+        "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/coffee_table/coffee_table_017.fbx",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      }
+    },
+    {
+      "id": "ithappy.door_016",
+      "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/door/door_016.fbx",
+      "source_sha256": "d907c630e73c901fa17d6b4a966fc8e341611dbb0b3ea33772449c90433b6612",
+      "private_glb": "/private/tmp/ru-film-private-assets/ithappy-interior/door_016.glb",
+      "glb_sha256": "4c21a49f7bb2427b69dd74dde053327929192929a83b4bea2f9772408c209fc1",
+      "dimensions_m": [
+        0.9514605545043082,
+        2.1522808310975208,
+        0.32575422525405884
+      ],
+      "mesh_count": 1,
+      "triangles": 284,
+      "material_slots": [
+        "metal_medium_rough.002",
+        "wood_7"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "candidate",
+      "redistribute_raw": false,
+      "kind": "door",
+      "name": "Interior timber door",
+      "aliases": [
+        "door",
+        "interior timber door",
+        "door_016"
+      ],
+      "features": [
+        "door",
+        "licensed-mesh"
+      ],
+      "appearance": {
+        "analogy": "An interior wooden door with its frame and metal handle, original ITHappy door_016",
+        "materials": "Original pack materials, base-colour textures recovered from Unity material GUIDs",
+        "condition": "As supplied; inspect before approval"
+      },
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "provenance": {
+        "author": "ITHappy Studios",
+        "license": "ITHappy One-Time Purchase",
+        "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/door/door_016.fbx",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      }
+    },
+    {
+      "id": "ithappy.sofa_003",
+      "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/sofa/sofa_003.fbx",
+      "source_sha256": "a67ff0742b1e7674071cab3335c17e79337084a25a021e91716292be8530f5fd",
+      "private_glb": "/private/tmp/ru-film-private-assets/ithappy-interior/sofa_003.glb",
+      "glb_sha256": "c57758b3ba90894a427998b42329a61e05eae1192f267e394fbbf58e3caf0a6d",
+      "dimensions_m": [
+        2.2993847131729126,
+        1.0765192144497746,
+        1.357238531112671
+      ],
+      "mesh_count": 1,
+      "triangles": 504,
+      "material_slots": [
+        "color_high_rough.015",
+        "leather_2"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "candidate",
+      "redistribute_raw": false,
+      "kind": "sofa",
+      "name": "Upholstered three-seat sofa",
+      "aliases": [
+        "sofa",
+        "upholstered three-seat sofa",
+        "sofa_003"
+      ],
+      "features": [
+        "sofa",
+        "licensed-mesh"
+      ],
+      "appearance": {
+        "analogy": "A low contemporary upholstered sofa with separate cushions, original ITHappy sofa_003",
+        "materials": "Original pack materials, base-colour textures recovered from Unity material GUIDs",
+        "condition": "As supplied; inspect before approval"
+      },
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "provenance": {
+        "author": "ITHappy Studios",
+        "license": "ITHappy One-Time Purchase",
+        "source": "/Users/iorlas/Workspaces/lifesim-assets/ithappy/Interior_Realistic/Meshes/sofa/sofa_003.fbx",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      }
+    },
+    {
+      "id": "ithappy.kitchen_table_003",
+      "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_003.fbx",
+      "source_sha256": "cc16657f527d6ac2bf08fc0e612aee2dd15e5e49c53847754fe4d10d3ecfcb00",
+      "private_glb": "/private/tmp/ru-film-private-assets/Interior_Realistic/kitchen_table_003.glb",
+      "glb_sha256": "3a806b780a3fcef5fec3a8f0baefbc01fe0817ccd2729dc970fefc12cb2ab357",
+      "dimensions_m": [
+        2.044076442718506,
+        0.9171701287851022,
+        1.228991448879242
+      ],
+      "mesh_count": 1,
+      "triangles": 100,
+      "material_slots": [
+        "wood_2.001"
+      ],
+      "license": "ITHappy One-Time Purchase",
+      "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+      "review_status": "candidate",
+      "redistribute_raw": false,
+      "kind": "table",
+      "name": "Rectangular timber table from NAS",
+      "aliases": [
+        "wooden table",
+        "writing table",
+        "kitchen table",
+        "four legs"
+      ],
+      "features": [
+        "four-legs",
+        "rectangular-top",
+        "licensed-mesh"
+      ],
+      "appearance": {
+        "analogy": "ITHappy kitchen_table_003: solid rectangular wood top and four straight wooden legs, repurposed as an apartment writing table",
+        "materials": "Original wood and atlas textures",
+        "condition": "As supplied"
+      },
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "surfaces": {
+        "top": {
+          "origin_m": [
+            0,
+            0.9171701287851022,
+            0
+          ],
+          "size_m": [
+            1.9940764427185058,
+            1.178991448879242
+          ]
+        }
+      },
+      "clearance_under_m": 0.7571701287851021,
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_003.fbx",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "visual_review": "Confirmed rectangular timber top and four legs in reviews/nas-furniture-candidates.png; selected for scene review, not user-approved."
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # video: process, stop points, review
 
+## Film branch
+For films, `../film/SKILL.md` owns development: treatment → screenplay and custom cast briefs → rough storyboard/animatic with temporary sound → performances integrated into the edit → production design/art → render/mix. A film's action and silence determine timing alongside speech. The audio-first ordering below applies to audio-led episodes only. Do not add narration to satisfy that ordering. Existing user authorization governs review stops; do not request the same approval repeatedly. Preserve prior drafts and frozen assets; commit only when separately authorized.
+
 ## The episode flow (stop points marked STOP; the human decides at each)
 
 ```

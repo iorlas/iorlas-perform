@@ -1,0 +1,39 @@
+{
+  "pass": true,
+  "renderer": "Blender Cycles / Metal GPU",
+  "duration": 12,
+  "frames": 360,
+  "size": [
+    1280,
+    720
+  ],
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "sha256": "dc2a4dd52947b712db6e592eb80ff9a7b3291eb95d324772904c77cec025835c",
+  "native_frame_count": 360,
+  "encoded_frame_comparisons": [
+    {
+      "frame": 1,
+      "native_encoding_mean_absolute_error": 1.673395061728395
+    },
+    {
+      "frame": 112,
+      "native_encoding_mean_absolute_error": 1.6129938271604938
+    },
+    {
+      "frame": 172,
+      "native_encoding_mean_absolute_error": 1.4684104938271605
+    },
+    {
+      "frame": 274,
+      "native_encoding_mean_absolute_error": 1.6108024691358025
+    },
+    {
+      "frame": 360,
+      "native_encoding_mean_absolute_error": 1.620439814814815
+    }
+  ],
+  "audio_rms_dbfs": -43.76847753176076,
+  "audio_peak_dbfs": -16.789767706350972,
+  "sampled_black_frames": false
+}

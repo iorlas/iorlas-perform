@@ -1,0 +1,1564 @@
+{
+  "id": "proto",
+  "version": "0.3.0",
+  "look": "cutout",
+  "seed": 0,
+  "description": "Parametric prototype rig: one drawing module, characters are parameter dicts (body, build, hair, hairStyle, skin, top, pants, shoe, outfit, eyes, hands, height). All lengths in head units (1 head = 64 px = 0.25 m; see video/world.json). Hand = 0.75 head by construction. Optional appearance.expressive enables stronger custom-face eyelids, mirrored brows, pupils and mouth curves.",
+  "module": {
+    "file": "art/proto_cut.js",
+    "registers": {
+      "rig": "HF.RIGS.proto",
+      "data": "HF.RIG.proto",
+      "expressions": "HF.EXPR",
+      "poses": "HF.POSES",
+      "characters": "HF.CHARS",
+      "helpers": "HF.PROTO",
+      "looks": "HF.LOOKS",
+      "measure": "HF.PROTO.measure"
+    },
+    "purity": "pure function of (st, ch); no randomness",
+    "also": [
+      "art/styles.js",
+      "art/contact.js",
+      "art/looks/paper.js",
+      "art/looks/vadik.js",
+      "art/looks/mihalych.js",
+      "art/looks/mama.js",
+      "art/looks/hooded.js",
+      "art/looks/monster.js",
+      "art/looks/female.js",
+      "art/looks/palych.js",
+      "art/looks/stas.js",
+      "art/looks/paper_views.js",
+      "art/capabilities.js",
+      "art/accessories.js",
+      "art/appearance.js"
+    ]
+  },
+  "space": {
+    "origin": "neck base",
+    "y_axis": "down",
+    "units": "px",
+    "head_px": 64,
+    "floor_y": "computed per body and pose: HF.PROTO.geometry(ch,pose).A.floor_y (adult_m standing 376)"
+  },
+  "dim": {
+    "head": 64,
+    "neck_gap": 8,
+    "crown_to_neck_base": 72
+  },
+  "units": {
+    "head_m": 0.25,
+    "bodies_heads": {
+      "adult_m": 7.0,
+      "adult_f": 6.75,
+      "elder": 6.5,
+      "child": 5.0
+    },
+    "hand_heads": 0.75,
+    "split_of_neck_to_floor": {
+      "torso": 0.409,
+      "thigh": 0.281,
+      "shin": 0.26,
+      "ankle": 0.05
+    },
+    "arm_of_neck_to_floor": {
+      "upper": 0.22,
+      "fore": 0.186
+    }
+  },
+  "anchors": [
+    "head_top",
+    "neck",
+    "pelvis",
+    "sh_L",
+    "sh_R",
+    "el_L",
+    "el_R",
+    "wr_L",
+    "wr_R",
+    "hip_L",
+    "hip_R",
+    "kn_L",
+    "kn_R",
+    "an_L",
+    "an_R",
+    "ft_L",
+    "ft_R"
+  ],
+  "palette": {
+    "skin": "#e2bd98",
+    "hair": "#5a3d2a",
+    "top": "#8d9299",
+    "pants": "#4a5160",
+    "shoe": "#2b2b33",
+    "eye": "#2a2230",
+    "lip": "#b8665a"
+  },
+  "parts": [
+    {
+      "name": "hair_back",
+      "draw": "Pt.hair_back"
+    },
+    {
+      "name": "legs",
+      "draw": "Pt.legs"
+    },
+    {
+      "name": "torso",
+      "draw": "Pt.torso"
+    },
+    {
+      "name": "neck",
+      "draw": "Pt.neck"
+    },
+    {
+      "name": "head",
+      "draw": "Pt.head"
+    },
+    {
+      "name": "arms",
+      "draw": "Pt.arms"
+    },
+    {
+      "name": "hand",
+      "draw": "Pt.hand"
+    }
+  ],
+  "pivots": {
+    "root": {
+      "at": "floor between feet"
+    },
+    "neck": {
+      "at": [
+        0,
+        0
+      ],
+      "note": "origin"
+    },
+    "pelvis": {
+      "at": "anchor pelvis",
+      "parent": "neck"
+    },
+    "shoulder_L_R": {
+      "at": "anchors sh_L/sh_R"
+    },
+    "elbow_L_R": {
+      "at": "IK"
+    },
+    "wrist_L_R": {
+      "at": "pose target h (heads from neck base)"
+    },
+    "hip_L_R": {
+      "at": "anchors hip_L/hip_R"
+    },
+    "knee_L_R": {
+      "at": "IK"
+    },
+    "ankle_L_R": {
+      "at": "IK"
+    }
+  },
+  "expressions": {
+    "neutral": {},
+    "glad": {},
+    "worried": {},
+    "angry": {},
+    "sad": {},
+    "surprised": {},
+    "afraid": {},
+    "wince": {}
+  },
+  "poses": [
+    "stand",
+    "sit",
+    "arm_raised",
+    "hands_on_hips",
+    "arms_crossed",
+    "shrug",
+    "point",
+    "phone_ear",
+    "cover_face",
+    "flinch",
+    "reach_side",
+    "slump_sit"
+  ],
+  "pose_keys": [
+    "lean",
+    "sh",
+    "head{tilt,yaw,dx,dy}",
+    "L/R{h:[x,y] in heads from the neck base, bend:0|1|-1, hand:kind, rot, abs}",
+    "legs{mode:stand|sit,spread}",
+    "view(front|side)",
+    "turn(-1..1)",
+    "back(0|1)",
+    "face(-1|1)",
+    "gait{nx,ny,fx,fy in heads;hipdy,nrot,frot}",
+    "chair(bool)"
+  ],
+  "parameters": {
+    "body": {
+      "values": [
+        "adult_m",
+        "adult_f",
+        "elder",
+        "child"
+      ]
+    },
+    "build": {
+      "values": [
+        "slim",
+        "average",
+        "broad"
+      ]
+    },
+    "hairStyle": {
+      "values": [
+        "bald",
+        "bob",
+        "buzz",
+        "long",
+        "ponytail",
+        "scarf",
+        "short",
+        "sides",
+        "spiky"
+      ]
+    },
+    "outfit": {
+      "values": [
+        "tee",
+        "dress",
+        "coat"
+      ]
+    },
+    "eyes": {
+      "values": [
+        "dots",
+        "pits",
+        "pupils"
+      ]
+    },
+    "hands": {
+      "values": [
+        "mitten",
+        "fingers"
+      ]
+    },
+    "height": {
+      "default": 1,
+      "note": "uniform scale of the whole figure, applied last"
+    },
+    "colours": [
+      "skin",
+      "hair",
+      "top",
+      "pants",
+      "shoe",
+      "eye",
+      "lip"
+    ],
+    "style": {
+      "values": [
+        "real",
+        "serious",
+        "stylized",
+        "cute"
+      ]
+    },
+    "accent": {
+      "type": "colour",
+      "note": "one saturated accent: tie, scarf, lanyard"
+    },
+    "face": {
+      "values": [
+        "oval",
+        "round",
+        "square"
+      ]
+    },
+    "brows": {
+      "values": [
+        "wedge",
+        "bushy",
+        "none"
+      ]
+    },
+    "nose": {
+      "values": [
+        "ball",
+        "button",
+        "long",
+        "none"
+      ]
+    },
+    "glasses": {
+      "values": [
+        "none",
+        "round",
+        "square",
+        "sun"
+      ]
+    },
+    "beard": {
+      "values": [
+        "none",
+        "mustache",
+        "goatee"
+      ]
+    },
+    "neckline": {
+      "values": [
+        "crew",
+        "v",
+        "scoop",
+        "collar",
+        "turtle"
+      ]
+    },
+    "acc": {
+      "values": [
+        "none",
+        "scarf",
+        "lanyard"
+      ]
+    },
+    "cheeks": {
+      "type": "bool"
+    },
+    "hood": {
+      "type": "bool",
+      "note": "hooded head; draw state reveal 0..1 controls how much of the face is lit"
+    },
+    "hoodC": {
+      "type": "colour"
+    },
+    "asym": {
+      "type": "0..1",
+      "note": "3 degree lean, 4 degree head tilt, small head offset; breaks the symmetric mannequin look"
+    },
+    "tatter": {
+      "type": "0..1",
+      "note": "coat hem roughness"
+    },
+    "flare": {
+      "type": "0..1",
+      "note": "coat hem widening, lab-coat A-line"
+    },
+    "beardC": {
+      "type": "colour",
+      "note": "beard/mustache colour override (grey on dark hair)"
+    },
+    "ears": {
+      "type": "number",
+      "note": "ear scale, 1 default"
+    },
+    "glassT": {
+      "type": "number",
+      "note": "frame thickness scale"
+    },
+    "spike": {
+      "type": "number",
+      "note": "spiky hair height scale"
+    },
+    "lapel": {
+      "type": "flag",
+      "note": "bool, coat lapels"
+    },
+    "pocket": {
+      "type": "flag",
+      "note": "coat breast pocket: true|tubes"
+    },
+    "cig": {
+      "type": "flag",
+      "note": "bool, cigarette behind ear"
+    },
+    "look": {
+      "values": [
+        "paper",
+        "vadik",
+        "mihalych",
+        "mama",
+        "hooded",
+        "monster",
+        "kristina",
+        "friend",
+        "palych",
+        "stas"
+      ],
+      "note": "which look (set of part renderers) draws the character; the core skeleton is the same for all"
+    },
+    "pal": {
+      "type": "object",
+      "note": "look-specific palette overrides (vadik look)"
+    },
+    "v": {
+      "type": "object",
+      "note": "look-specific head variants (vadik look)"
+    },
+    "prop": {
+      "type": "object",
+      "note": "proportion overrides merged over the style and look fit: heads, sk, lw, handk, eyeK, headW, split (torso/thigh/shin/ankle), arm (upper/fore)"
+    },
+    "glove": {
+      "type": "colour",
+      "note": "hooded look: hand colour; default is the coat colour lightened 50%"
+    },
+    "mon": {
+      "type": "object",
+      "note": "monster look feature slots: horns 0..1, fangs bool, eyes n extra, claws bool, spots colour, brow bool; tail: bool|{length in heads,curl,color}, wings: bool|{span in heads,fold,color}"
+    },
+    "horn": {
+      "type": "colour"
+    },
+    "claw": {
+      "type": "colour"
+    },
+    "hat": {
+      "type": "string|object",
+      "values": [
+        "none",
+        "beanie",
+        "cap",
+        "brim",
+        "hardhat"
+      ],
+      "note": "independent of hairStyle; object {kind,color,band}"
+    },
+    "handTint": {
+      "type": "colour|object",
+      "note": "hands only: hex colour or {color,mix}; draw state hand_tint overrides this, including null to disable"
+    },
+    "appearance": {
+      "type": "object",
+      "description": "Optional world-owned path artwork and facial landmarks using shared skeleton/control system; see RIG.md"
+    }
+  },
+  "requires": {
+    "engine_api": 1,
+    "engine_verbs": [
+      "pose",
+      "express",
+      "gaze"
+    ],
+    "engine_globals": [],
+    "draw_state": [
+      "uid",
+      "pose",
+      "expr",
+      "mouth",
+      "gaze{x,y,cam}",
+      "t"
+    ]
+  },
+  "draw_order": [
+    "hair back",
+    "legs",
+    "torso (rotated by lean about the pelvis)",
+    "neck",
+    "head",
+    "arms+hands",
+    "one flat offset shadow under the whole figure"
+  ],
+  "known_weaknesses": [
+    "grip fingers barely show without a prop (rail, cup are set pieces)",
+    "sleeves and skirt are simple shapes; elder stoop skews a coat hem",
+    "source-native seated and eight-frame walk composition exists on mama, mihalych, kristina and friend; shared seating is available on every look",
+    "paper, hooded and monster provide front/three-quarter/profile; native rear views exist on vadik, mama, mihalych, kristina, friend, palych and stas",
+    "native hand drawings use the documented per-look fallbacks in CAPABILITIES.md",
+    "Vadik profile uses the approved fixed silhouette rather than the frontal skull variant fields"
+  ],
+  "hand_kinds": {
+    "open": "relaxed; style from ch.hands (mitten|fingers)",
+    "flat": "palm shown, fingers together, thumb spread",
+    "fist": "closed",
+    "point": "index finger out",
+    "grip": "wrapped round a rod or cup",
+    "phone": "holds an upright phone"
+  },
+  "looks": {
+    "contract": "HF.LOOKS.<name>={parts:{hair_back,legs,torso,neck,head,arms},handKind,hand,expr?,poses?,fit?,whole?,floor?,headFrame?}; core owns skeleton, IK, pose resolution, numeric expressions and default draw order; a look owns appearance and may compose its parts or measure shoe contact",
+    "registered": [
+      "paper",
+      "vadik",
+      "mihalych",
+      "mama",
+      "hooded",
+      "monster",
+      "kristina",
+      "friend",
+      "palych",
+      "stas"
+    ],
+    "poses": {
+      "paper": [
+        "stand_3q",
+        "stand_side"
+      ],
+      "vadik": [
+        "stand_side",
+        "stand_3q",
+        "back_view",
+        "arm_raised"
+      ],
+      "mihalych": [
+        "stand_3q",
+        "stand_side",
+        "back_view",
+        "sit_front",
+        "sit_side",
+        "walk_f0",
+        "walk_0",
+        "walk_f1",
+        "walk_1",
+        "walk_f2",
+        "walk_2",
+        "walk_f3",
+        "walk_3",
+        "walk_f4",
+        "walk_4",
+        "walk_f5",
+        "walk_5",
+        "walk_f6",
+        "walk_6",
+        "walk_f7",
+        "walk_7"
+      ],
+      "mama": [
+        "stand_3q",
+        "stand_side",
+        "back_view",
+        "sit_front",
+        "sit_3q",
+        "sit_side",
+        "sit_side_crossed",
+        "walk_f0",
+        "walk_f1",
+        "walk_f2",
+        "walk_f3",
+        "walk_f4",
+        "walk_f5",
+        "walk_f6",
+        "walk_f7"
+      ],
+      "hooded": [
+        "stand_3q",
+        "stand_side"
+      ],
+      "monster": [
+        "stand_3q",
+        "stand_side"
+      ],
+      "kristina": [
+        "stand_3q",
+        "stand_side",
+        "back_view",
+        "sit_front",
+        "sit_3q",
+        "sit_side",
+        "sit_side_crossed",
+        "walk_contact",
+        "walk_down",
+        "walk_contact_b",
+        "walk_passing",
+        "walk_f0",
+        "walk_f1",
+        "walk_f2",
+        "walk_f3",
+        "walk_f4",
+        "walk_f5",
+        "walk_f6",
+        "walk_f7"
+      ],
+      "friend": [
+        "stand_3q",
+        "stand_side",
+        "back_view",
+        "sit_front",
+        "sit_3q",
+        "sit_side",
+        "sit_side_crossed",
+        "walk_contact",
+        "walk_down",
+        "walk_contact_b",
+        "walk_passing",
+        "walk_f0",
+        "walk_f1",
+        "walk_f2",
+        "walk_f3",
+        "walk_f4",
+        "walk_f5",
+        "walk_f6",
+        "walk_f7"
+      ],
+      "palych": [
+        "stand_still",
+        "stand_fidget",
+        "hold_receiver",
+        "point_order",
+        "hold_prop",
+        "stand",
+        "stand_3q",
+        "back_view"
+      ],
+      "stas": [
+        "stand_still",
+        "stand_fidget",
+        "hold_receiver",
+        "hold_prop",
+        "stand",
+        "stand_3q",
+        "back_view"
+      ]
+    },
+    "capabilities": {
+      "paper": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": false
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "open",
+          "flat": "flat",
+          "fist": "fist",
+          "point": "point",
+          "grip": "grip",
+          "phone": "phone"
+        },
+        "limitations": []
+      },
+      "vadik": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_side",
+          "stand_3q",
+          "back_view"
+        ],
+        "authored_poses": [
+          "stand_side",
+          "stand_3q",
+          "back_view",
+          "arm_raised"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "neutral_anxious",
+          "side_glance",
+          "panic",
+          "pretend",
+          "shame",
+          "realize",
+          "blank",
+          "side_glance_l"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "relaxed",
+          "point": "point",
+          "grip": "grip",
+          "phone": "phone"
+        },
+        "limitations": [
+          "profile skull uses the approved fixed silhouette; v.hw/v.jw/v.fh/v.ch alter frontal skull only"
+        ]
+      },
+      "mihalych": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_side",
+          "walk_f0",
+          "walk_0",
+          "walk_f1",
+          "walk_1",
+          "walk_f2",
+          "walk_2",
+          "walk_f3",
+          "walk_3",
+          "walk_f4",
+          "walk_4",
+          "walk_f5",
+          "walk_5",
+          "walk_f6",
+          "walk_6",
+          "walk_f7",
+          "walk_7"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_side",
+          "walk_f0",
+          "walk_0",
+          "walk_f1",
+          "walk_1",
+          "walk_f2",
+          "walk_2",
+          "walk_f3",
+          "walk_3",
+          "walk_f4",
+          "walk_4",
+          "walk_f5",
+          "walk_5",
+          "walk_f6",
+          "walk_6",
+          "walk_f7",
+          "walk_7"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "tired_neutral",
+          "deadpan",
+          "panic",
+          "pretend",
+          "shame",
+          "realize",
+          "blank",
+          "soft_smile",
+          "drag"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": true
+        },
+        "walk": {
+          "frames": 8,
+          "native": true
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "fist",
+          "point": "relaxed",
+          "grip": "fist",
+          "phone": "fist"
+        },
+        "limitations": []
+      },
+      "mama": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "warm_default",
+          "soft_smile",
+          "worried_mom",
+          "proud_beam",
+          "scolding",
+          "suspicious",
+          "tearful_happy",
+          "laugh",
+          "panic",
+          "disappointed"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": true
+        },
+        "walk": {
+          "frames": 8,
+          "native": true
+        },
+        "hand_shapes": {
+          "open": "mitten",
+          "flat": "mitten",
+          "fist": "mitten",
+          "point": "mitten",
+          "grip": "grip",
+          "phone": "grip"
+        },
+        "limitations": []
+      },
+      "hooded": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": false
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "open",
+          "flat": "flat",
+          "fist": "fist",
+          "point": "point",
+          "grip": "grip",
+          "phone": "phone"
+        },
+        "limitations": []
+      },
+      "monster": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": false
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "open",
+          "flat": "flat",
+          "fist": "fist",
+          "point": "point",
+          "grip": "grip",
+          "phone": "phone"
+        },
+        "limitations": []
+      },
+      "kristina": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_contact",
+          "walk_down",
+          "walk_contact_b",
+          "walk_passing",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_contact",
+          "walk_down",
+          "walk_contact_b",
+          "walk_passing",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "deadpan",
+          "smile",
+          "annoyed",
+          "hate_stare",
+          "embarrassed",
+          "laughing",
+          "panic",
+          "sidelong",
+          "sidelong_l"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": true
+        },
+        "walk": {
+          "frames": 8,
+          "native": true
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "relaxed",
+          "point": "relaxed",
+          "grip": "grip",
+          "phone": "grip"
+        },
+        "limitations": []
+      },
+      "friend": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_contact",
+          "walk_down",
+          "walk_contact_b",
+          "walk_passing",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "authored_poses": [
+          "stand_3q",
+          "stand_side",
+          "back_view",
+          "sit_front",
+          "sit_3q",
+          "sit_side",
+          "sit_side_crossed",
+          "walk_contact",
+          "walk_down",
+          "walk_contact_b",
+          "walk_passing",
+          "walk_f0",
+          "walk_f1",
+          "walk_f2",
+          "walk_f3",
+          "walk_f4",
+          "walk_f5",
+          "walk_f6",
+          "walk_f7"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "deadpan",
+          "smile",
+          "annoyed",
+          "hate_stare",
+          "embarrassed",
+          "laughing",
+          "panic",
+          "panic_soft",
+          "panic_hard",
+          "sidelong",
+          "sidelong_l"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": true,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": true
+        },
+        "walk": {
+          "frames": 8,
+          "native": true
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "relaxed",
+          "point": "relaxed",
+          "grip": "grip",
+          "phone": "grip"
+        },
+        "limitations": []
+      },
+      "palych": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_still",
+          "stand_fidget",
+          "hold_receiver",
+          "point_order",
+          "hold_prop",
+          "stand_3q",
+          "back_view"
+        ],
+        "authored_poses": [
+          "stand_still",
+          "stand_fidget",
+          "hold_receiver",
+          "point_order",
+          "hold_prop",
+          "stand",
+          "stand_3q",
+          "back_view"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "neutral_anxious",
+          "side_glance",
+          "panic",
+          "pretend",
+          "shame",
+          "realize",
+          "blank",
+          "bark",
+          "clerk",
+          "proud",
+          "side_glance_l"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": false,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "relaxed",
+          "point": "point",
+          "grip": "relaxed",
+          "phone": "relaxed"
+        },
+        "limitations": []
+      },
+      "stas": {
+        "poses": [
+          "stand",
+          "sit",
+          "arm_raised",
+          "hands_on_hips",
+          "arms_crossed",
+          "shrug",
+          "point",
+          "phone_ear",
+          "cover_face",
+          "flinch",
+          "reach_side",
+          "slump_sit",
+          "stand_still",
+          "stand_fidget",
+          "hold_receiver",
+          "hold_prop",
+          "stand_3q",
+          "back_view"
+        ],
+        "authored_poses": [
+          "stand_still",
+          "stand_fidget",
+          "hold_receiver",
+          "hold_prop",
+          "stand",
+          "stand_3q",
+          "back_view"
+        ],
+        "expressions": [
+          "neutral",
+          "glad",
+          "worried",
+          "angry",
+          "sad",
+          "surprised",
+          "afraid",
+          "wince",
+          "deadpan",
+          "neutral_anxious",
+          "side_glance",
+          "panic",
+          "pretend",
+          "shame",
+          "realize",
+          "blank",
+          "flat_stare_at_off",
+          "file_it",
+          "side_glance_l"
+        ],
+        "views": {
+          "front": true,
+          "three_quarter": true,
+          "profile": false,
+          "rear": true
+        },
+        "seated": {
+          "shared": true,
+          "native": false
+        },
+        "walk": {
+          "frames": 0,
+          "native": false
+        },
+        "hand_shapes": {
+          "open": "relaxed",
+          "flat": "relaxed",
+          "fist": "relaxed",
+          "point": "point",
+          "grip": "relaxed",
+          "phone": "relaxed"
+        },
+        "limitations": []
+      }
+    },
+    "expressions": {
+      "paper": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince"
+      ],
+      "vadik": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "neutral_anxious",
+        "side_glance",
+        "panic",
+        "pretend",
+        "shame",
+        "realize",
+        "blank",
+        "side_glance_l"
+      ],
+      "mihalych": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "tired_neutral",
+        "deadpan",
+        "panic",
+        "pretend",
+        "shame",
+        "realize",
+        "blank",
+        "soft_smile",
+        "drag"
+      ],
+      "mama": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "warm_default",
+        "soft_smile",
+        "worried_mom",
+        "proud_beam",
+        "scolding",
+        "suspicious",
+        "tearful_happy",
+        "laugh",
+        "panic",
+        "disappointed"
+      ],
+      "hooded": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince"
+      ],
+      "monster": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince"
+      ],
+      "kristina": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "deadpan",
+        "smile",
+        "annoyed",
+        "hate_stare",
+        "embarrassed",
+        "laughing",
+        "panic",
+        "sidelong",
+        "sidelong_l"
+      ],
+      "friend": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "deadpan",
+        "smile",
+        "annoyed",
+        "hate_stare",
+        "embarrassed",
+        "laughing",
+        "panic",
+        "panic_soft",
+        "panic_hard",
+        "sidelong",
+        "sidelong_l"
+      ],
+      "palych": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "neutral_anxious",
+        "side_glance",
+        "panic",
+        "pretend",
+        "shame",
+        "realize",
+        "blank",
+        "bark",
+        "clerk",
+        "proud",
+        "side_glance_l"
+      ],
+      "stas": [
+        "neutral",
+        "glad",
+        "worried",
+        "angry",
+        "sad",
+        "surprised",
+        "afraid",
+        "wince",
+        "deadpan",
+        "neutral_anxious",
+        "side_glance",
+        "panic",
+        "pretend",
+        "shame",
+        "realize",
+        "blank",
+        "flat_stare_at_off",
+        "file_it",
+        "side_glance_l"
+      ]
+    }
+  }
+}

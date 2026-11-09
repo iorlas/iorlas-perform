@@ -12,6 +12,7 @@ import html
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -72,7 +73,8 @@ def rig_scripts(shots: dict[str, Any]) -> list[tuple[str, Path]]:
         seen.add(rid)
         d = RIGS / rid / ver
         verify_rig(d)
-        out.append((rid, d / json.loads((d / "rig.json").read_text())["module"]["file"]))
+        module = json.loads((d / "rig.json").read_text())["module"]
+        out.extend((rid, d / f) for f in [module["file"], *module.get("also", [])])
     return out
 
 
@@ -85,8 +87,11 @@ def page(shots: dict[str, Any], mouth: dict[str, Any], frames: list[dict[str, An
     w, h = cell
     rows = -(-len(frames) // cols)
     scripts = []
-    for rid, f in rig_scripts(shots):
-        scripts.append(f'<script src="{f.as_uri()}"></script><script>HF.SNAP=HF.SNAP||{{}};if(!HF.SNAP["{rid}"])HF.SNAP["{rid}"]={{draw:HF.RIGS&&HF.RIGS["{rid}"],expr:HF.EXPR_F&&HF.EXPR_F["{rid}"],poses:HF.POSES_F}};</script>')
+    modules = rig_scripts(shots)
+    for i, (rid, f) in enumerate(modules):
+        scripts.append(f'<script src="{f.as_uri()}"></script>')
+        if i + 1 == len(modules) or modules[i + 1][0] != rid:
+            scripts.append(f'<script>HF.SNAP=HF.SNAP||{{}};HF.SNAP["{rid}"]={{draw:HF.RIGS&&HF.RIGS["{rid}"],expr:HF.EXPR_F&&HF.EXPR_F["{rid}"],poses:HF.POSES_F}};</script>')
     return rf"""<!doctype html><meta charset="utf-8"><style>
 html,body{{margin:0;background:#1b1b1b}} #g{{display:grid;grid-template-columns:repeat({cols},{w}px);grid-auto-rows:{h}px;width:{cols * w}px;height:{rows * h}px}}
 .c{{position:relative;width:{w}px;height:{h}px;overflow:hidden;font-family:Helvetica,Arial,sans-serif}} .c svg.f{{position:absolute;left:0;top:0;width:{w}px;height:{h}px}}
@@ -95,7 +100,7 @@ html,body{{margin:0;background:#1b1b1b}} #g{{display:grid;grid-template-columns:
 .line{{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font:{max(10, h // 34)}px Helvetica,Arial,sans-serif;padding:3px 6px;border-radius:3px;line-height:1.25}}
 .crop{{position:absolute;top:0;bottom:0;border-left:2px solid #ff0;border-right:2px solid #ff0;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}}
 </style><div id="g"></div>
-<script>window.__SHOTS={json.dumps(shots, ensure_ascii=False)};window.__MOUTH={json.dumps(mouth)};</script>
+<script>window.onerror=function(m){{document.documentElement.setAttribute("data-render-error",String(m));}};window.__SHOTS={json.dumps(shots, ensure_ascii=False)};window.__MOUTH={json.dumps(mouth)};</script>
 <script src="{PRELUDE.as_uri()}"></script>
 {''.join(scripts)}
 <script src="{CORE.as_uri()}"></script>
@@ -124,23 +129,28 @@ F.forEach(function(f){{
   if(f.line)c.insertAdjacentHTML("beforeend",'<div class="line">'+f.line+'</div>');
   g.appendChild(c);
 }});
+document.documentElement.setAttribute("data-render-frames",String(g.children.length));
 </script>"""
 
 
-def shoot(html_text: str, size: tuple[int, int], png: Path, chrome: str | None = None, timeout: float = 240) -> None:
+def shoot(html_text: str, size: tuple[int, int], png: Path, chrome: str | None = None, timeout: float = 240, *, expected_frames: int | None = None) -> None:
     """Load the page in headless Chrome and write a screenshot of `size` to png."""
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "page.html"
         src.write_text(html_text)
-        shoot_url(src.as_uri(), size, png, chrome, timeout)
+        shoot_url(src.as_uri(), size, png, chrome, timeout, expected_frames=expected_frames)
 
 
-def shoot_url(url: str, size: tuple[int, int], png: Path, chrome: str | None = None, timeout: float = 240) -> None:
+def shoot_url(url: str, size: tuple[int, int], png: Path, chrome: str | None = None, timeout: float = 240, *, expected_frames: int | None = None) -> None:
     """Screenshot of a page (file URL) in headless Chrome."""
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [chrome_path(chrome), "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1", "--allow-file-access-from-files", "--no-first-run",
                "--disable-background-networking", "--disable-component-update", f"--user-data-dir={tmp}/profile", f"--window-size={size[0]},{size[1]}", f"--screenshot={png}", url]
-        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        dom_path = Path(tmp) / "dom.txt"
+        dom_out = dom_path.open("w") if expected_frames is not None else None
+        if dom_out:
+            cmd.insert(1, "--dump-dom")
+        proc = subprocess.Popen(cmd, stdout=dom_out or subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         deadline, grace = time.time() + timeout, None
         while proc.poll() is None and time.time() < deadline:  # the screenshot is written, then Chrome may linger: take the file and stop it
             if png.exists() and png.stat().st_size > 0:
@@ -151,6 +161,13 @@ def shoot_url(url: str, size: tuple[int, int], png: Path, chrome: str | None = N
         if proc.poll() is None:
             proc.kill()
         err = proc.stderr.read() if proc.stderr else ""
+        if dom_out:
+            dom_out.close()
+            dom = dom_path.read_text()
+            error = re.search(r'data-render-error="([^"]*)"', dom)
+            if error or f'data-render-frames="{expected_frames}"' not in dom:
+                msg = f"storyboard JavaScript failed: {html.unescape(error[1]) if error else 'incomplete frame grid'}"
+                raise RuntimeError(msg)
     if not png.exists() or png.stat().st_size == 0:
         msg = f"chrome produced no screenshot in {timeout}s: {err.strip()[-400:]}"
         raise RuntimeError(msg)
@@ -175,7 +192,7 @@ def render_frames(shots: dict[str, Any], mouth: dict[str, Any], frames: list[dic
         rows = -(-len(chunk) // cols)
         with tempfile.TemporaryDirectory() as tmp:
             strip = Path(tmp) / "strip.png"
-            shoot(page(shots, mouth, chunk, cell, cols, hud), (cols * w, rows * h), strip, chrome)
+            shoot(page(shots, mouth, chunk, cell, cols, hud), (cols * w, rows * h), strip, chrome, expected_frames=len(chunk))
             cut(strip, len(chunk), cols, cell, paths)
 
 

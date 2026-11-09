@@ -1,0 +1,691 @@
+{
+  "schema": "film-timeline/1",
+  "fps": 30,
+  "frames": 5400,
+  "scenes": [
+    {
+      "title": "Июль",
+      "f0": 0,
+      "f1": 720,
+      "events": [
+        {
+          "id": "line_01",
+          "kind": "speech",
+          "frame": 15,
+          "frames": 188,
+          "voice": "narrator",
+          "text": "Мир готовился к потеплению. В Петербурге ждали жаркого июля. Снег пошёл после обеда."
+        },
+        {
+          "id": "line_02",
+          "kind": "speech",
+          "frame": 270,
+          "frames": 111,
+          "voice": "nika",
+          "text": "Мам, лёд... Он с нашей стороны."
+        },
+        {
+          "id": "line_03",
+          "kind": "speech",
+          "frame": 390,
+          "frames": 32,
+          "voice": "lena",
+          "text": "Отойди от окна."
+        },
+        {
+          "id": "line_04",
+          "kind": "speech",
+          "frame": 480,
+          "frames": 76,
+          "voice": "anton",
+          "text": "Прогноз всё ещё плюс двадцать четыре."
+        },
+        {
+          "id": "line_05",
+          "kind": "speech",
+          "frame": 600,
+          "frames": 56,
+          "voice": "lena",
+          "text": "Антон, потрогай батарею."
+        },
+        {
+          "id": "establish",
+          "kind": "action",
+          "frame": 0,
+          "action": "Ника и родители у настоящего окна. Видны комната, снег и календарь."
+        },
+        {
+          "id": "nika_window",
+          "kind": "action",
+          "frame": 135,
+          "action": "Ника указывает на иней. Плечо, локоть и кисть остаются в кадре."
+        },
+        {
+          "id": "nika_speaks",
+          "kind": "action",
+          "frame": 270,
+          "action": "Ника объясняет матери, что иней внутри квартиры."
+        },
+        {
+          "id": "mother_window",
+          "kind": "action",
+          "frame": 378,
+          "action": "Лена отводит взгляд от окна к дочери."
+        },
+        {
+          "id": "father_forecast",
+          "kind": "action",
+          "frame": 471,
+          "action": "Антон пытается понять, почему прогноз не совпал с реальностью."
+        },
+        {
+          "id": "radiator_test",
+          "kind": "action",
+          "frame": 594,
+          "action": "Лена проверяет батарею; кисть соединена с её телом."
+        }
+      ]
+    },
+    {
+      "title": "Дом остывает",
+      "f0": 720,
+      "f1": 1500,
+      "events": [
+        {
+          "id": "line_06",
+          "kind": "speech",
+          "frame": 12,
+          "frames": 151,
+          "voice": "narrator",
+          "text": "К вечеру мороз пришёл во все города. В их квартире погас свет."
+        },
+        {
+          "id": "line_07",
+          "kind": "speech",
+          "frame": 180,
+          "frames": 35,
+          "voice": "nika",
+          "text": "А ботинки где?"
+        },
+        {
+          "id": "line_08",
+          "kind": "speech",
+          "frame": 252,
+          "frames": 78,
+          "voice": "lena",
+          "text": "На даче. Мы же на три дня приехали."
+        },
+        {
+          "id": "line_09",
+          "kind": "speech",
+          "frame": 396,
+          "frames": 130,
+          "voice": "anton",
+          "text": "В машине печка. Я спущусь, прогрею салон."
+        },
+        {
+          "id": "line_10",
+          "kind": "speech",
+          "frame": 540,
+          "frames": 87,
+          "voice": "lena",
+          "text": "Один не ходи. Пойдём вместе."
+        },
+        {
+          "id": "line_11",
+          "kind": "speech",
+          "frame": 660,
+          "frames": 87,
+          "voice": "anton",
+          "text": "Телефон не работает. Даже экстренный вызов."
+        },
+        {
+          "id": "power",
+          "kind": "sound",
+          "frame": 0,
+          "frames": 24,
+          "sfx": "power"
+        },
+        {
+          "id": "power_loss",
+          "kind": "action",
+          "frame": 0,
+          "action": "Свет гаснет. Семья остаётся в той же кухне."
+        },
+        {
+          "id": "boots_question",
+          "kind": "action",
+          "frame": 171,
+          "action": "Ника прижимается к матери."
+        },
+        {
+          "id": "boots_answer",
+          "kind": "action",
+          "frame": 240,
+          "action": "Лена отвечает дочери и осознаёт, что они не готовы к холоду."
+        },
+        {
+          "id": "car_plan",
+          "kind": "action",
+          "frame": 387,
+          "action": "Антон предлагает согреться в машине."
+        },
+        {
+          "id": "stay_together",
+          "kind": "action",
+          "frame": 534,
+          "action": "Лена настаивает, чтобы семья пошла вместе."
+        },
+        {
+          "id": "failed_phone",
+          "kind": "action",
+          "frame": 651,
+          "action": "Антон переводит взгляд от телефона к семье."
+        }
+      ]
+    },
+    {
+      "title": "Зеркало",
+      "f0": 1500,
+      "f1": 2340,
+      "events": [
+        {
+          "id": "line_12",
+          "kind": "speech",
+          "frame": 15,
+          "frames": 58,
+          "voice": "anton",
+          "text": "Назад. Ступени во льду."
+        },
+        {
+          "id": "line_13",
+          "kind": "speech",
+          "frame": 120,
+          "frames": 30,
+          "voice": "lena",
+          "text": "Ника, ко мне."
+        },
+        {
+          "id": "line_14",
+          "kind": "speech",
+          "frame": 210,
+          "frames": 71,
+          "voice": "nika",
+          "text": "Папа... Ты уже повернулся."
+        },
+        {
+          "id": "line_15",
+          "kind": "speech",
+          "frame": 315,
+          "frames": 16,
+          "voice": "anton",
+          "text": "Что?"
+        },
+        {
+          "id": "line_16",
+          "kind": "speech",
+          "frame": 375,
+          "frames": 67,
+          "voice": "nika",
+          "text": "В зеркале. Раньше тебя."
+        },
+        {
+          "id": "line_17",
+          "kind": "speech",
+          "frame": 540,
+          "frames": 67,
+          "voice": "lena",
+          "text": "От двери отойдите. Оба."
+        },
+        {
+          "id": "line_18",
+          "kind": "speech",
+          "frame": 660,
+          "frames": 85,
+          "voice": "narrator",
+          "text": "В тот раз Антон решил, что им показалось."
+        },
+        {
+          "id": "door_open",
+          "kind": "sound",
+          "frame": 0,
+          "frames": 15,
+          "sfx": "door"
+        },
+        {
+          "id": "door_close",
+          "kind": "sound",
+          "frame": 570,
+          "frames": 15,
+          "sfx": "door"
+        },
+        {
+          "id": "blocked_stairs",
+          "kind": "action",
+          "frame": 0,
+          "action": "Дверь открылась. Во льду вся лестница; семья видна у входа."
+        },
+        {
+          "id": "gather_child",
+          "kind": "action",
+          "frame": 114,
+          "action": "Лена собирает Нику рядом с собой."
+        },
+        {
+          "id": "early_turn",
+          "kind": "action",
+          "frame": 195,
+          "action": "В зеркале Антон уже повернулся, настоящий ещё стоит боком."
+        },
+        {
+          "id": "father_question",
+          "kind": "action",
+          "frame": 300,
+          "action": "Антон поворачивается к дочери."
+        },
+        {
+          "id": "child_explains",
+          "kind": "action",
+          "frame": 360,
+          "action": "Ника уточняет, что видела в зеркале."
+        },
+        {
+          "id": "test_reflection",
+          "kind": "action",
+          "frame": 474,
+          "action": "Антон поднимает руку: теперь зеркало повторяет её правильно."
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "frame": 531,
+          "action": "Лена уводит дочь от двери."
+        },
+        {
+          "id": "door_shuts",
+          "kind": "action",
+          "frame": 570,
+          "action": "Дверь закрылась с тем же звуком, семья отступила от неё."
+        },
+        {
+          "id": "deny",
+          "kind": "action",
+          "frame": 660,
+          "action": "Антон старается не смотреть на зеркало."
+        }
+      ]
+    },
+    {
+      "title": "Ночь",
+      "f0": 2340,
+      "f1": 3240,
+      "events": [
+        {
+          "id": "line_19",
+          "kind": "speech",
+          "frame": 12,
+          "frames": 142,
+          "voice": "narrator",
+          "text": "К ночи они перестали искать выход. Лена всё время говорила с Никой."
+        },
+        {
+          "id": "line_20",
+          "kind": "speech",
+          "frame": 210,
+          "frames": 84,
+          "voice": "lena",
+          "text": "Ника, на меня смотри. Пальцы чувствуешь?"
+        },
+        {
+          "id": "line_21",
+          "kind": "speech",
+          "frame": 345,
+          "frames": 81,
+          "voice": "nika",
+          "text": "Мам, пальцы не чувствую."
+        },
+        {
+          "id": "line_22",
+          "kind": "speech",
+          "frame": 435,
+          "frames": 54,
+          "voice": "anton",
+          "text": "Я ещё раз проверю батарею."
+        },
+        {
+          "id": "line_23",
+          "kind": "speech",
+          "frame": 540,
+          "frames": 21,
+          "voice": "lena",
+          "text": "Сядь к нам."
+        },
+        {
+          "id": "line_24",
+          "kind": "speech",
+          "frame": 660,
+          "frames": 62,
+          "voice": "nika",
+          "text": "Пап... Это опять ты."
+        },
+        {
+          "id": "night_family",
+          "kind": "action",
+          "frame": 0,
+          "action": "Все трое сидят под одним одеялом. Видны лица и связанные с телами руки."
+        },
+        {
+          "id": "cold_child_reaction",
+          "kind": "action",
+          "frame": 120,
+          "action": "Ника слушает мать, сжав плечи от холода."
+        },
+        {
+          "id": "mother_checks",
+          "kind": "action",
+          "frame": 201,
+          "action": "Лена следит за ответом дочери, а не за абстрактной кистью."
+        },
+        {
+          "id": "numb_child",
+          "kind": "action",
+          "frame": 336,
+          "action": "Ника с трудом отвечает матери."
+        },
+        {
+          "id": "fixer",
+          "kind": "action",
+          "frame": 414,
+          "action": "Антон собирается снова заняться батареей."
+        },
+        {
+          "id": "join_us",
+          "kind": "action",
+          "frame": 534,
+          "action": "Лена зовёт его обратно к ним."
+        },
+        {
+          "id": "second_reflection",
+          "kind": "action",
+          "frame": 651,
+          "action": "Ника замечает, что отражение снова действует раньше человека."
+        },
+        {
+          "id": "mirror_preview",
+          "kind": "action",
+          "frame": 750,
+          "action": "Сидящий Антон и его стоящее отражение в одном пространстве."
+        }
+      ]
+    },
+    {
+      "title": "Тепло за стеной",
+      "f0": 3240,
+      "f1": 4140,
+      "events": [
+        {
+          "id": "line_25",
+          "kind": "speech",
+          "frame": 9,
+          "frames": 123,
+          "voice": "narrator",
+          "text": "В зеркале он уже стоял. Настоящий Антон ещё не поднялся с пола."
+        },
+        {
+          "id": "line_26",
+          "kind": "speech",
+          "frame": 240,
+          "frames": 57,
+          "voice": "anton",
+          "text": "Лена. Здесь тепло."
+        },
+        {
+          "id": "line_27",
+          "kind": "speech",
+          "frame": 360,
+          "frames": 50,
+          "voice": "lena",
+          "text": "Там же наружная стена."
+        },
+        {
+          "id": "line_28",
+          "kind": "speech",
+          "frame": 480,
+          "frames": 22,
+          "voice": "anton",
+          "text": "Я знаю."
+        },
+        {
+          "id": "line_29",
+          "kind": "speech",
+          "frame": 570,
+          "frames": 91,
+          "voice": "nika",
+          "text": "Там люди... Мам, видишь?"
+        },
+        {
+          "id": "line_30",
+          "kind": "speech",
+          "frame": 690,
+          "frames": 17,
+          "voice": "lena",
+          "text": "Я вижу."
+        },
+        {
+          "id": "space",
+          "kind": "sound",
+          "frame": 420,
+          "frames": 48,
+          "sfx": "shift"
+        },
+        {
+          "id": "mirror_comparison",
+          "kind": "action",
+          "frame": 0,
+          "action": "Настоящий Антон остаётся сидеть; отражение указывает на стену."
+        },
+        {
+          "id": "decide_test",
+          "kind": "action",
+          "frame": 135,
+          "action": "Антон следит за отражением, затем смотрит на настоящую стену."
+        },
+        {
+          "id": "touch_wall",
+          "kind": "action",
+          "frame": 231,
+          "action": "Антон касается стены. Его голова, плечо и вся рука видны вместе."
+        },
+        {
+          "id": "mother_doubt",
+          "kind": "action",
+          "frame": 351,
+          "action": "Лена смотрит на наружную стену."
+        },
+        {
+          "id": "warm_opening",
+          "kind": "action",
+          "frame": 468,
+          "action": "За стеной обнаруживается обычная тёплая комната со стулом."
+        },
+        {
+          "id": "nika_people",
+          "kind": "action",
+          "frame": 561,
+          "action": "Ника замечает другого взрослого с ребёнком."
+        },
+        {
+          "id": "parents_see",
+          "kind": "action",
+          "frame": 681,
+          "action": "Лена подтверждает, что тоже видит комнату."
+        },
+        {
+          "id": "offer_space",
+          "kind": "action",
+          "frame": 780,
+          "action": "Семья и проход в одном кадре: ясно, куда можно войти."
+        }
+      ]
+    },
+    {
+      "title": "Порог",
+      "f0": 4140,
+      "f1": 4860,
+      "events": [
+        {
+          "id": "line_31",
+          "kind": "speech",
+          "frame": 12,
+          "frames": 36,
+          "voice": "lena",
+          "text": "А если назад нельзя?"
+        },
+        {
+          "id": "line_32",
+          "kind": "speech",
+          "frame": 120,
+          "frames": 56,
+          "voice": "anton",
+          "text": "Здесь мы до утра не доживём."
+        },
+        {
+          "id": "line_33",
+          "kind": "speech",
+          "frame": 270,
+          "frames": 40,
+          "voice": "nika",
+          "text": "Только не отпускайте."
+        },
+        {
+          "id": "line_34",
+          "kind": "speech",
+          "frame": 360,
+          "frames": 27,
+          "voice": "lena",
+          "text": "Не отпустим."
+        },
+        {
+          "id": "line_35",
+          "kind": "speech",
+          "frame": 450,
+          "frames": 54,
+          "voice": "anton",
+          "text": "Держу. Переступай."
+        },
+        {
+          "id": "line_36",
+          "kind": "speech",
+          "frame": 615,
+          "frames": 65,
+          "voice": "lena",
+          "text": "Ну-ка... Пальцы чувствуешь?"
+        },
+        {
+          "id": "step",
+          "kind": "sound",
+          "frame": 510,
+          "frames": 15,
+          "sfx": "cloth"
+        },
+        {
+          "id": "can_return",
+          "kind": "action",
+          "frame": 0,
+          "action": "Лена боится неизвестного по другую сторону стены."
+        },
+        {
+          "id": "survival_choice",
+          "kind": "action",
+          "frame": 114,
+          "action": "Антон отвечает, глядя на дочь."
+        },
+        {
+          "id": "dont_let_go",
+          "kind": "action",
+          "frame": 261,
+          "action": "Ника просит родителей не отпускать её."
+        },
+        {
+          "id": "promise",
+          "kind": "action",
+          "frame": 351,
+          "action": "Лена отвечает дочери."
+        },
+        {
+          "id": "cross_as_family",
+          "kind": "action",
+          "frame": 441,
+          "action": "Семья у порога. Все три человека видны целиком, без оторванных ног или рук."
+        },
+        {
+          "id": "inside_together",
+          "kind": "action",
+          "frame": 570,
+          "action": "Та же семья уже на тёплой стороне; холодный коридор остаётся за дверью."
+        }
+      ]
+    },
+    {
+      "title": "До утра",
+      "f0": 4860,
+      "f1": 5400,
+      "events": [
+        {
+          "id": "line_37",
+          "kind": "speech",
+          "frame": 45,
+          "frames": 83,
+          "voice": "nika",
+          "text": "Да. Мам, тёплые."
+        },
+        {
+          "id": "line_38",
+          "kind": "speech",
+          "frame": 210,
+          "frames": 18,
+          "voice": "lena",
+          "text": "Я рядом."
+        },
+        {
+          "id": "line_39",
+          "kind": "speech",
+          "frame": 300,
+          "frames": 190,
+          "voice": "narrator",
+          "text": "До утра они дожили. Кто оставил им эту комнату, так никто и не узнал."
+        },
+        {
+          "id": "warm_check",
+          "kind": "action",
+          "frame": 0,
+          "action": "Лена разговаривает с Никой под тёплым одеялом."
+        },
+        {
+          "id": "feel_fingers",
+          "kind": "action",
+          "frame": 36,
+          "action": "Ника сама поднимает ладонь, оставаясь в кадре целиком по пояс."
+        },
+        {
+          "id": "mother_relief",
+          "kind": "action",
+          "frame": 201,
+          "action": "Лена отвечает дочери."
+        },
+        {
+          "id": "family_safe",
+          "kind": "action",
+          "frame": 300,
+          "action": "Все трое рядом в тёплой комнате."
+        },
+        {
+          "id": "child_alive",
+          "kind": "action",
+          "frame": 420,
+          "action": "Ника смотрит на родителей. Это живой ответ, а не непонятный рисунок пальцев."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+schema: scene-performance/1
+fps: 30
+frames: 360
+# Named actions and key values, not expressions or embedded scripts.
+actor:
+  id: anton
+  texture_directory: assets/anton
+  source_pixel_m: 0.0042
+  path:
+    f0: 45
+    f1: 120
+    from: [-2.0, 0.47] # X/Z, Y follows the measured SVG floor anchor
+    to: [0.0, 0.47]
+  gait:
+    cycle_distance_m: 0.975
+    phase: 0.25
+    blend_frames: 4.8
+  reach:
+    object: doorway
+    anchor: handle_closed_m
+    f0: 138
+    contact_f0: 160.5
+    contact_f1: 181.5
+    f1: 198
+    hand_angle_deg: -70
+  expressions:
+    - {frame: 0, name: worried}
+    - {frame: 211, name: surprised}
+door:
+  object: doorway
+  f0: 186
+  f1: 249
+  angle_deg: 78
+  easing: smoothstep
+warmth:
+  f0: 186
+  f1: 249
+  easing: smoothstep
+captions:
+  - {f0: 262, f1: 345, text: Внутри оказалось тепло.}
+caption_style:
+  font_size: 25
+  color: fff1d0
+  outline_color: '233735'
+  outline_size: 5
+  y_px: 578
+  height_px: 48
+audio:
+  seed: 42
+  footsteps_frames: [54.3, 72.3, 90.6, 108.9, 120]
+  # Latch and hinge follow the door track instead of copying its start time.
+  latch_offset_frames: -0.6
+  hinge_inset_frames: 3
+  warm_tone_frame: 210
+  levels:
+    wind: 0.05
+    hum: 0.0018
+    footsteps: 0.095
+    latch: 0.11
+    hinge: 0.007
+    warmth: 0.003
+snow:
+  count: 24
+  size_m: [0.012, 0.032, 0.008]
+  color: d5e6e5
+  x_min: -2.08
+  x_span: 1.08
+  y_min: 1.10
+  y_span: 1.22
+  z: -2.48
+  drift_m_s: 0.025
+  fall_m_s: 0.14

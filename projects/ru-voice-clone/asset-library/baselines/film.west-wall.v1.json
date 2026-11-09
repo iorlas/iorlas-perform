@@ -1,0 +1,54 @@
+{
+  "id": "film.west-wall.v1",
+  "kind": "wall",
+  "name": "Plain side plaster wall",
+  "aliases": [
+    "wall",
+    "plain side plaster wall",
+    "west-wall"
+  ],
+  "features": [
+    "plaster"
+  ],
+  "appearance": {
+    "description": "Plain side plaster wall",
+    "analogy": "A full-thickness west wall matched to the room height",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    4.5,
+    3.20000002618627,
+    0.1599992737174034
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/west-wall-v1-pbr.glb",
+  "glb_sha256": "6f1d1cc139de1572b89caea9d22bd5509d16ce3d223e2beed46e4740c12de557",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 1,
+      "columns": 5,
+      "page": "pages/054.png",
+      "row": 3,
+      "rows": 4
+    },
+    "notes": "Dimensioned side-wall panel from the owned wall mesh",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+    "source_asset": "ithappy.Interior_Realistic.wall_003",
+    "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

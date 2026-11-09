@@ -1,0 +1,464 @@
+{
+ "set": "setB_office",
+ "version": "0.4.0",
+ "look": "Вырезка (flat cut paper)",
+ "canvas": [
+  1280,
+  720
+ ],
+ "palette_family": "warm like Set A: wall #f2d9bc, floor #d3a97c, rug sage #9cc2b6, daylight window; night = same objects, NIGHT palette dict",
+ "layer_order": [
+  "bg",
+  "mid",
+  "cast",
+  "mid_front",
+  "fg"
+ ],
+ "layers": {
+  "bg": "wall, floor, rug, window, wall decor, door",
+  "mid": "furniture behind cast, chair back, Зинаида desk + junk on it, printer",
+  "cast": "actor slots (Вадик clipped at y<512)",
+  "mid_front": "chair seat/base in front of his hips, floor cans, cord",
+  "fg": "ficus, parallax 1.15"
+ },
+ "floor": {
+  "wall_floor_junction_y": 500,
+  "actor_feet_y": 610,
+  "note": "desk legs, chair wheels, cans on y=610; wall furniture based at y 545-550, door at 505"
+ },
+ "relight": {
+  "method": "palette swap (DAY/NIGHT in src/build.mjs); rigs get CSS filter brightness .62; night adds one flat screen-glow shape and one faint window-glow shape",
+  "night_image": "set_b_night.png"
+ },
+ "story_texts": [
+  "setB_office_sprintboard",
+  "setB_office_stickies",
+  "setB_office_printer_note"
+ ],
+ "quiet_texts": [
+  "setB_office_poster",
+  "setB_office_colleague_desk",
+  "setB_office_exitsign",
+  "setB_office_clock"
+ ],
+ "slots": {
+  "setB_slot_vadik": {
+   "rig": "vadik@1.3.0",
+   "pos": [
+    470,
+    322
+   ],
+   "scale": 0.62,
+   "pose": "stand_still",
+   "expr": "neutral_anxious",
+   "gaze": [
+    0.7,
+    0.1
+   ],
+   "clip_y_max": 512,
+   "between": [
+    "setB_office_chair_back",
+    "setB_office_chair_seat"
+   ],
+   "note": "pos=neck base; hips at y=510 sit on the chair seat (y 496-518); legs cut by clip, hidden behind seat"
+  },
+  "setB_prop_zinaida": {
+   "rig": "zinaida@1.0.0",
+   "view": "q",
+   "pos": [
+    690,
+    132
+   ],
+   "scale": 1.0,
+   "screens": {
+    "idle": "rig idle, C:\\> only (screen_text ' ')",
+    "tiles_red": "14 red tiles + '14 failed' (2.1)",
+    "chat": "neyroset chat, line «Починим тесты. Любой ценой.» (2.2)",
+    "dialog": "«Удалить папку tests? [Да][Нет]» paper style (2.3)",
+    "tiles_green": "14 green ticks, '0 failed', 'покрытие 100%' (2.5)"
+   },
+   "note": "custom screens are injected through a runtime copy of the rig (src/zinaida_runtime.js: one added line in P.screen_content, global ZSCR); the frozen rig file is untouched. Engine must supply screens another way (cue-driven overlay on the screen quad 84x78)"
+  }
+ },
+ "rig_gaps": [
+  "vadik: no seated pose and no pose facing a screen (front view only): shown hips-up behind a chair seat (clip y<512, pos 470,322), rig 1.3.0 fingered hands used directly, hands hang at his sides, cannot reach the keyboard, body does not turn toward the CRT (only gaze)",
+  "zinaida q: desk baked into the rig (dark brown, 3/4 perspective) while the room is front-on elevation; junk placed on its tabletop by hand",
+  "zinaida: custom screen content not supported by the rig (only text); done via runtime hook",
+  "night: rigs cannot be re-lit, CSS brightness filter instead"
+ ],
+ "objects": [
+  {
+   "id": "setB_office_wall",
+   "layer": "bg",
+   "bbox": [
+    0,
+    0,
+    1280,
+    500
+   ],
+   "desc": "back wall, pale sage + one top band of shade",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_floor",
+   "layer": "bg",
+   "bbox": [
+    0,
+    500,
+    1280,
+    220
+   ],
+   "desc": "carpet-tile floor plane (one plane: wall junction y=500, actor feet y=610), flat + one band of shade",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_windowglow",
+   "layer": "bg",
+   "bbox": [
+    40,
+    30,
+    320,
+    300
+   ],
+   "desc": "paler wall tone around window = daylight halo (night: same tone as wall)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_carpet",
+   "layer": "bg",
+   "bbox": [
+    395,
+    530,
+    630,
+    160
+   ],
+   "desc": "sage office rug under the work desk and chair",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_floorlight",
+   "layer": "bg",
+   "bbox": [
+    20,
+    600,
+    320,
+    115
+   ],
+   "desc": "window light patch on the floor (day only, one flat parallelogram)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_window",
+   "layer": "bg",
+   "bbox": [
+    70,
+    55,
+    250,
+    245
+   ],
+   "desc": "window: frame, flat day view (flats, a tree, a tower block), thick mullions",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_clock",
+   "layer": "bg",
+   "bbox": [
+    826,
+    34,
+    56,
+    56
+   ],
+   "desc": "wall clock, square office clock, shows 14:40, thick hands, four tick blocks",
+   "text": "14:40",
+   "text_kind": "time",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_sprintboard",
+   "layer": "bg",
+   "bbox": [
+    505,
+    52,
+    300,
+    172
+   ],
+   "desc": "whiteboard in grey frame; magnets hold a printed sprint chart (Gantt) with an overdue task",
+   "text": "СПРИНТ 23 / Тесты (14 шт.): просрочено",
+   "text_kind": "story",
+   "story_text": true
+  },
+  {
+   "id": "setB_office_poster",
+   "layer": "bg",
+   "bbox": [
+    884,
+    80,
+    108,
+    138
+   ],
+   "desc": "poster of an old developer-conference joke (talk title)",
+   "text": "У МЕНЯ НА МАШИНЕ РАБОТАЕТ (доклад, вопросов не будет)",
+   "text_kind": "bg_quiet",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_stickies",
+   "layer": "bg",
+   "bbox": [
+    672,
+    246,
+    130,
+    86
+   ],
+   "desc": "yellow sticky with warning, two small stickers",
+   "text": "ПОКАЗ В 15:00!!! (Палыч)",
+   "text_kind": "story",
+   "story_text": true
+  },
+  {
+   "id": "setB_office_door",
+   "layer": "bg",
+   "bbox": [
+    1146,
+    140,
+    160,
+    365
+   ],
+   "desc": "fire-exit door with push bar (cropped by the frame edge)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_exitsign",
+   "layer": "bg",
+   "bbox": [
+    1196,
+    114,
+    56,
+    22
+   ],
+   "desc": "small green fire-exit sign (word + arrow)",
+   "text": "ВЫХОД",
+   "text_kind": "bg_quiet",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_colleague_chair",
+   "layer": "mid",
+   "bbox": [
+    262,
+    328,
+    70,
+    70
+   ],
+   "desc": "colleague chair behind the desk: only the backrest shows, cardigan hung on it",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_colleague_desk",
+   "layer": "mid",
+   "bbox": [
+    36,
+    300,
+    308,
+    205
+   ],
+   "desc": "empty colleague desk facing room: birch top, side panel, drawer unit, dark monitor, plant, cat photo",
+   "text": "Игорь / в отпуске до 24.11",
+   "text_kind": "bg_quiet",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_chair_back",
+   "layer": "mid",
+   "bbox": [
+    418,
+    388,
+    108,
+    124
+   ],
+   "desc": "Vadik office chair, backrest behind him (seen from front)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_chair_seat",
+   "layer": "mid_front",
+   "bbox": [
+    408,
+    494,
+    128,
+    116
+   ],
+   "desc": "Vadik chair seat in front of his hips, post, star base with wheels on the floor line",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_cans_floor",
+   "layer": "mid_front",
+   "bbox": [
+    624,
+    553,
+    64,
+    57
+   ],
+   "desc": "empty energy-drink cans on the floor beside the desk leg (three standing, one tipped)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_printer_cabinet",
+   "layer": "mid",
+   "bbox": [
+    1045,
+    433,
+    138,
+    117
+   ],
+   "desc": "low grey cabinet under the printer",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_printer",
+   "layer": "mid",
+   "bbox": [
+    1045,
+    361,
+    138,
+    76
+   ],
+   "desc": "office printer: body, lid, tray; a jammed sheet hangs out of the front",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_printer_note",
+   "layer": "mid",
+   "bbox": [
+    1101,
+    389,
+    56,
+    48
+   ],
+   "desc": "sticky note on the printer: jam warning",
+   "text": "ЗАЖЕВАЛО. Не трогать! мастер вызван (вчера)",
+   "text_kind": "story",
+   "story_text": true
+  },
+  {
+   "id": "setB_office_zinaida_station",
+   "layer": "mid",
+   "bbox": [
+    538,
+    241,
+    510,
+    370
+   ],
+   "desc": "REAL zinaida@1.0.0 view q at scale 0.8: CRT, keyboard (burn), mouse, tower, desk used as Vadik's desk",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_desk_junk_left",
+   "layer": "mid",
+   "bbox": [
+    560,
+    360,
+    90,
+    50
+   ],
+   "desc": "on desk, left corner: mug and two cans (one crushed), stickers on the mug-side",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_lunch",
+   "layer": "mid",
+   "bbox": [
+    880,
+    420,
+    80,
+    45
+   ],
+   "desc": "half-eaten lunch on the desk: open plastic box, bitten cutlet, fork",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_plush",
+   "layer": "mid",
+   "bbox": [
+    895,
+    386,
+    36,
+    36
+   ],
+   "desc": "plush toy on the far right of the desk: small cut-paper bear",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_cord",
+   "layer": "mid_front",
+   "bbox": [
+    1000,
+    585,
+    60,
+    26
+   ],
+   "desc": "power cord from desk leg toward the wall (floor)",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_ficus",
+   "layer": "fg",
+   "bbox": [
+    -30,
+    300,
+    170,
+    420
+   ],
+   "desc": "ficus in terracotta pot, foreground left, parallax 1.15",
+   "story_text": false
+  },
+  {
+   "id": "setB_office_monitor_stickies",
+   "layer": "mid_front",
+   "bbox": [
+    920,
+    262,
+    16,
+    46
+   ],
+   "desc": "strip of three blank sticky notes on the right bezel of the CRT (yellow, pink, green), quiet",
+   "story": null,
+   "textKind": null
+  },
+  {
+   "id": "setB_office_mug_ring",
+   "layer": "mid",
+   "bbox": [
+    560,
+    396,
+    60,
+    16
+   ],
+   "desc": "coffee ring stain on the desktop in front of the mug (open ring, flat, one tone)",
+   "story": null,
+   "textKind": null
+  },
+  {
+   "id": "setB_office_cable_tangle",
+   "layer": "mid_front",
+   "bbox": [
+    714,
+    566,
+    174,
+    40
+   ],
+   "desc": "tangle of dark cables on the floor under the desk, ending in a cream power strip with an amber LED",
+   "story": null,
+   "textKind": null
+  }
+ ],
+ "polish": {
+  "details": [
+   "setB_office_monitor_stickies",
+   "setB_office_mug_ring",
+   "setB_office_cable_tangle"
+  ],
+  "night": "warm lamp patch (#f3b45c, .17) over wall and desk-left; amber LED on power strip"
+ }
+}

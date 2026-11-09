@@ -20,6 +20,7 @@ from typing import Any
 
 import scenario
 import videodesign
+import videofilm
 import videoestimate
 import videoplan
 import videostills
@@ -40,6 +41,16 @@ def load_format(spec: str | None) -> dict[str, Any]:
     return json.loads(f.read_text())
 
 
+def caption_style(fmt: dict[str, Any]) -> dict[str, Any]:
+    """Legacy safe-band center by default; opt-in frame centering stays UI-safe."""
+    left, right = fmt["zones"].get("left", 0), fmt["zones"].get("right", 0)
+    cfg = fmt.get("caption_style", {})
+    x = .5 if cfg.get("align") == "frame" else (left + 1 - right) / 2
+    width = 2 * min(x - left, 1 - right - x) - .06
+    return {"y": fmt["subtitle"]["y"][1] - .015, "x": x,
+            "max_width": max(.1, width), **{k: v for k, v in cfg.items() if k != "align"}}
+
+
 def heard(tl: dict[str, Any], scene: dict[str, Any], beats_: list[int], limit: int = 110) -> str:
     """The words (or sound effect) of a shot's beats, tags removed."""
     bl = videodesign.beats(tl, scene)
@@ -47,7 +58,7 @@ def heard(tl: dict[str, Any], scene: dict[str, Any], beats_: list[int], limit: i
     for b in beats_:
         if 1 <= b <= len(bl):
             e = tl["entries"][bl[b - 1]]
-            out.append(f"{e['voice']}: {scenario.spoken(e['text'])}" if e.get("text") else f"sfx {e.get('sfx', '')}")
+            out.append(f"{e['voice']}: {scenario.spoken(e['text'])}" if e.get("text") else e.get("action", f"sfx {e.get('sfx', '')}"))
     text = " / ".join(out)
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
@@ -65,12 +76,22 @@ def prepare(
     import video  # noqa: PLC0415  (video.py imports this module)
 
     fmt = fmt or load_format(None)
-    sc = scenario.load(src)
-    entries = entries if entries is not None else videoestimate.estimate(sc, pace=pace, known=known)
-    breaks, cues = video.scenario_marks(src)
-    duration = videoestimate.total(entries)
-    tl = videoplan.timeline_v2(entries, audio="(estimated)", duration=duration, sr=24000, breaks=breaks, cues=cues)
+    source = json.loads(src.read_text()) if src.suffix == ".json" else None
+    if videofilm.is_film(source):
+        if entries is not None or known or pace:
+            raise ValueError("film timing is authored in frames; edit its events rather than estimating/retiming speech")
+        tl = videofilm.timeline(source, source_dir=src.parent)
+        sc = videofilm.speech_scenario(tl)
+        entries, duration = tl["entries"], tl["duration"]
+    else:
+        sc = scenario.load(src)
+        entries = entries if entries is not None else videoestimate.estimate(sc, pace=pace, known=known)
+        breaks, cues = video.scenario_marks(src)
+        duration = videoestimate.total(entries)
+        tl = videoplan.timeline_v2(entries, audio="(estimated)", duration=duration, sr=24000, breaks=breaks, cues=cues)
     layout_d = json.loads((layout or video.LAYOUT).read_text())
+    layout_d["size"]=list(size or fmt["size"])
+    layout_d["fps"]=fps or fmt.get("fps",layout_d.get("fps",30))
     design_path = design or src.with_suffix(".design.json")
     design_d = json.loads(design_path.read_text()) if design_path.exists() else None
     report: dict[str, Any] = {}
@@ -84,6 +105,7 @@ def prepare(
         sheet["size"] = list(size)
     if fps:
         sheet["fps"] = fps
+    sheet["caption_style"] = caption_style(fmt)
     segs = {g["title"]: g for g in videoplan.segment(tl, sheet)}
     if captions:
         for title, d in sheet["scenes"].items():
@@ -169,9 +191,9 @@ def storyboard(plan: dict[str, Any], out: Path, *, per_shot: int = 1, cell: tupl
         for p in g["dir"].glob("mouth_*.json"):
             mouth[p.stem[6:]] = json.loads(p.read_text())
         jobs.append({"shots": plan["shots"][g["id"]], "mouth": mouth, "outs": [d / it["png"] for it in mine],
-                     "frames": [{"t": it["t"], "tag": it["tag"], "line": videostills.escape(it["line"]), "boxes": it["boxes"], "crop": it["crop"]} for it in mine]})
+                     "frames": [{"t": it["t"], "tag": it["tag"], "line": videostills.escape(it["line"]), "boxes": [] if clean else it["boxes"], "crop": it["crop"]} for it in mine]})
     videostills.render_scenes(jobs, cell, None if clean else hud_of(plan["fmt"]), chrome)
-    sheet = contact_sheet(items, d, d / "contact_sheet.png", chrome)
+    sheet = contact_sheet(items, d, d / "contact_sheet.png", chrome, thumb=(270, 480) if cell[1] > cell[0] else (480, 270))
     meta = [{k: v for k, v in it.items() if k not in {"boxes", "crop"}} | {"subject_boxes": {b["n"]: b["b"] for b in it["boxes"]}} for it in items]
     (d / "storyboard.json").write_text(json.dumps({"format": plan["fmt"]["id"], "duration_est": round(plan["duration"], 1), "frames": meta}, ensure_ascii=False, indent=1) + "\n")
     return {"frames": len(items), "dir": d, "contact_sheet": sheet, "seconds": round(time.time() - t_wall, 1), "items": items}
@@ -241,8 +263,10 @@ def sample_times(shots: dict[str, Any], push_fps: float = 2.0, anim_fps: float =
     return out
 
 
-def animatic(plan: dict[str, Any], out: Path, *, cell: tuple[int, int] = (640, 360), fps: int = 15, scratch: dict[int, Path] | None = None, chrome: str | None = None, hud: bool = False) -> dict[str, Any]:
+def animatic(plan: dict[str, Any], out: Path, *, cell: tuple[int, int] | None = None, fps: int = 15, scratch: dict[int, Path] | None = None, chrome: str | None = None, hud: bool = False) -> dict[str, Any]:
     """Draft mp4 of the whole film from the stills: events on the estimated timeline, subtitles, cards; scratch clips under it where given."""
+    import video
+    cell = cell or tuple(video.draft_size(plan["fmt"]["size"]))
     t_wall = time.time()
     d = out / "animatic"
     d.mkdir(parents=True, exist_ok=True)

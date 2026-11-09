@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var cv=document.createElement('canvas').getContext('2d');cv.font="900 84px 'Arial Black',Arial";
+function W(s){return cv.measureText(s).width}
+var RED='#c8443a',REDH='#8f2d28',TEAL=P.teal,TEALH=P.tealD;
+function line(x,y,col,hl,sign,word,sc,hlOp,signOp,wcx){
+  var wv=W('ВАДИК'),ws=W(' '),ww=W(word),tot=ww+ws+wv,cx=wcx,x0=cx-tot/2;
+  var s=RR(x,y,1020,150,36,col,P.ink);
+  if(hlOp>0)s+='<g opacity="'+hlOp+'" transform="translate('+(x0+ww/2)+','+(y+75)+') scale('+(0.6+0.4*hlOp)+') translate('+(-(x0+ww/2))+','+(-(y+75))+')">'+RR(x0-14,y+22,ww+28,106,22,hl)+'</g>';
+  s+=T(word,x0+ww/2,y+104,84,P.cream)+T('ВАДИК',x0+ww+ws+wv/2,y+104,84,P.cream);
+  if(signOp>0.01)s+='<g opacity="'+signOp+'">'+RR(x,y,110,150,36,P.ink)+T(sign,x+55,y+108,100,P.cream)+'</g>';
+  return s}
+function frame(t){
+  var b='';
+  var rx=130; var pull=(t-1.3)/0.22; if(pull>0)rx=130-ei(pull)*1300;
+  var gy=lerp(380,285,ease((t-1.4)/0.4));
+  var signG=1-ease((t-1.65)/0.2), hl=ease((t-0.75)/0.1)*(1-ease((t-1.7)/0.25));
+  var gcx=lerp(130+570,640,1-signG);
+  var kick=0;if(t>0.55)kick=7*Math.exp(-(t-0.55)*14)*Math.cos((t-0.55)*30);
+  var redHl=ease((t-0.75)/0.1)*(rx>=130?1:0);
+  if(rx>-1100)b+=line(rx,170+kick,RED,REDH,'−','ДЖУНИОР',1,redHl,1,rx+570);
+  if(t>=0.45){var a=(t-0.45)/0.1,sc=1;if(a<1)sc=lerp(1.35,1,a*a);
+    b+='<g transform="translate(640,'+(gy+75)+') scale('+sc+') translate(-640,'+(-(gy+75))+')">'+line(130,gy,TEAL,TEALH,'+','СЕНЬОР',1,hl,signG,130+lerp(510,570,signG))+'</g>'}
+  return SVG(P.night,b)}
+window.frame=frame;window.__ok=1;
+</script>

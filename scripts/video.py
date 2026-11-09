@@ -37,11 +37,18 @@ from typing import Any
 
 import videodesign
 import videoplan
+import videofilm
 
 ROOT = Path(__file__).resolve().parent.parent / "video"
 ENGINE_DIR = ROOT / "engine"
 LAYOUT = ROOT / "layout.json"
 DRAFT_SIZE, DRAFT_FPS = [640, 360], 15
+
+
+def draft_size(size: list[int]) -> list[int]:
+    """Keep native aspect, with the longer edge at 640 and even codec dimensions."""
+    factor = 640 / max(size)
+    return [max(2, round(n * factor / 2) * 2) for n in size]
 
 
 def log(msg: str) -> None:
@@ -115,7 +122,7 @@ def scenario_marks(src: Path) -> tuple[list[int], list[dict[str, Any]]]:
 
 def make(
     audio: Path,
-    v1: list[dict[str, Any]],
+    v1: list[dict[str, Any]] | dict[str, Any],
     *,
     sr: int,
     duration: float,
@@ -126,15 +133,22 @@ def make(
     design_path: Path | None = None,
     only: list[str] | None = None,
     draft: bool = False,
+    format_profile: dict[str, Any] | None = None,
+    captions: bool = False,
+    source_dir: Path | None = None,
 ) -> Path:
     """wav + scene.py timeline (+ the scenario, for pauses and screen directives) -> out/<stem>.mp4. Returns the mp4."""
     out.mkdir(parents=True, exist_ok=True)
     breaks, cues = scenario_marks(scenario_src) if scenario_src else ([], [])
-    tl = videoplan.timeline_v2(v1, audio=audio.name, duration=duration, sr=sr, breaks=breaks, cues=cues)
+    tl = (videofilm.timeline(v1, audio=audio.name, sr=sr, audio_duration=duration, source_dir=source_dir) if videofilm.is_film(v1)
+          else videoplan.timeline_v2(v1, audio=audio.name, duration=duration, sr=sr, breaks=breaks, cues=cues))
     (out / "timeline.v2.json").write_text(json.dumps(tl, ensure_ascii=False, indent=2) + "\n")
     sheet_path = sheet_path or audio.with_suffix(".sheet.json")
     design_path = design_path or (scenario_src.with_suffix(".design.json") if scenario_src else None)
     layout = json.loads(LAYOUT.read_text())
+    if format_profile:layout.update(size=format_profile["size"],fps=format_profile.get("fps",30))
+    small_size = draft_size(layout["size"])
+    if draft:layout.update(size=small_size,fps=DRAFT_FPS)
     if design_path and design_path.exists():  # the design file is the input: the sheet is derived from it on every run
         sheet_path.write_text(json.dumps(videodesign.emit_sheet(tl, layout, json.loads(design_path.read_text())), ensure_ascii=False, indent=2) + "\n")
         log(f"sheet: derived from {design_path.name}")
@@ -145,7 +159,12 @@ def make(
         log(f"sheet: wrote default {sheet_path}; edit its cues to act the scenes")
     sheet = json.loads(sheet_path.read_text())
     if draft:  # low-res profile: its own size and fps are part of shots.json, so draft and final scenes never share a cache entry
-        sheet["size"], sheet["fps"] = DRAFT_SIZE, DRAFT_FPS
+        sheet["size"], sheet["fps"] = small_size, DRAFT_FPS
+    if captions:
+        import videosubs
+        profile=format_profile or __import__("videopreprod").load_format(None)
+        sheet["caption_style"] = __import__("videopreprod").caption_style(profile)
+        for g in videoplan.segment(tl,sheet):sheet["scenes"][g["title"]]["captions"]=videosubs.captions(tl["entries"],g["turns"],g["t0"],profile["gates"].get("caption_chars_per_line",42))
     groups = videoplan.plan(tl, sheet, audio, out / "scenes", ROOT / "assets", only)
     results = []
     for g in groups:
@@ -232,12 +251,17 @@ def cli(argv: list[str]) -> int:
         print(json.dumps(r, ensure_ascii=False, indent=1) if a.json else videoretime.markdown(r))
         log(f"retime: {took()}")
         return 0
-    sc = scenario.load(a.scenario)
+    film_source = json.loads(a.scenario.read_text()) if a.scenario.suffix == ".json" else None
+    sc = videofilm.speech_scenario(videofilm.timeline(film_source, source_dir=a.scenario.parent)) if videofilm.is_film(film_source) else scenario.load(a.scenario)
+    if videofilm.is_film(film_source) and (getattr(a, "timeline", None) or getattr(a, "scratch_audio", None)):
+        p.error("film timing is frame-authored; use the final audio + film timeline render command for audio integration")
     known, clips = {}, {}
     if cmd == "animatic" and a.scratch_audio:
         known, clips = videopreprod.scratch_from(a.scratch_audio, sc, out / "scratch")
         log(f"scratch voice: {len(clips)} of {len(sc.turns)} turns found in {a.scratch_audio}")
     entries, mode = entries_for(sc, getattr(a, "timeline", None), getattr(a, "hybrid", False))
+    if videofilm.is_film(film_source):
+        mode = "frame-authored"
     size = None
     if cmd == "storyboard":
         size = tuple(int(x) for x in a.size.split("x"))
@@ -281,7 +305,7 @@ def main() -> None:
         sys.exit(cli(sys.argv[1:]))
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("audio", type=Path)
-    p.add_argument("timeline", type=Path, help="scene.py's <out>.timeline.json")
+    p.add_argument("timeline", type=Path, help="scene.py timeline or frame-authored film-timeline/1 JSON")
     p.add_argument("--sheet", type=Path)
     p.add_argument("--out", type=Path, help="default: <audio stem>.video next to the wav")
     p.add_argument("--scenario", type=Path, help="the scenario the audio came from: {pause} splits scenes, <!-- screen: ... --> directives drive the screen")
@@ -289,19 +313,23 @@ def main() -> None:
     p.add_argument("--describe", action="store_true", help="write the design as a review document (<design stem>.md) and exit")
     p.add_argument("--only", help="render only these scenes (ids s01,s02 ...) and cut the audio to them; the design file may be `partial`")
     p.add_argument("--draft", action="store_true", help="draft profile: 640x360 at 15 fps, own cache entries, <stem>.draft.mp4")
+    p.add_argument("--captions", action="store_true", help="add timed captions in the selected format safe band")
+    p.add_argument("--format", help="render format profile (landscape-720 or shorts-1080x1920)")
     p.add_argument("--chrome", help="Chrome/headless-shell binary (or PERFORM_CHROME)")
     a = p.parse_args()
     v1 = json.loads(a.timeline.read_text())
     if a.describe:
         design_path = a.design or a.scenario.with_suffix(".design.json")
-        tl = videoplan.timeline_v2(v1, audio=a.audio.name, duration=max(e["end"] for e in v1), sr=24000, breaks=scenario_marks(a.scenario)[0] if a.scenario else [])
+        tl = (videofilm.timeline(v1, audio=a.audio.name, source_dir=a.timeline.parent) if videofilm.is_film(v1) else
+              videoplan.timeline_v2(v1, audio=a.audio.name, duration=max(e["end"] for e in v1), sr=24000, breaks=scenario_marks(a.scenario)[0] if a.scenario else []))
         dest = design_path.with_name(design_path.name.replace(".design.json", ".scene.md"))
         dest.write_text(videodesign.describe(tl, json.loads(design_path.read_text())) + "\n")
         print(dest)
         return
     sr, samples = videoplan.read_wav(a.audio)
     duration = len(samples) / sr
-    make(a.audio, v1, sr=sr, duration=duration, out=a.out or a.audio.with_suffix(".video"), sheet_path=a.sheet, chrome=a.chrome, scenario_src=a.scenario, design_path=a.design, only=a.only.split(",") if a.only else None, draft=a.draft)
+    import videopreprod
+    make(a.audio, v1, sr=sr, duration=duration, out=a.out or a.audio.with_suffix(".video"), sheet_path=a.sheet, chrome=a.chrome, scenario_src=a.scenario, design_path=a.design, only=a.only.split(",") if a.only else None, draft=a.draft, format_profile=videopreprod.load_format(a.format) if a.format else None,captions=a.captions,source_dir=a.timeline.parent)
 
 
 if __name__ == "__main__":

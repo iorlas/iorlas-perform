@@ -1,0 +1,18 @@
+schema: blender-render/1
+engine: CYCLES
+samples: 32
+preview_samples: 8
+device: METAL
+denoise: true
+portal_offset_blender_m: [100, 0, 0]
+width: 1280
+height: 720
+resolution_scale: 1.0
+view_transform: AgX
+shadow_jitter: true
+# New renderer light units require an explicit adapter, not copied Godot energy.
+sun_energy_scale: 2.0
+window_power_w: 160
+interior_fill_power_w: 100
+reveal_power_w: 70
+pocket_power_w: 90

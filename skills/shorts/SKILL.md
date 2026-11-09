@@ -1,9 +1,13 @@
 ---
 name: shorts
-description: Make and package a YouTube Short (9:16, up to 3 minutes, best 40-60 s) from a dialogue sketch: format facts, the first-second hook checklist, the beat sheet, cutting a 3-minute sketch to 45-60 s, burned-in subtitle spec, safe zones, intro/sting/corner-mark rules, cover spec, policy points, and the engine spec for 9:16 output. Use for "Shorts", "vertical video", "hook", "cut this sketch down", "subtitles", "cover", "intro for Shorts", or any scenario meant for the feed. The render pipeline is the video skill; the script is scenario; art is video-art.
+description: >-
+  Make and package a YouTube Short (9:16, up to 3 minutes, best 40-60 s) from a dialogue sketch: format facts, the first-second hook checklist, the beat sheet, cutting a 3-minute sketch to 45-60 s, burned-in subtitle spec, safe zones, intro/sting/corner-mark rules, cover spec, policy points, and the engine spec for 9:16 output. Use for "Shorts", "vertical video", "hook", "cut this sketch down", "subtitles", "cover", "intro for Shorts", or any scenario meant for the feed. The render pipeline is the video skill; the script is scenario; art is video-art.
 ---
 
 # shorts
+
+## Cinematic shorts
+For a film, use `../film/SKILL.md` for story and `shorts` for applicable platform packaging. The sketch recommendations below (40–50 seconds, immediate speech, funniest hook, twist/tag/loop) are not requirements for other genres. Preserve an explicitly requested three-minute film; opening tension may be entirely visual. Verify current platform facts separately when delivering. Captions represent actual speech and meaningful sounds; they must not become replacement narration.
 
 Facts and numbers carry tags: **FACT** primary source, **3P** third-party/unverified, **FOLK** creator wisdom, **JUDGE** our recommendation. YouTube publishes almost no hook/retention numbers; the channel's own Studio curve beats every benchmark here. Source research: `docs/research/shorts_hooks.md`, `docs/research/kylo_workflow_digest.md`, `docs/research/claude_video_workflows.md` (in this repo; the audit is `docs/research/toolkit_audit.md`).
 

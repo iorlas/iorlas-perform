@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var ROWS=[['&lt;&lt;&lt;&lt;&lt;&lt;&lt; ДЖУН',P.mauve,P.cream,64],['ДЖУНИОР ВАДИК',P.rose,P.ink,76],['=======',P.mauve,P.cream,64],['СЕНЬОР ВАДИК',P.teal,P.cream,76],['&gt;&gt;&gt;&gt;&gt;&gt;&gt; ГРЕЙД',P.mauve,P.cream,64]];
+var H=100,G=14,Y0=82,XS=190,WD=900;
+function rowY(i){return Y0+i*(H+G)}
+function ptr(x,y,press){var s=1.5*(press?0.9:1);return '<g transform="translate('+x+','+y+') scale('+s+')"><path d="M0 0 L0 40 L10 31 L18 48 L26 44 L18 28 L31 28 Z" fill="'+P.ink+'" transform="translate(5,6)"/><path d="M0 0 L0 40 L10 31 L18 48 L26 44 L18 28 L31 28 Z" fill="'+P.cream+'" stroke="'+P.cream+'" stroke-width="3" stroke-linejoin="round"/></g>'}
+function frame(t){
+  var b='';
+  for(var i=0;i<5;i++){var t0=0.1+0.12*i;if(t<t0)continue;
+    var a=(t-t0)/0.1,sc=a<1?lerp(1.3,1,a*a):1,sd=a<1?lerp(30,14,a):14;
+    var y=rowY(i),x=XS,yy=y,al=1,out=0;
+    // sweep: rows 0,1,2 go up, row 4 down, row 3 re-centers
+    var s0=1.65+0.06*i; if(i!==3&&t>s0){out=ei((t-s0)/0.25);}
+    if(i<3)yy=y-out*(y+H+40);
+    if(i===4)yy=y+out*(800-y);
+    if(i===3)yy=lerp(y,310,ease((t-1.75)/0.4));
+    var press=(i===3&&t>1.5&&t<1.62)?0.97:1;
+    b+='<g transform="translate(640,'+(yy+H/2)+') scale('+(sc*press)+') translate(-640,'+(-(yy+H/2))+')">'+RR(x,yy,WD,H,30,ROWS[i][1],P.ink,sd,sd+2)+T(ROWS[i][0],x+WD/2,yy+H/2+ROWS[i][3]*0.36,ROWS[i][3],ROWS[i][2])+'</g>'}
+  // pointer: enters at 1.0 from lower right, hovers to green line, clicks at 1.5
+  if(t>=1.0&&t<2.1){var u=ease((t-1.0)/0.5),px=lerp(1200,1010,u),py=lerp(700,rowY(3)+60,u);
+    var fade=1-ease((t-1.95)/0.15);b+='<g opacity="'+fade+'">'+ptr(px,py,t>1.5&&t<1.6)+'</g>'}
+  return SVG(P.night,b)}
+window.frame=frame;window.__ok=1;
+</script>

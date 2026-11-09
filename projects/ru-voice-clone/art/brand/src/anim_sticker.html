@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var SY=345,FS=120,STW=0,STH=150;
+STW=TW('СЕНЬОР',100)+70;
+function sticker(c){ // c = curled corner size
+  var w=STW,h=STH,p=c>1?'M0 0 L'+w+' 0 L'+w+' '+(h-c)+' L'+(w-c)+' '+h+' L0 '+h+' Z':'M0 0 L'+w+' 0 L'+w+' '+h+' L0 '+h+' Z';
+  var s='<path d="'+p+'" transform="translate(10,12)" fill="'+P.roseD+'" stroke="'+P.roseD+'" stroke-width="16" stroke-linejoin="round"/>'
+   +'<path d="'+p+'" fill="'+P.apr+'" stroke="'+P.apr+'" stroke-width="16" stroke-linejoin="round"/>';
+  if(c>1)s+='<path d="M'+w+' '+(h-c)+' L'+(w-c)+' '+h+' L'+(w-c)+' '+(h-c)+' Z" fill="'+P.creamD+'" stroke="'+P.creamD+'" stroke-width="10" stroke-linejoin="round" transform="translate('+(-2)+','+(0)+')"/>';
+  return s+T('СЕНЬОР',w/2,h/2+36,100,P.ink)}
+function frame(t){
+  // drop 0.45-0.75, squash, bounce
+  var y=-420,rot=-20,sq=1;
+  if(t<0.45){y=-420;rot=-20}
+  else if(t<0.75){var a=ei((t-0.45)/0.3);y=lerp(-420,0,a);rot=lerp(-20,-6,a)}
+  else{rot=-6;var b=t-0.75;y=-Math.abs(Math.sin(b*14))*Math.exp(-b*9)*34;sq=1-Math.exp(-b*18)*0.12*Math.cos(b*30)}
+  var dip=(t>=0.75&&t<0.9)?6:0;
+  // corner curl: pop at 1.3, press at 1.75, pop partial 2.15
+  var c=0;
+  if(t>=1.3&&t<1.75)c=60*eo((t-1.3)/0.12)*(1+0.06*Math.sin((t-1.3)*40));
+  else if(t>=1.75&&t<2.15)c=Math.max(0,60*(1-ei((t-1.75)/0.08)));
+  else if(t>=2.15)c=24*bo((t-2.15)/0.2);
+  var plate='<g transform="translate(0,'+dip+') rotate(-3 640 405)">'+RR(150,215,980,380,60,P.cream,P.ink)+T('ДЖУНИОР',640,SY,FS,P.roseD)+T('ВАДИК',640,535,170,P.ink)+'</g>';
+  var cx=640,cy=SY-52,st='<g transform="translate('+cx+','+(cy+y)+') rotate('+rot+') scale(1,'+sq+') translate('+(-STW/2)+','+(-STH/2)+')">'+sticker(c)+'</g>';
+  return SVG(P.indigo,plate+st)}
+window.frame=frame;window.__ok=1;
+</script>

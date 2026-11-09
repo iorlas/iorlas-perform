@@ -200,6 +200,7 @@ class Scenario:
     rules: Rules = field(default_factory=Rules)
     story: list[Node] = field(default_factory=list)  # the `## Map` table
     profile: Path | None = None  # the profile the file belongs to, set by load()
+    source: Path | None = None  # source-bound object continuity sidecar, when supplied
 
     @property
     def turns(self) -> list[Turn]:
@@ -252,6 +253,7 @@ def load(path: str | Path) -> Scenario:
     import profiles
 
     sc.profile = profiles.of(path)
+    sc.source = path
     return sc
 
 
@@ -803,6 +805,10 @@ def lint_how(sc: Scenario, node: Node) -> list[Issue]:
 
 def lint(sc: Scenario) -> list[Issue]:
     out = lint_text(sc) + lint_cues(sc.items)
+    if sc.source is not None:
+        import storyobjects
+
+        out += storyobjects.attached(sc.source)
     if sc.jingle:
         pass
     elif not sc.cast:

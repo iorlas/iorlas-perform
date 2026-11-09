@@ -17,6 +17,8 @@ saved = {n: sys.modules.get(n) for n in STUBS}
 for name in STUBS:
     sys.modules[name] = mock.MagicMock(spec=types.ModuleType(name))
 sys.modules["mlx"].core = sys.modules["mlx.core"]
+# Python 3.12 evaluates the engine protocol annotation at import time.
+sys.modules["engines"].TTSModel = object
 
 import scene  # noqa: E402
 from scenario import Turn  # noqa: E402

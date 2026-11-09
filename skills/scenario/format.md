@@ -116,3 +116,7 @@ Comments the lint reads. Each goes on its own line, before the line it marks.
 
 `.txt` files, one turn per line, still render: `voice: text`, `{pause N}`, `#` comments, an
 optional `@cast` block (`voice | desc` lines) and `@scene place | ambience NAME` headers.
+
+## Physical-entity sidecar
+
+`<!-- objects: episode.objects.json -->` attaches the physical continuity source. `<!-- object-beat: watch_taken -->` binds an action/turn segment to a sidecar beat. These comments are never spoken. See `../../docs/OBJECT-STORY.md` for appearance/reuse, hidden possessions, ownership versus holder, source-excerpt checks and transition semantics. YAML sidecars are supported when the command is run with PyYAML; JSON remains dependency-free.

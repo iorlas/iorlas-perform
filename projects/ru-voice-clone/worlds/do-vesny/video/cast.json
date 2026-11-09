@@ -1,0 +1,5 @@
+{
+ "anton":{"look":"paper","body":"adult_m","style":"serious","build":"average","hairStyle":"short","hair":"#423a34","skin":"#d7b293","top":"#62777b","pants":"#35404b","shoe":"#48413b","face":"square","eyes":"pupils","nose":"long","brows":"wedge","hands":"fingers","outfit":"tee"},
+ "lena":{"look":"paper","body":"adult_f","style":"serious","build":"slim","hairStyle":"bob","hair":"#403333","skin":"#dfb59b","top":"#845d66","pants":"#404351","shoe":"#453a38","eyes":"pupils","nose":"button","hands":"fingers","outfit":"tee"},
+ "nika":{"look":"paper","body":"child","style":"serious","build":"slim","hairStyle":"ponytail","hair":"#69503b","skin":"#e5bd9e","top":"#789e92","pants":"#48516a","shoe":"#b2b5b0","eyes":"pupils","nose":"button","hands":"fingers","outfit":"tee"}
+}

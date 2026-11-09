@@ -18,11 +18,15 @@ the first shot of a scene starts with the scene. Shot types are the keys of layo
 """
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 import videoplan
 import videoscene
+import videocamera
+import videoprops
+import videolighting
 
 DESIGN = "scene-design/2"
 SHEET = "scene-sheet/2"
@@ -78,6 +82,8 @@ def art_set(spec: dict[str, Any]) -> dict[str, Any]:
 
 def beats(tl: dict[str, Any], scene: dict[str, Any]) -> list[int]:
     """Indexes into tl["entries"] of a scene's turns and sound effects, in time order (beat n = element n-1)."""
+    if tl.get("timing") == "explicit":
+        return list(scene["entries"])
     turns = set(scene["turns"])
     mine = [i for i, e in enumerate(tl["entries"]) if e.get("turn") in turns]
     lo, hi = tl["entries"][mine[0]]["start"], tl["entries"][mine[-1]]["end"]
@@ -88,7 +94,9 @@ def beats(tl: dict[str, Any], scene: dict[str, Any]) -> list[int]:
 def _camera(
     frame: str, focus_xy: tuple[float, float], layout: dict[str, Any], push_in: float | None, override: dict[str, Any] | None = None, aspect: float = 16 / 9
 ) -> dict[str, Any]:
-    spec = {**layout["frames"][frame], **(override or {})}
+    if frame not in layout["frames"] and frame not in {"extreme_wide", "medium_close", "extreme_close"}:
+        raise ValueError(f"unknown camera frame {frame!r}")
+    spec = {**layout["frames"].get(frame, layout["frames"]["close"]), **(override or {})}
     w = spec["w"]
     cx, cy = focus_xy[0] + spec.get("dx", 0), spec["cy"] if "cy" in spec else focus_xy[1] + spec.get("dy", 0)
     h = round(w / aspect)
@@ -104,20 +112,23 @@ def _camera(
 MAX_ZOOM = 1.6  # a shot with more than one subject never zooms past this; only a single subject may be closed in on
 
 
-def subjects_camera(boxes: list[list[float]], frame: str, canvas: tuple[float, float], place: str | None = None, push_in: float | None = None, margin: float = 0.12) -> dict[str, Any]:
+def subjects_camera(boxes: list[list[float]], frame: str, canvas: tuple[float, float], place: str | None = None, push_in: float | None = None, margin: float = 0.12, aspect: float | None = None) -> dict[str, Any]:
     """The camera is computed from what the line is about: the union box of all subjects plus a margin, fitted to the frame's
     aspect, never narrower than the zoom limit for several subjects (a close-up is for one subject), inside the canvas.
     `place` ("left_third" / "right_third") puts a single subject on that third. A push-in ends on the tightest view that still holds every subject."""
     cw, ch = canvas
-    aspect = cw / ch
+    aspect = aspect or cw / ch
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
     x1, y1 = max(b[0] + b[2] for b in boxes), max(b[1] + b[3] for b in boxes)
-    if frame == "close" and len(boxes) > 1:
+    if frame in {"close", "extreme_close"} and len(boxes) > 1:
         msg = f"a close-up is for a single subject, this shot has {len(boxes)}: use medium or wide"
         raise ValueError(msg)
     uw, uh = (x1 - x0) * (1 + 2 * margin), (y1 - y0) * (1 + 2 * margin)
     need = max(uw, uh * aspect)  # the narrowest view that holds the union with its margin
-    floor = {"wide": cw, "medium": cw / 2 if len(boxes) == 1 else cw / MAX_ZOOM}.get(frame, 0 if len(boxes) == 1 else cw / MAX_ZOOM if frame != "insert" else 0)
+    # The zoom baseline is the native output window, not the original 16:9 art width.
+    # Keeping cw here makes a portrait two-shot unnecessarily distant.
+    native_width = min(cw, ch * aspect)
+    floor = {"wide": native_width, "medium": native_width / 2 if len(boxes) == 1 else native_width / MAX_ZOOM}.get(frame, 0 if len(boxes) == 1 else native_width / MAX_ZOOM if frame != "insert" else 0)
     w = min(cw, max(need, floor))
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     if place and len(boxes) == 1:
@@ -126,7 +137,7 @@ def subjects_camera(boxes: list[list[float]], frame: str, canvas: tuple[float, f
 
     def box(w_: float, cx_: float, cy_: float) -> list[float]:
         h_ = w_ / aspect
-        return [round(min(max(cx_ - w_ / 2, 0), cw - w_), 1), round(min(max(cy_ - h_ / 2, 0), ch - h_), 1), round(w_, 1), round(h_, 1)]
+        return [round(min(max(cx_ - w_ / 2, 0), cw - w_), 1), round(min(max(cy_ - h_ / 2, 0), ch - h_) if h_ <= ch else cy_ - h_/2, 1), round(w_, 1), round(h_, 1)]
 
     cam: dict[str, Any] = {"viewBox": box(w, cx, cy)}
     if push_in:
@@ -170,24 +181,39 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
     placeholders = json.loads(PLACEHOLDERS.read_text())
     stage = design["stage"]
     off = set(design.get("offscreen", layout.get("offscreen", ["narrator"])))
-    cast = {v: {**layout["cast"][v], **ov} for v, ov in design.get("cast", {}).items() if v in layout["cast"]}
+    cast = {v: {**layout["cast"].get(v,{}), **ov} for v, ov in design.get("cast", {}).items()}
     missing = sorted({e["voice"] for e in tl["entries"] if "turn" in e} - set(cast) - off)
-    if missing or (bad := sorted(set(design.get("cast", {})) - set(layout["cast"]))):
+    if missing or (bad := sorted(v for v,c in cast.items() if not c.get("id") or not c.get("rig"))):
         msg = f"voices with no rig in video/layout.json (add a cast entry, or list under offscreen): {', '.join(missing or bad)}"
         raise ValueError(msg)
     for v, c in cast.items():  # a character plays its own frozen rig: a missing one is an error, never a stand-in
         rid, ver = c["rig"].split("@")
-        if c["id"] != rid or not (RIGS / rid / ver / "rig.lock").exists():
+        man = videoscene.rig_dim(c["rig"]) if (RIGS / rid / ver / "rig.lock").exists() else {}
+        look=c.get("char",{}).get("look","paper")
+        own_look = rid == "proto" and look in man.get("looks", {}).get("registered", []) and (look == c["id"] or look in {"paper","hooded","monster"})
+        if (c["id"] != rid and not own_look) or not man:
             msg = f'voice "{v}": rig {c["rig"]} is not a frozen rig of its own (actor "{c["id"]}"): no stand-ins, add the rig or fix video/layout.json'
             raise ValueError(msg)
+    for c in cast.values():
+        if c["rig"].startswith("proto@") and "world" not in c:
+            c["world"] = design.get("world", layout.get("world"))
     by_id = {c["id"]: c for c in cast.values()}
     voice_of = {c["id"]: v for v, c in cast.items()}
     merged = {n: videoscene.merge_set(design["sets"], n) for n in design["sets"]}
+    merged={n:videolighting.shell(st,stage) if st.get("shell") else st for n,st in merged.items()}
     for st in design["sets"].values():  # a set that is one finished drawing (no slots): video/art/<svg_file>.svg
         if "svg_file" in st:
             st["_svg"] = (ART / f"{st['svg_file']}.svg").read_text()
     arts = {n: art_set(st) for n, st in design["sets"].items() if "art" in st}  # drawn sets: their objects are boxes read off the art, not solved from relations
-    solved = {n: (arts[n]["boxes"] if n in arts else videoscene.solve_objects(m["objects"], stage)) for n, m in merged.items()}
+    solved = {}
+    stages = {}
+    for n,m in merged.items():
+        stages[n]={**stage,**({"m_px":m["m_px"]} if "m_px" in m else {}),"world":design.get("world",layout.get("world"))}
+        if n in arts:
+            additions=[o for o in m["objects"] if o.get("registry") or "size_m" in o]
+            solved[n]=videoscene.solve_objects(additions,stages[n],arts[n]["boxes"])
+        else:
+            solved[n]=videoscene.solve_objects(m["objects"],stages[n])
     raw = {n: {o["id"]: o for o in m["objects"]} for n, m in merged.items()}
 
     script = " ".join((e.get("text") or e.get("sfx") or "").casefold() for e in tl["entries"])  # words and sound effects
@@ -213,25 +239,58 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
                 msg = f'set {n}: sound "{snd["id"]}" must cite the script in "from"'
                 raise ValueError(msg)
 
-    def stand(set_name: str, actor: str) -> dict[str, Any]:
+    def stand(set_name: str, actor: str, overrides: dict[str, Any] | None = None) -> dict[str, Any]:
         spec = merged[set_name]["characters"].get(actor)
         if spec is None:
             msg = f'character "{actor}" has no place in set "{set_name}" (sets.{set_name}.characters)'
             raise ValueError(msg)
+        if spec.get("slot") and merged[set_name].get("slots"):
+            slot=merged[set_name]["slots"].get(spec["slot"])
+            if slot is None:raise ValueError(f'unknown shell slot {spec["slot"]!r}')
+            spec={**slot,**spec}
+        tint = by_id[actor].get("hand_tint", merged[set_name].get("hand_tint", design.get("hand_tint")))
+        spec = {**({"hand_tint": tint} if tint is not None else {}), **spec, **(overrides or {})}
         if set_name in arts:  # a slot of the drawn set: its neck-base position and scale, with the clip that hides the rig's missing legs
             slot = arts[set_name]["slots"].get(spec["slot"])
             if slot is None:
                 msg = f'set {set_name}: character "{actor}" names slot "{spec["slot"]}", which the art does not have'
                 raise ValueError(msg)
             return {"offset": [slot["pos"][0] + spec.get("dx", 0), slot["pos"][1]], "scale": slot["scale"], **({"clip_y_max": slot["clip_y_max"]} if "clip_y_max" in slot else {}), **({"filter": spec["filter"]} if "filter" in spec else {}), "pose": spec.get("pose") or slot.get("pose", "stand_still").split(",")[0], **({"layer": spec["layer"]} if "layer" in spec else {}), **({"deck": slot["layer"]} if "layer" in slot else {})}
-        return {**spec, **videoscene.place_character(by_id[actor], by_id[actor]["rig"], spec, solved[set_name], raw[set_name], stage)}
+        return {**spec, **videoscene.place_character(by_id[actor], by_id[actor]["rig"], spec, solved[set_name], raw[set_name], stages[set_name])}
 
-    def subject_box(set_name: str, subj: str, whole: bool = False) -> list[float]:
+    def subject_box(set_name: str, subj: str, whole: bool | str = False, overrides: dict | None = None) -> list[float]:
         """Where a shot subject is in the set's canvas: a character's head and neck, a drawn object, or a named region of the set (a wall display, a CRT)."""
         if subj in by_id:
-            st = stand(set_name, subj)
+            st = stand(set_name, subj, overrides)
+            geom = videoscene.character_geometry(by_id[subj], st)
+            if "head_box" in geom:
+                x, y, w, h = geom["head_box"]
+                if whole:
+                    # Include the measured feet and shoulder width for group framing.
+                    sw = geom["dim"]["sw"] * 2
+                    right = max(x+w, sw/2)
+                    x = min(x, -sw/2)
+                    w = right-x
+                    bottom = geom["dim"]["floor"] if whole is True or whole in {"wide", "extreme_wide"} else geom["dim"]["hipY"]
+                    h = bottom-y
+                return [st["offset"][0] + x, st["offset"][1] + y, w, h]
             k = st.get("scale", 0.62)
             return [st["offset"][0] - 75 * k, st["offset"][1] - 205 * k, 150 * k, (330 if whole else 155) * k]  # head and neck; `whole` adds the torso, for framing
+        if subj in current_props:
+            state=current_props[subj];d=solved[set_name].get(subj,prop_defs[subj]);w,h=state.get("w",d["w"]),state.get("h",d["h"])
+            if state.get("owner"):
+                own=state["owner"];entry=next((c for c in current_cast if c["id"]==own["actor"]),None)
+                if entry:
+                    geom=videoscene.character_geometry(by_id[own["actor"]],entry);contact=geom["hand_contacts"][own["hand"]];point=contact["point"]
+                    if own.get("offset_heads"):
+                        a=math.radians(contact["rotation"]);x=own["offset_heads"][0]*contact["unit"]*contact["mirror"];y=own["offset_heads"][1]*contact["unit"]
+                        point=[contact["wrist"][0]+x*math.cos(a)-y*math.sin(a),contact["wrist"][1]+x*math.sin(a)+y*math.cos(a)]
+                    x,y=point[0]+entry["offset"][0],point[1]+entry["offset"][1];grip=d["anchors_rel"]["grip"];a=math.radians(state.get("rotation",contact["rotation"]))
+                    corners=[((px-grip[0])*w,(py-grip[1])*h) for px,py in [(0,0),(1,0),(0,1),(1,1)]]
+                    points=[(x+xx*math.cos(a)-yy*math.sin(a),y+xx*math.sin(a)+yy*math.cos(a)) for xx,yy in corners]
+                    left,top=min(p[0] for p in points),min(p[1] for p in points)
+                    return [left,top,max(p[0] for p in points)-left,max(p[1] for p in points)-top]
+            at=state.get("at",d["at"]);return [*at,w,h]
         if subj in solved[set_name]:
             o = solved[set_name][subj]
             return [o["at"][0], o["top"], o["w"], o["bottom"] - o["top"]]
@@ -251,12 +310,30 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
             return (o["cx"], (o["top"] + o["bottom"]) / 2)
         return (0, 0)
 
+    def gaze_value(value: Any, actor: str, set_name: str, entries: list[Any]) -> Any:
+        """Resolve semantic targets against the same placed head/object boxes used by framing."""
+        if value is None or isinstance(value, dict) and "target" not in value:
+            return value
+        target = value if isinstance(value, str) else value["target"]
+        directions = {"camera": {"cam": 1}, "left": {"x": -1}, "right": {"x": 1}, "down": {"y": 1}}
+        if target in directions:
+            return directions[target]
+        overrides = {c["id"]: c for c in entries if isinstance(c, dict)}
+        eye = subject_box(set_name, actor, overrides=overrides.get(actor))
+        box = subject_box(set_name, target, overrides=overrides.get(target))
+        dx, dy = box[0]+box[2]/2-(eye[0]+eye[2]/2), box[1]+box[3]*.45-(eye[1]+eye[3]*.45)
+        distance = max(eye[3]*2, (dx*dx+dy*dy)**.5)
+        return {"x": max(-1.2, min(1.2, dx/distance)), "y": max(-1.2, min(1.2, dy/distance))}
+
     def cast_entries(set_name: str, entries: list[Any]) -> list[dict[str, Any]]:
         out = []
         for c in entries:
             cid = c if isinstance(c, str) else c["id"]
-            st = stand(set_name, cid)
-            out.append({"id": cid, "offset": st["offset"], "pose": st.get("pose", "stand_still"), **{k: st[k] for k in ("scale", "clip_y_max", "filter", "deck") if k in st}, **({"seated": True} if st.get("seated") else {}), **({} if isinstance(c, str) else {k: v for k, v in c.items() if k != "id"})})
+            st = stand(set_name, cid, {} if isinstance(c, str) else {k: v for k, v in c.items() if k != "id"})
+            out.append({"id": cid, "offset": st["offset"], "pose": st.get("pose", "stand_still"), **{k: st[k] for k in ("scale", "clip_y_max", "filter", "deck", "pose_override", "char", "hand_tint", "world", "gaze") if k in st}, **({"seated": True} if st.get("seated") else {}), **({} if isinstance(c, str) else {k: v for k, v in c.items() if k != "id"})})
+            gaze = out[-1].get("gaze", by_id[cid].get("gaze"))
+            if gaze is not None:
+                out[-1]["gaze"] = gaze_value(gaze, cid, set_name, entries)
         return out
 
     def defect(kind: str, scene: str, shot_id: str, msg: str) -> None:
@@ -270,16 +347,19 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
         bottom = max(cam["viewBox"][1] + cam["viewBox"][3], (cam.get("push_to") or [0, 0, 0, 0])[1] + (cam.get("push_to") or [0, 0, 0, 0])[3])
         for cid in ids:
             st = stand(set_name, cid)
-            if not st.get("seated"):
+            if not st.get("seated") or st.get("seated_pose"):
                 continue
-            dim = videoscene.rig_dim(by_id[cid]["rig"])["dim"]
+            dim = videoscene.character_geometry(by_id[cid], st)["dim"]
             covers = [o for o in solved[set_name].values() if o.get("front") and abs(o["cx"] - st["offset"][0]) <= o["w"] / 2 - dim["sw"] and o["top"] <= st["hip_y"] and o["bottom"] >= stage["floor"] - 5]
             if not covers and bottom > st["hip_y"]:
                 defect("legs", scene, shot_id, (f"shot {shot_id}: {cid} is seated but {by_id[cid]['rig']} has no seated pose and nothing solid (a front object from above his hips to the floor) "
                        f"hides his missing legs; the camera shows down to y={bottom:.0f}, below his hips (y={st['hip_y']:.0f}): crop higher, add a desk, or wait for a rig version with a seated pose"))
 
+    prop_defs=videoprops.definitions(solved)
+    prop_snapshot: dict[str, Any] = {}
+    current_cast=[];current_props={}
     scenes: dict[str, Any] = {}
-    all_props: dict[str, Any] = {}
+    all_props: dict[str, Any] = dict(prop_defs)
     prev_last: tuple[dict[str, Any], str] | None = None  # the previous scene's last shot and its set, for match cuts
     for si, s in enumerate(tl["scenes"]):
         d = design["scenes"].get(s["title"])
@@ -303,17 +383,80 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
             ids = [c if isinstance(c, str) else c["id"] for c in sh.get("cast", [])]
             focus = sh.get("focus") or (ids[0] if ids else None)
             fxy = focus_xy(sset, focus, sh)
-            out = {k: v for k, v in sh.items() if k not in {"beats", "frame", "focus", "push_in", "at_xy", "camera", "cast", "inset", "offset", "pull_out", "pull_from", "view", "push_to", "subjects", "place"}}
+            out = {k: v for k, v in sh.items() if k not in {"beats", "frame", "focus", "push_in", "at_xy", "camera", "cast", "inset", "offset", "pull_out", "pull_from", "view", "push_to", "subjects", "place", "move", "framing", "carry_zoom", "prop_state"}}
             out |= {"at": at(sh["beats"][0], sh.get("offset", 0.0)), "frame": sh["frame"], "set": sset, "beats": sh["beats"], "camera": _camera(sh["frame"], fxy, layout, sh.get("push_in"), sh.get("camera"))}
-            if "subjects" in sh and "view" not in sh and (sset in arts or "svg_file" in design["sets"][sset]):
-                boxes = [subject_box(sset, q, whole=True) for q in sh["subjects"]]
-                cam = subjects_camera(boxes, sh["frame"], tuple(arts[sset]["canvas"]) if sset in arts else (1280, 720), sh.get("place"), sh.get("push_in"))
+            if sh.get("light") is not None:out["light"]=videolighting.compile_light(sh["light"],stages[sset],solved[sset])
+            out["cast"] = cast_entries(sset, sh.get("cast", []))
+            if sh.get("prop_state") and not prop_defs:raise ValueError("prop_state requires registered props")
+            if prop_defs:
+                old_prop_snapshot=prop_snapshot
+                prop_snapshot = videoprops.advance(prop_snapshot, sh.get("prop_state", {}), prop_defs, by_id, design.get("screens", {}))
+                screen_time=max(0,tl["entries"][bl[sh["beats"][0]-1]]["start"]+sh.get("offset",0)-(sh.get("lead",.15) if shots else 0))
+                for ident,state in prop_snapshot.items():
+                    if state.get("screen") and (state.get("screen")!=old_prop_snapshot.get(ident,{}).get("screen") or "screen_started_abs" not in state):state["screen_started_abs"]=screen_time
+                out["prop_changes"] = sh.get("prop_state", {})
+                out["prop_state"] = videoprops.placed_snapshot(prop_snapshot, solved[sset], prop_defs, stages[sset])
+                # A held registered sprite uses the look's grip hand rather than baking another phone into that hand.
+                for state in prop_snapshot.values():
+                    own=state.get("owner")
+                    if own:
+                        for entry in out["cast"]:
+                            if entry["id"]==own["actor"]:
+                                override=entry.get("pose_override", {})
+                                entry["pose_override"]={**override,own["hand"]:{**override.get(own["hand"],{}),"hand":"grip"}}
+            for ident,change in sh.get("prop_state",{}).items():
+                if not isinstance(change,dict) or change.get("handoff") is not True:continue
+                before=old_prop_snapshot.get(ident,{}).get("owner");after=prop_snapshot[ident].get("owner")
+                if not before or not after or before["actor"]==after["actor"]:continue
+                entries={c["id"]:c for c in out["cast"]}
+                if before["actor"] not in entries or after["actor"] not in entries:
+                    raise ValueError(f"prop {ident}: visible handoff needs both actors; use handoff:'offscreen' for an intentional unseen transfer")
+                contacts=[]
+                for own in [before,after]:
+                    entry=entries[own["actor"]];geom=videoscene.character_geometry(by_id[own["actor"]],entry)
+                    point=geom["hand_contacts"][own["hand"]]["point"]
+                    contacts.append([point[0]+entry["offset"][0],point[1]+entry["offset"][1]])
+                distance=((contacts[1][0]-contacts[0][0])**2+(contacts[1][1]-contacts[0][1])**2)**.5
+                if distance>max(prop_defs[ident]["w"],prop_defs[ident]["h"])+stages[sset].get("m_px",200)*.25:
+                    raise ValueError(f"prop {ident}: handoff hands are {distance:.0f}px apart; stage the actors together or declare an offscreen transfer")
+            current_cast=out["cast"];current_props=out.get("prop_state",{})
+            for entry in current_cast:
+                raw_entry=next((c for c in sh.get("cast",[]) if isinstance(c,dict) and c["id"]==entry["id"]),{})
+                value=raw_entry.get("gaze",stand(sset,entry["id"]).get("gaze",by_id[entry["id"]].get("gaze")))
+                if value is not None:entry["gaze"]=gaze_value(value,entry["id"],sset,sh.get("cast",[]))
+            measured = (focus in by_id and by_id[focus]["rig"].startswith("proto@")
+                        and sh.get("framing", "head") == "head" and "view" not in sh and not sh.get("camera")
+                        and (not sh.get("subjects") or sh["subjects"] == [focus]) and sh["frame"] in videoscene._world_context(design.get("world", layout.get("world")))["shots"]
+                        and "insert" != sh["frame"])
+            if measured:
+                world = videoscene._world_context(design.get("world", layout.get("world")))
+                actor_spec = next((c for c in sh.get("cast", []) if isinstance(c, dict) and c["id"] == focus), {})
+                placed = stand(sset, focus, actor_spec)
+                box = videoscene.character_geometry(by_id[focus], placed)["head_box"]
+                box = [placed["offset"][0]+box[0], placed["offset"][1]+box[1], *box[2:]]
+                prior = shots[-1] if shots else (prev_last[0] if prev_last else None)
+                carry = prior and sh.get("carry_zoom", True) and prior.get("framing_subject") == focus and prior["frame"] == sh["frame"]
+                previous = (prior["camera"].get("push_to") or prior["camera"]["viewBox"]) if carry else None
+                out["camera"] = videocamera.head_camera(sh["frame"], box, layout.get("size", [1280,720])[0]/layout.get("size", [1280,720])[1], world,
+                                                       previous=previous, previous_head=prior.get("head_height") if carry else None)
+                out.update(framing_subject=focus, head_height=box[3], zoom_continuity=bool(carry))
+                if sh.get("push_in"):
+                    out["camera"] = videocamera.move_camera(out["camera"], {"preset":"push", "scale":sh["push_in"]})
+            object_measured = sh["frame"] == "insert" and (focus in solved[sset] or focus in current_props) and "view" not in sh and not sh.get("camera") and (not sh.get("subjects") or sh["subjects"] == [focus])
+            if object_measured:
+                out["camera"] = videocamera.object_camera(subject_box(sset, focus), layout.get("size", [1280,720])[0]/layout.get("size", [1280,720])[1], videoscene._world_context(design.get("world", layout.get("world"))))
+                if sh.get("push_in"):
+                    out["camera"] = videocamera.move_camera(out["camera"], {"preset":"push", "scale":sh["push_in"]})
+            if "subjects" in sh and not measured and not object_measured and "view" not in sh:
+                boxes = [subject_box(sset, q, whole=sh["frame"], overrides=next((c for c in sh.get("cast", []) if isinstance(c,dict) and c["id"]==q),None)) for q in sh["subjects"]]
+                cam = subjects_camera(boxes, sh["frame"], tuple(arts[sset]["canvas"]) if sset in arts else (1280, 720), sh.get("place"), sh.get("push_in"), aspect=layout.get("size", [1280,720])[0]/layout.get("size", [1280,720])[1])
                 sh = {**sh, "view": cam["viewBox"], **({"push_to": cam["push_to"]} if "push_to" in cam else {})}
             if "view" in sh:  # a drawn set's own framings (viewBox in its canvas), with an optional push to another
                 out["camera"] = {"viewBox": sh["view"], **({"push_to": sh["push_to"]} if "push_to" in sh else {})}
             if "pull_from" in sh:  # pull-out: start tight (another frame type on the same focus), end on this shot's frame
-                out["camera"] = {"viewBox": _camera(sh["pull_from"], fxy, layout, None, sh.get("camera"))["viewBox"], "push_to": out["camera"]["viewBox"]}
-            out["cast"] = cast_entries(sset, sh.get("cast", []))
+                start = videocamera.head_camera(sh["pull_from"], box, layout.get("size", [1280,720])[0]/layout.get("size", [1280,720])[1], world) if measured else _camera(sh["pull_from"], fxy, layout, None, sh.get("camera"))
+                out["camera"] = {"viewBox": start["viewBox"], "push_to": out["camera"]["viewBox"]}
+                out["zoom_continuity"] = False
             if d.get("overlays_all"):  # scene-wide overlays (the tape strip, the CRT of the server) are on every shot
                 sh = {**sh, "overlays": [*d["overlays_all"], *sh.get("overlays", [])]}
             if "overlays" in sh:  # shot layers in screen space (a voice-message card, the AI's waveform): beats become timeline anchors, resolved to seconds by the resolver
@@ -328,9 +471,15 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
                 start = _match_camera(prev_last[0], solved[prev_last[1]][match["from"]], solved[sset][match["to"]])
                 out["camera"] = {"viewBox": start, **({"push_to": out["camera"]["viewBox"]} if sh.get("pull_out") else {})}
                 out["match"] = match
+            out["camera"] = videocamera.move_camera(out["camera"], sh.get("move"))
+            if stages[sset].get("m_px"):out["m_px"]=stages[sset]["m_px"]
+            if prop_defs:out["prop_boxes"]={ident:subject_box(sset,ident) for ident,state in current_props.items() if state.get("visible",True) and (ident in solved[sset] or state.get("owner") and state["owner"]["actor"] in {c["id"] for c in current_cast})}
             check_legs(sh["id"], sset, ids, out["camera"], s["title"])
             for subj in sh.get("subjects", []):  # what the beat is about must be in frame: a framing that cuts it off is an error, not a taste
-                box = subject_box(sset, subj)
+                box = subject_box(sset, subj, overrides=next((c for c in sh.get("cast", []) if isinstance(c, dict) and c["id"]==subj), None))
+                if measured and sh["frame"] == "extreme_close" and subj == focus:
+                    # Extreme close is explicitly an eyes-band crop, rather than a whole-head promise.
+                    box = [box[0]+box[2]*.25, box[1]+box[3]*.325, box[2]*.5, box[3]*.25]
                 if report is not None:
                     report.setdefault("shots", {}).setdefault(s["title"], {}).setdefault(sh["id"], {})[subj] = [round(v, 1) for v in box]
                 for x, y, w, h in (out["camera"]["viewBox"], out["camera"].get("push_to") or out["camera"]["viewBox"]):
@@ -339,7 +488,7 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
                         break
             if report is not None:  # where each cast member's head is, for the pre-production framing gate (a face cut by the frame edge)
                 for cid in ids:
-                    report.setdefault("cast", {}).setdefault(s["title"], {}).setdefault(sh["id"], {})[cid] = [round(v, 1) for v in subject_box(sset, cid)]
+                    report.setdefault("cast", {}).setdefault(s["title"], {}).setdefault(sh["id"], {})[cid] = [round(v, 1) for v in subject_box(sset, cid, overrides=next((c for c in sh.get("cast", []) if isinstance(c, dict) and c["id"]==cid), None))]
             if "inset" in sh:
                 ins = sh["inset"]
                 iset = ins["set"]
@@ -365,15 +514,22 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
         cues: list[dict[str, Any]] = []
         for i in used:
             c = by_id[i]
-            cues.append({"at": 0, "actor": i, "channel": "expr", "blend": 0.25, "value": c.get("expr", "neutral_anxious")})
+            is_object = videoscene.rig_dim(c["rig"]).get("body_type") == "object"
+            cues.append({"at": 0, "actor": i, "channel": "state" if is_object else "expr", "blend": 0.25, "value": c.get("state", c.get("expr", "idle")) if is_object else c.get("expr", "neutral_anxious")})
             for n in s["turns"]:
                 e = next(x for x in tl["entries"] if x.get("turn") == n)
                 if e["voice"] == voice_of[i] and (x := videoplan._pick(c.get("expr_map", {}), videoplan._tags(e["text"]))):  # noqa: SLF001
                     cues.append({"turn": n, "actor": i, "channel": "expr", "value": x})
         for c in d.get("cues", []):
             anchor = at(c["beat"], c.get("offset", 0.0))
+            if "state" in c:
+                cues.append({**anchor, "actor": c["actor"], "channel": "state", "value": c["state"], **{k: c[k] for k in ("screen_text", "led", "shake", "cable") if k in c}})
             if "expr" in c:
                 cues.append({**anchor, "actor": c["actor"], "channel": "expr", "value": c["expr"]})
+            if "gaze" in c:
+                gaze_shot = next((sh for sh in reversed(d["shots"]) if min(sh["beats"]) <= c["beat"]), {})
+                gaze = gaze_value(c["gaze"], c["actor"], gaze_shot.get("set", d["set"]), gaze_shot.get("cast", []))
+                cues.append({**anchor, "actor": c["actor"], "channel": "gaze", "value": gaze, **({"blend": c["blend"]} if "blend" in c else {})})
             if "screen" in c:
                 cues.append({**anchor, "actor": c["target"], "channel": "screen", "value": c["screen"]})
             if "text" in c:
@@ -390,7 +546,7 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
         nxt = tl["scenes"][si + 1]["title"] if si + 1 < len(tl["scenes"]) else None
         prev = design["scenes"].get(tl["scenes"][si - 1]["title"], {}) if si else {}
         scenes[s["title"]] = {
-            "set": d["set"], "actors": sorted(used.values(), key=lambda a: a.get("layer", 0)), "cues": cues, "shots": shots,
+            "set": d["set"], **({"sync":[{**p,"at":at(p["beat"],p.get("offset",0))} for p in d["sync"]]} if d.get("sync") else {}), "actors": sorted(used.values(), key=lambda a: a.get("layer", 0)), "cues": cues, "shots": shots,
             **({"transition_out": _card_tr(d["transition_out"])} if "transition_out" in d and nxt else {}),
             **({"transition_in": _card_tr(prev["transition_out"])} if "transition_out" in prev else {}),
         }
@@ -402,14 +558,19 @@ def emit_sheet(tl: dict[str, Any], layout: dict[str, Any], design: dict[str, Any
             look = placeholders["props"].get(o.get("kind", o["id"]), {})
             props.append({**look, **{k: v for k, v in o.items() if k not in {"cx", "top", "bottom"}}})
         if n in arts:
-            sets[n] = {"svg": arts[n]["back"], "mid": arts[n]["mid"], "front": arts[n]["front"], "props": [dict(p) for p in design["sets"][n].get("props", [])]}
+            sets[n] = {"svg": arts[n]["back"], "mid": arts[n]["mid"], "front": arts[n]["front"], "props": [dict(p) for p in design["sets"][n].get("props", [])]+[p for p in props if p.get("metric")]}
             continue
         if "_svg" in design["sets"][n]:
-            sets[n] = {"svg": design["sets"][n]["_svg"], "props": []}
+            sets[n] = {"svg": design["sets"][n]["_svg"], "props": [p for p in props if p.get("metric")], **({"front": merged[n]["front_svg"]} if merged[n].get("front_svg") else {})}
             continue
-        sets[n] = {**placeholders["sets"].get(n, {}), "props": props}
+        sets[n] = {**placeholders["sets"].get(n, {}), **({"svg":merged[n]["_shell_svg"]} if merged[n].get("_shell_svg") else {}), "props": props}
+        if merged[n].get("light") is not None:sets[n]["light"]=videolighting.compile_light(merged[n]["light"],stages[n],solved[n])
+    for n,item in sets.items():
+        if merged[n].get("light") is not None:item["light"]=videolighting.compile_light(merged[n]["light"],stages[n],solved[n])
     return {
         "schema": SHEET,
+        "known_actors": sorted(by_id),
+        "world": design.get("world", layout.get("world")),
         "fps": layout.get("fps", 30),
         "size": layout.get("size", [1280, 720]),
         "camera": layout["camera"],
@@ -434,7 +595,7 @@ def _interaction_cues(items: list[dict[str, Any]], mset: dict[str, Any], objs: d
     for actor in sorted({i["actor"] for i in items}):
         mine = [i for i in items if i["actor"] == actor]
         st = stand(set_name, actor)
-        dim = videoscene.rig_dim(by_id[actor]["rig"])["dim"]
+        dim = videoscene.character_geometry(by_id[actor], st)["dim"]
         base_pose = st.get("pose", "stand_still")
         wins = [(i, min(i.get("beats", [1])), max(i.get("beats", [n_beats])) + 1) for i in mine]
         bounds = sorted({w[1] for w in wins} | {w[2] for w in wins if w[2] <= n_beats})

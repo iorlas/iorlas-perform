@@ -134,11 +134,13 @@ def shots_with(events: list[dict], duration: float = 20.0, push: bool = False) -
 def test_rhythm_blocks_a_long_static_shot_and_passes_cuts() -> None:
     g = videopreprod.load_format("shorts-1080x1920")["gates"]
     long = videogates.rhythm(shots_with([{"t0": 0.0}], 12.0), g)
-    assert [f["severity"] for f in long] == ["block"]
+    assert long and all(f["severity"] == "block" for f in long)
     ok = videogates.rhythm(shots_with([{"t0": float(i * 2)} for i in range(6)], 12.0), g)
     assert not ok
     pushed = videogates.rhythm(shots_with([{"t0": 0.0}], 12.0, push=True), g)
-    assert not [f for f in pushed if f["severity"] == "block"]  # a camera move is motion
+    assert not [f for f in pushed if "static for" in f["message"]]  # movement removes static time
+    assert any("no new picture event" in f["message"] for f in pushed)
+    assert any("holds for" in f["message"] for f in pushed)  # a push cannot excuse an uncut 12s shot
 
 
 def test_rhythm_warns_on_a_flash_shot() -> None:
@@ -304,3 +306,34 @@ def test_storyboard_and_animatic_end_to_end(tmp_path: Path) -> None:
     a = videopreprod.animatic(p, tmp_path, cell=(320, 180))
     probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(a["file"])], capture_output=True, text=True, check=True).stdout)
     assert abs(float(probe["format"]["duration"]) - p["duration"]) < 3.0
+
+
+def test_rhythm_hold_and_picture_event_limits_are_independent_of_camera_motion():
+    g = videopreprod.load_format('landscape-720')['gates']
+    exact = shots_with([{'t0':0}, {'t0':6}], 12, push=True)
+    assert not videogates.rhythm(exact, g)
+    long = shots_with([{'t0':0}], 12, push=True)
+    long['tracks'] = [{'channel':'pose','keys':[{'t':0,'value':'stand'},{'t':5,'value':'wave'}]}]
+    findings = videogates.rhythm(long,g)
+    assert any('holds for' in f['message'] for f in findings)
+    assert not any('no new picture event' in f['message'] for f in findings)
+
+
+def test_landscape_text_overlays_use_eighty_percent_title_safe_area():
+    shots = shots_with([{'t0':0}], 3)
+    overlay = {'kind':'label','text':'Title','rect':[.06,.2,.2,.1],'t0':0,'t1':3}
+    shots['shots'][0]['overlays']=[overlay]
+    plan={'entries':[],'groups':[]}
+    fmt=videopreprod.load_format('landscape-720')
+    assert any('title-safe' in f['message'] for f in videogates.zones(shots,plan,fmt))
+    overlay['rect'][0]=.1
+    assert not videogates.zones(shots,plan,fmt)
+
+
+def test_verified_word_timestamps_preserve_a_performance_pause_and_fallback_on_bad_alignment():
+    entry={'voice':'n','text':'Снаружи было холодно.','start':10,'end':14,'words':[{'start':10.2,'end':10.8},{'start':12.2,'end':12.6},{'start':12.6,'end':13.5}]}
+    c=videosubs.captions([], [entry],10,42)[0]
+    assert c['words'][1]['t0']==2.2 and c['t1']==3.5
+    entry['words'][1]['end']=15
+    fallback=videosubs.captions([], [entry],10,42)[0]
+    assert fallback['t1']==4 and fallback['words'][1]['t0']!=2.2

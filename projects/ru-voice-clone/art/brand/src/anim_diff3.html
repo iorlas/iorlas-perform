@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var RED='#c8443a',REDH='#8f2d28',TEAL=P.teal,TEALH=P.tealD;
+function line(x,y,col,tcol,hl,sign,word,hlOp,signOp){
+  var wv=TW('ВАДИК',84),ws=TW(' ',84),ww=TW(word,84),tot=ww+ws+wv,cx=x+lerp(510,570,signOp),x0=cx-tot/2;
+  var s=RR(x,y,1020,150,36,col,P.ink);
+  if(hlOp>0.01)s+='<g transform="translate('+(x0+ww/2)+','+(y+75)+') scale('+(0.6+0.4*hlOp)+') translate('+(-(x0+ww/2))+','+(-(y+75))+')" opacity="'+hlOp+'">'+RR(x0-14,y+22,ww+28,106,22,hl)+'</g>';
+  s+=T(word,x0+ww/2,y+104,84,tcol)+T('ВАДИК',x0+ww+ws+wv/2,y+104,84,tcol);
+  if(signOp>0.01)s+='<g opacity="'+signOp+'">'+RR(x,y,110,150,36,P.ink)+T(sign,x+55,y+108,100,P.cream)+'</g>';
+  return s}
+function frame(t){
+  var b='';
+  // original line: plain cream strip, then recoloured red with a minus when the new line arrives
+  var ry=lerp(285,170,ease((t-0.45)/0.25)),rc=ease((t-0.5)/0.2),rs=ease((t-0.6)/0.15);
+  var pull=(t-1.5)/0.22,rx=130; if(pull>0)rx=130-ei(pull)*1300;
+  var hl=ease((t-1.0)/0.1);
+  var kick=0;if(t>0.62)kick=6*Math.exp(-(t-0.62)*14)*Math.cos((t-0.62)*30);
+  if(rx>-1100)b+=line(rx,ry+(t>0.62?kick:0),MIX(P.cream,RED,rc),MIX(P.ink,P.cream,rc),REDH,'−','ДЖУНИОР',hl*(rx>=130?1:0),rs);
+  if(t>=0.6){var a=(t-0.6)/0.1,sc=a<1?lerp(1.35,1,a*a):1;
+    var gy=lerp(380,285,ease((t-1.6)/0.4)),hg=hl*(1-ease((t-1.85)/0.25)),sg=1-ease((t-1.8)/0.2);
+    b+='<g transform="translate(640,'+(gy+75)+') scale('+sc+') translate(-640,'+(-(gy+75))+')">'+line(130,gy,TEAL,P.cream,TEALH,'+','СЕНЬОР',hg,sg)+'</g>'}
+  return SVG(P.night,b)}
+window.frame=frame;window.__ok=1;
+</script>

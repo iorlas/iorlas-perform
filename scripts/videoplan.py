@@ -171,6 +171,17 @@ def segment(tl: dict[str, Any], sheet: dict[str, Any]) -> list[dict[str, Any]]:
         {"id": f"s{i + 1:02d}", "title": s["title"], "turns": [by_n[n] for n in s["turns"]], "all": tl["entries"]}
         for i, s in enumerate(tl["scenes"])
     ]
+    if tl.get("timing") == "explicit":
+        # The film adapter has validated coverage; resample shared edges once at output fps.
+        edges = [round(s["t0"] * fps) for s in tl["scenes"]] + [round(tl["duration"] * fps)]
+        if any(b <= a for a, b in zip(edges, edges[1:])):
+            raise ValueError("film scene collapses at the selected output fps")
+        for i, g in enumerate(groups):
+            g["f0"], g["f1"] = edges[i], edges[i + 1]
+            g["frames"] = g["f1"] - g["f0"]
+            g["t0"], g["t1"] = g["f0"] / fps, g["f1"] / fps
+            g["duration"] = g["frames"] / fps
+        return groups
     total = max(1, math.ceil(tl["duration"] * fps))
     edges = [0] + [min(total, max(0, round((min(t["start"] for t in g["turns"]) - lead) * fps))) for g in groups[1:]] + [total]
     for i, g in enumerate(groups):
@@ -254,7 +265,7 @@ def resolve_scene(group: dict[str, Any], sheet: dict[str, Any], wav: tuple[int, 
         tr["keys"].append({"t": round(t, 3)} | {k: v for k, v in c.items() if k not in {"at", "abs", "turn", "entry", "offset", "actor", "channel", "blend"}})
     for tr in tracks:
         tr["keys"].sort(key=lambda k: k["t"])
-        if tr["keys"][0]["t"] > 0:
+        if tr["keys"][0]["t"] > 0 and tr["channel"] != "gaze":
             tr["keys"].insert(0, {**tr["keys"][0], "t": 0})
 
     actors, mouth = [dict(a) for a in d["actors"]], {}
@@ -267,17 +278,24 @@ def resolve_scene(group: dict[str, Any], sheet: dict[str, Any], wav: tuple[int, 
         a["mouth"] = f"mouth_{a['id']}.json"
     shots = {
         "schema": SHOTS,
+        **({"known_actors":sheet["known_actors"]} if "known_actors" in sheet else {}),
+        "world": sheet.get("world"),
         "scene": group["id"],
         "title": title,
         "fps": fps,
         "size": sheet.get("size", [1280, 720]),
         "duration": group["duration"],
+        "scene_t0": group["t0"],
         "camera": d.get("camera", sheet["camera"]),
         "background": d.get("background", sheet.get("background", "#26344f")),
         "actors": actors,
         "tracks": tracks,
+        **({"caption_style":sheet["caption_style"]} if "caption_style" in sheet else {}),
         **({"captions": d["captions"]} if "captions" in d else {}),
     }
+    if d.get("sync"):
+        shots["sync"]=[{k:v for k,v in p.items() if k not in {"at","beat","offset"}}|{"t":anchor(p["at"])} for p in d["sync"]]
+        shots["sound_events"]=[{"sfx":e["sfx"],"t":rel(e["start"])} for e in group["all"] if e.get("sfx") and group["t0"]<=e["start"]<group["t0"]+group["duration"]]
     if d.get("shots"):
         shots |= shots_v2(d, sheet, group, anchor, assets)
     return {"shots": shots, "mouth": mouth}

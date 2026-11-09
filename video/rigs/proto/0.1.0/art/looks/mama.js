@@ -1,5 +1,5 @@
 /* art/looks/mama.js - the "mama" look, rebuilt from parts: Mama's lob hair, glasses, face, zip knit jacket, trousers and sneakers
-   (mama 1.1.1 drawing code, front view, vendored: no dependency on the legacy module) on the proto skeleton. Old units are scaled by KM so
+   (mama 1.1.1 drawing code, front/three-quarter/profile/rear views, vendored: no dependency on the legacy module) on the proto skeleton. Old units are scaled by KM so
    her head (88 x 1.18 old px) is one proto head. Expression presets are Mama's own (neutral, warm_default, soft_smile, worried_mom, ...). */
 (function(){
 var HF=window.HF=window.HF||{};HF.LOOKS=HF.LOOKS||{};
@@ -7,7 +7,7 @@ var U=HF.PROTO.util,paper=HF.LOOKS.paper,PIF=Math.PI,HSC=1.18;
 var PF={};
 function LIT(S,m){return m}
 function f(n){return Math.round(n*10)/10}
-var UID=0;function uid(){return 'cc'+(++UID)}
+var UID=0,UIDBASE='cc';function uid(){return UIDBASE+(++UID)}
 function P(d,fill,x){return '<path d="'+d+'" fill="'+fill+'"'+(x||'')+'/>'}
 function L(pts,w,col,x){return '<path d="M'+pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"'+(x||'')+'/>'}
 function E(cx,cy,rx,ry,fill,x){return '<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"'+(x||'')+'/>'}
@@ -39,7 +39,6 @@ function m2sp(pts){var n=pts.length,g=function(i){return pts[((i%n)+n)%n]},d='M'
   return d+'Z'}
 function m2sym(R){var top=R[0],bot=R[R.length-1],mid=R.slice(1,-1);return [top].concat(mid,[bot],mid.slice().reverse().map(function(p){return [-p[0],p[1]]}))}
 var M2SK=m2sp(m2sym([[0,-60],[30,-55],[47,-38],[53,-12],[53,12],[50,30],[44,45],[34,58],[18,67],[0,70]]));
-var M2PRO=m2sp([[6,-62],[34,-54],[47,-32],[49,-8],[49,14],[48,32],[47,48],[43,61],[33,70],[16,74],[0,73],[-14,67],[-34,58],[-50,38],[-56,10],[-54,-22],[-40,-50],[-18,-61]]);
 function m2frame(inner,extra){return '<g transform="translate(0,-45) scale('+KH+')"'+(extra||'')+'>'+inner+'</g>'}
 /* ---- hair layers (wavy lob): hair_back (behind neck + shoulders), hair_side (hugs the skull, tucked behind both ears), fringe (swept) ---- */
 var M2LOB=[[0,-71],[38,-66],[58,-42],[64,-8],[66,34],[71,56],[65,76],[70,94],[64,108],[0,110]];
@@ -196,44 +195,186 @@ PF.foot=function(S){var c=S.c,o='';
   o+='<path d="M-1,-4 L5,2 M5,-4.4 L11,1.4 M11,-4.6 L17,0.6" stroke="#9aa1ad" stroke-width="1.8" stroke-linecap="round"/>';
   o+='<path d="M-20,15.6 L44,15.6" stroke="'+c.sole+'" stroke-width="1.2" opacity=".7"/>';
   return o};
+// Compact profile A: continuous rear/jaw contour and frontal crown/chin levels.
+var M2PRO='M-8,-60 C14,-60 40,-46 42,-27 C43,-14 44,-4 46,5 C48,12 54,15 54,20 Q54,25 46,24 C44,30 44,34 47,38 Q49,41 46,44 C46,53 42,61 34,66 C27,71 17,72 7,69 C-3,66 -28.499999999999996,56 -40.5,36 C-52.5,16 -54,-8 -50,-27 C-46,-46 -32.5,-60 -8,-60 Z';
+function m2backS(){return P(m2sp([[6,-71],[-26,-73],[-57,-59],[-73,-33],[-78,-2],[-75,28],[-69,50],[-65,71],[-65,89],[-55,103],[-35,105],[-24,94],[-28,76],[-35,57],[-35,26],[-17,-25]]),MC.hair)
+ +P('M-73,22 Q-67,49 -61,67 Q-66,95 -35,103 C-55,107 -68,94 -66,78 Q-67,54 -73,38Z',MC.hair2,' opacity=".42"')
+ +P('M-65,-32 Q-74,-3 -66,23 Q-69,-8 -59,-29Z',MC.hl,' opacity=".22"')
+ +P('M-67,55 Q-49,73 -31,68 Q-45,82 -64,67Z',MC.hair2,' opacity=".22"')}
+function m2capS(){return '<g>'+P(m2sp([[6,-72],[29,-65],[41,-50],[43,-37],[36,-30],[23,-29],[10,-34],[-3,-29],[-13,-17],[-18,-1],[-22,21],[-25,41],[-32,51],[-49,42],[-66,22],[-73,-2],[-70,-28],[-55,-54],[-26,-70]]),MC.hair)
+ +P('M-25,-70 Q0,-78 28,-65 Q8,-72 -14,-69Z',MC.root,' opacity=".65"')
+ +P('M-65,-16 Q-65,16 -34,49 Q-54,19 -57,-15Z',MC.hair2,' opacity=".4"')
+ +P('M4,-69 Q27,-67 38,-46 Q23,-57 6,-60Z',MC.hl,' opacity=".55"')+'</g>'}
+// Fit only the posterior hair coordinates; these local paths use absolute M/L/Q/C commands.
+function fitProfileHair(markup,hinge,factor){return markup.replace(/\bd="([^"]+)"/g,function(all,d){return 'd="'+d.replace(/([MCQL])([^MCQLZ]*)/g,function(seg,cmd,args){var ns=(args.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)||[]).map(Number);if(ns.length%2)throw Error('hair coordinates');return cmd+ns.map(function(n,i){return i%2===0&&n<hinge?Math.round((hinge+(n-hinge)*factor)*100)/100:n}).join(',')})+'"'})}
+var back0=m2backS,cap0=m2capS;m2backS=function(){return fitProfileHair(back0(),-15,.72)};m2capS=function(){return fitProfileHair(cap0(),-15,.72)};var M2PX=8;
+PF.head_profile=function(S){var X=S.X,sk=S.c.skin,wr=m2c(sk,.86),id=uid(),e=S.eOpen,o='';
+  o+=P(M2PRO,sk)+'<defs><clipPath id="'+id+'"><path d="'+M2PRO+'"/></clipPath></defs>';
+  o+='<g clip-path="url(#'+id+')"><path d="M-100,-90 L-40,-90 C-52,-20 -52,40 -44,90 L-100,90Z" fill="'+m2c(sk,.92)+'" opacity=".45"/></g>';
+  o+=P('M30,20 C35,25 37,30 36,35 C34,31 31,27 27,23Z',wr,' opacity=".3"')+E(20,23,11,7,'#e2a193',' opacity="'+f(.16+X.blush*.25)+'"');
+  var sht=cF(X.shut,0,1),o_=MB.open*X.open*(1-.75*sht),lo=Math.max(.35,MB.lo+.22*X.lo-.5*X.sq),r=4.4*X.irs,gx=S.gxu*.3,gy=S.gyu*.3;
+  var tl=MB.tilt+X.btR,dy=MB.dyb-(X.by+X.bdR);
+  o+='<g transform="translate(38,0) scale(.78,1) translate(-38,0)"><path d="M28,'+f(-13+dy*.6-tl*.3)+' C34,'+f(-19+dy*.6-tl*.5)+' 46,'+f(-19+dy*.6+tl*.1)+' 52,'+f(-13+dy*.6+tl*.2)+' C45,'+f(-15+dy*.6)+' 35,'+f(-15+dy*.6-tl*.3)+' 28,'+f(-10+dy*.6-tl*.4)+'Z" fill="'+MC.brow+'"/>';
+  o+='</g><g transform="translate(37,0) scale(.72,.88) translate(-37,0)">';
+  if(X.shut>=.6)o+=X.happy?'<path d="M26,1 Q36,-9 47,1" fill="none" stroke="#6b4a3a" stroke-width="2.4" stroke-linecap="round"/>':'<path d="M26,0 Q36,6 47,0" fill="none" stroke="#6b4a3a" stroke-width="2.2" stroke-linecap="round"/>';
+  else{var shp='M26,0 C31,'+f(-7*o_)+' 41,'+f(-7*o_)+' 47,0 C41,'+f(5.2*lo)+' 31,'+f(5.2*lo)+' 26,0Z',eid=uid();
+    o+='<defs><clipPath id="'+eid+'"><path d="'+shp+'"/></clipPath></defs>'+P(shp,'#f6f2ea')+'<g clip-path="url(#'+eid+')">'+E(42+gx,.2+gy,r,r,MC.iris)+E(42.6+gx,.2+gy,r*.45*X.pup,r*.45*X.pup,'#1d1511')+E(41+gx,-1.4+gy,1.1,1.1,'#fff')+E(43.6+gx,1.6+gy,.6,.6,'#fff',' opacity=".8"')+'</g><path d="M25.5,0.6 C31,'+f(-7.2*o_)+' 41,'+f(-7.2*o_)+' 47.4,0.4" fill="none" stroke="'+MC.lid+'" stroke-width="1.5" stroke-linecap="round"/>'}
+  o+='</g>';
+  o+='<g>'+P('M44,-8 C45,2 47,10 51,14 C55,18 54,22 51,23 C48,25 45,24 43,22Z',m2c(sk,.975))+'</g>'+P('M49,15 Q55,21 50,23 Q46,24 45,21Z',wr,' opacity=".4"')+E(49,22,1.7,1,'#b27a6a',' opacity=".6"');
+  // The profile mouth opens inside the cheek silhouette; lip paint follows the aperture.
+  var cy=40-X.mc*1.8,w=8*X.mw,drop=10*e,idm=uid(),d='M'+f(45-w)+','+f(cy)+' Q42,'+f(cy+X.mc*2)+' 48,'+f(cy-1)+' C49,'+f(cy+drop)+' '+f(42-w*.3)+','+f(cy+drop+2)+' '+f(45-w)+','+f(cy)+'Z';
+  o+='<g data-profile-mouth="mama" clip-path="url(#'+id+')">';
+  if(drop>.3){o+='<clipPath id="'+idm+'"><path d="'+d+'"/></clipPath>'+P(d,MC.mouthIn)+'<g clip-path="url(#'+idm+')">';
+    if(e>.35)o+='<path d="M28,'+f(cy-2)+' H52 V'+f(cy+2.4)+' H28Z" fill="'+MC.teeth+'"/>';
+    if(e>.55)o+=E(42,cy+drop,4,3,MC.tongue);o+='</g>'}
+  o+='<path d="M'+f(45-w)+','+f(cy)+' Q42,'+f(cy+X.mc*2)+' 48,'+f(cy-1)+'" fill="none" stroke="'+MC.lip+'" stroke-width="1.5" stroke-linecap="round"/>';
+  o+='<path d="M38,'+f(cy+3+drop*.7)+' Q42,'+f(cy+5+drop*.7)+' 46,'+f(cy+3+drop*.7)+'" fill="none" stroke="'+MC.lip2+'" stroke-width="1" opacity=".6"/></g>';
+  if(MGL)o+='<ellipse cx="38" cy="1" rx="7.8" ry="12" fill="rgba(200,222,240,.1)" stroke="'+MC.gl+'" stroke-width="1.8"/><path d="M30,-1 L-12,-3" stroke="'+MC.gl+'" stroke-width="1.8" stroke-linecap="round"/>';
+  if(X.sweat>0)o+='<g transform="translate(30,-44) scale(.8)"><path d="M0,-8 C5,-1 6,4 0,7 C-6,4 -5,-1 0,-8Z" fill="#bfe3f4"/></g>';
+  var ear='<g><path d="M-22,-14 C-8,-20 4,-6 4,8 C2,22 -10,26 -17,20 C-23,14 -26,-8 -22,-14Z" fill="'+m2c(sk,.96)+'"/><path d="M-15,-6 C-8,-8 -4,2 -4,9 C-6,15 -14,15 -16,8Z" fill="'+m2c(sk,.8)+'" opacity=".75"/></g><circle cx="-10" cy="26" r="2.6" fill="'+MC.gold+'"/>';
+  o+=m2capS()+'<g transform="translate(-2,2) scale(.68)">'+ear+'</g>';
+  return m2frame('<g transform="translate('+M2PX+',0)">'+o+'</g>')};
+/* back of the head: lob hair hangs in front of the neck and shoulders (seen from behind), parting, soft wave */
+PF.head_back=function(S){
+  /* layers: dark back mass, two side curtains parted at the crown (V of back mass shows below), wave shadow, sheen, strand gaps */
+  var side=function(m){var q=function(pts){return pts.map(function(p){return [m*p[0],p[1]]})};
+    return P(m2sp(q([[-3,-70],[-34,-64],[-58,-40],[-65,-4],[-67,36],[-62,60],[-66,82],[-60,104],[-44,106],[-26,98],[-12,76],[-6,34],[-3,-10],[-2,-40]])),MC.hair)
+     +P(m2sp(q([[-66,40],[-60,62],[-64,84],[-60,104],[-46,104],[-40,86],[-46,66],[-52,48]])),MC.hair2,' opacity=".5"')
+     +'<path d="'+m2sp(q([[-30,-58],[-44,-40],[-54,-14],[-57,14]])).replace(/ Z$/,'')+'" fill="none" stroke="'+MC.hair2+'" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'
+     +'<path d="M'+m*-48+',50 C'+m*-40+',66 '+m*-44+',84 '+m*-40+',100" stroke="'+MC.hair2+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>'};
+  var inner=P(m2sp(m2sym(M2LOB)),MC.hair2)+P('M-26,-30 C-12,10 -14,60 -22,100 L22,100 C14,60 12,10 26,-30Z','#5d4630',' opacity=".4"')+side(1)+side(-1)
+    +'<path d="M0,-70 C1,-52 -1,-34 0,-18 C1,-8 -2,2 0,10" stroke="'+MC.root+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5"/><path d="M0,-70 C1,-52 -1,-34 0,-18" stroke="'+MC.hair2+'" stroke-width="1.2" fill="none" opacity=".6"/>'
+    +'<path d="M-34,-52 C-22,-64 -4,-66 14,-62 C0,-60 -18,-54 -28,-40Z" fill="'+MC.hl+'" opacity=".55"/><path d="M-60,60 C-40,76 -20,78 -12,70 C-30,70 -48,64 -60,60Z" fill="'+MC.hair2+'" opacity=".45"/><path d="M60,60 C40,76 20,78 12,70 C30,70 48,64 60,60Z" fill="'+MC.hair2+'" opacity=".45"/>';
+  return '<g transform="scale('+f(.9+.1*S.ca)+',1)">'+m2frame(inner)+'</g>'};
+
+
+/* ================= BODY (0.2.0): zip knit jacket over a tee, straight trousers, sneakers (or house slippers), softly rounded ================= */
+
+function crp(pts){var d='',n=pts.length,i;for(i=0;i<n-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||pts[i+1];
+  d+=' C'+f(p1[0]+(p2[0]-p0[0])/6)+','+f(p1[1]+(p2[1]-p0[1])/6)+' '+f(p2[0]-(p3[0]-p1[0])/6)+','+f(p2[1]-(p3[1]-p1[1])/6)+' '+f(p2[0])+','+f(p2[1])}return d}
+PF.torso_side=function(S){
+  var c=S.c,D=S.dim,hy=D.hemY,wy=D.waistY,ap=32,u=S.uid;
+  /* round profile: bust forward, soft belly under the jacket, full back, hem curved over the belly */
+  var fo=[[11,-14],[16,6],[20,34],[24,50],[28,63],[ap-2,74],[ap,82],[ap-3,92],[ap-8,100],[ap-9,112],[ap-7,wy-6],[ap-6,wy+16],[ap-3,wy+44],[ap+1,hy-34],[ap+2,hy-12],[ap,hy]];
+  var ba=[[-10,-14],[-17,0],[-22,24],[-24,44],[-22,76],[-20,wy-18],[-20,wy],[-23,wy+30],[-33,hy-34],[-36,hy-8],[-36,hy]];
+  var lf=fo[fo.length-1],lb=ba[ba.length-1];
+  var d='M'+f(fo[0][0])+','+f(fo[0][1])+crp(fo)+' Q'+f((lf[0]+lb[0])/2)+','+f(hy+5)+' '+f(lb[0])+','+f(lb[1])+crp(ba.slice().reverse())+' Q0,-6 '+f(fo[0][0])+','+f(fo[0][1])+'Z';
+  var o='<defs><clipPath id="'+u+'ts"><path d="'+d+'"/></clipPath></defs><path d="'+d+'" fill="'+c.top+'"/><g clip-path="url(#'+u+'ts)">';
+  o+='<path d="M-10,-6 C-18,0 -22,20 -24,44 C-23,70 -22,96 -20,'+wy+' L-8,'+wy+' C-9,90 -10,40 -10,-6Z" fill="'+c.top2+'" opacity=".34"/>';
+  o+='<path d="M-34,'+(hy+14)+' L-34,'+(hy-14)+' Q0,'+(hy-2)+' 40,'+(hy-13)+' L40,'+(hy+14)+'Z" fill="'+c.top2+'"/>';
+  /* zip edge along the front */
+  o+='<path d="M'+(ap-8)+',26 C'+(ap-7)+',60 '+(ap-7)+','+(wy+10)+' '+(ap-3)+','+(hy-8)+'" fill="none" stroke="'+c.top2+'" stroke-width="2.2" opacity=".5"/>';
+  return '<path d="M-25,-45 C-25,-26 -20,-18 -14,-10 L19,-10 L23,-47Z" fill="'+c.skin+'"/>'+o+'</g>'+'<path d="M'+f(fo[0][0])+','+f(fo[0][1])+'" stroke="none"/>'};
+
+PF.foot_back=function(S){var c=S.c,fr=false,body=c.shoe,sole=c.sole,acc=fr?c.shoe2:c.shoeAcc;
+  return '<path d="M-12.5,-16 L12.5,-16 C14.6,-2 15.8,10 15,17 Q15,21.4 11,21.4 L-11,21.4 Q-15,21.4 -15,17 C-15.8,10 -14.6,-2 -12.5,-16Z" fill="'+body+'"/><rect x="-15.6" y="16" width="31.2" height="5.8" rx="2.6" fill="'+sole+'"/><path d="M-6.4,-16 L6.4,-16 L5.4,3 Q0,5.4 -5.4,3Z" fill="'+acc+'"/><path d="M-9,8 Q0,11 9,8" fill="none" stroke="'+(fr?'#3a3744':c.shoe2)+'" stroke-width="1.6" opacity=".7"/>'};
+
 var PAL={skin:'#f0cfb4',skin2:'#d6b090',skinSh:'#d2ab8e',hair:'#8d6a4a',hair2:'#725339',hair3:'#5a4230',silv:'#d9b04e',gold:'#d9b04e',
         top:'#d9ab3e',top2:'#b8862d',topHi:'#e8c46a',collarIn:'#b8862d',blouse:'#93a9bf',blouse2:'#7d93a9',pants:'#4a5873',pants2:'#3a465c',pantsHi:'#5f6e8c',
         shoe:'#f3f1ea',shoe2:'#d9d6cf',sole:'#c9c5bb',shoeAcc:'#e9e4da',mouthIn:'#4a1c26',teeth:'#f7f0e6',tongue:'#d4666e',shadow:'#0b1020',pantsHi2:'#566585',pantsSh:'#37425a',pantsSh2:'#2d3649',topHi2:'#ecc874',topSh:'#bb8c31'},DIM={sw:45,shY:27,UA:92,FA:82,UL:143,LL:139,hipY:246,hemY:258,waistY:148,ww:38,hemW:62,ankleY:528,floor:548,neckY:-17,        sitDy:99,hs:21,ank:28,boot:0,tee:0,hips:61,wTop:46,legA:44,legB:19.5,calfW:19.6,ankW:16.5,kneeW:19,bw:54,rb:48,ap:40};
 var KM=U.HEAD/104,EXPR={};
 for(var xk in XM)EXPR[xk]=XM[xk];
-function nS(G,ex,st,tag){var X={},k,e=ex||{};for(k in EX0F)X[k]=nF(e[k],EX0F[k]);
-  var hd=(G.pose&&G.pose.head)||{},yaw=cF(nF(hd.yaw,0),-1,1),a=yaw*PIF/2,ca=Math.cos(a),sa=Math.sin(a);
+function nS(G,ex,st,tag){UID=0;UIDBASE='pr'+(st.uid||G.uid||0)+'M'+(tag||'')+'_';var X={},k,e=ex||{};for(k in EX0F)X[k]=nF(e[k],EX0F[k]);
+  var hd=(G.pose&&G.pose.head)||{},yaw=G.pose.back?0:cF(nF(hd.yaw,0),-1,1),a=yaw*PIF/2,ca=Math.cos(a),sa=Math.sin(a);
   var S={c:PAL,dim:DIM,uid:"pr"+(st.uid||G.uid||0)+"M"+(tag||""),e:e,X:X,p:G.pose,yaw:yaw,ca:ca,sa:sa,sg:yaw<0?-1:1,as:Math.abs(sa),key:1,mouth:nF(st.mouth,0),t:nF(st.t,0)};
-  S.fx=sa*20*.62;S.gxu=cF(X.gx*3.4,-4.6,4.6);S.gyu=cF(X.gy*2.4,-3,3.2);S.pitch=Math.round(S.gyu*.6*10)/10;
-  S.eOpen=1-(1-cF(X.mo,0,1))*(1-cF(S.mouth,0,1));S.tc=1;S.sw=DIM.sw;S.tx=0;S.shr=0;S.p=S.p||{};return S}
+  S.fx=sa*40.5*.62;S.gxu=cF(X.gx*3.4,-4.6,4.6);S.gyu=cF(X.gy*2.4,-3,3.2);S.pitch=Math.round(S.gyu*.6*10)/10;
+  S.eOpen=1-(1-cF(X.mo,0,1))*(1-cF(S.mouth,0,1));S.tc=Math.cos(nF(G.pose.turn,0)*PIF/2);S.sw=DIM.sw*S.tc;S.tx=0;S.shr=0;S.p=S.p||{};return S}
 var Pt={};
 function headTf(G){var hd=G.pose.head||{};return 'translate('+f(nF(hd.dx,0))+','+f(-25*KM+nF(hd.dy,0))+') rotate('+f(nF(hd.tilt,0))+' 0 17) scale('+f(HSC*KM)+')'}
-Pt.hair_back=function(G,ch){var S=nS(G,{}, {uid:G.uid},"b");return '<g transform="'+headTf(G)+'">'+PF.hair_back(S)+'</g>'};
-Pt.head=function(G,ch,st){var S=nS(G,st.ex,st,"h");return '<g transform="'+headTf(G)+'">'+PF.skull(S)+PF.ear(S)+PF.hair_front(S)+'</g>'};
+Pt.hair_back=function(G,ch){var S=nS(G,{}, {uid:G.uid},"b");return '<g transform="'+headTf(G)+'">'+(G.pose.back?"":G.pose.view==="side"?m2frame('<g transform="translate(8,0)">'+m2backS()+'</g>'):PF.hair_back(S))+'</g>'};
+Pt.head=function(G,ch,st){var S=nS(G,st.ex,st,"h");return '<g transform="'+headTf(G)+'">'+(G.pose.back?PF.head_back(S):G.pose.view==="side"?PF.head_profile(S):PF.skull(S)+PF.ear(S)+PF.hair_front(S))+'</g>'};
 function body(G){return 'translate(0,'+f(G.A.sh_R[1]-27*KM)+') scale('+f(KM)+')'}
 function bodyW(G){return 'translate(0,'+f(G.A.sh_R[1]-27*KM)+') scale('+f((G.shHalf+3)/45)+','+f(KM)+')'}
-Pt.torso=function(G,ch){var S=nS(G,{},{uid:G.uid},"t");return '<g transform="'+bodyW(G)+'">'+PF.torso(S)+'</g>'};
-Pt.neck=function(G,ch){var S=nS(G,{},{uid:G.uid},"n");
+Pt.torso=function(G,ch){var S=nS(G,{},{uid:G.uid},"t");return '<g transform="'+bodyW(G)+'">'+(G.pose.view==="side"?PF.torso_side(S):PF.torso(S))+'</g>'};
+Pt.neck=function(G,ch){if(G.pose.view==="side")return '<g transform="'+bodyW(G)+'"><path d="M-18,-45 C-20,-27 -16,-13 -11,-3 L17,-1 L21,-46Z" fill="'+PAL.skin+'"/><path d="M-14,-6 Q1,1 21,-5 L20,3 Q2,10 -14,3Z" fill="'+PAL.top2+'"/></g>';var S=nS(G,{},{uid:G.uid},"n");
   /* back of the collar stands up behind the neck; the neck is drawn at uniform scale, not stretched with the shoulders */
   var bc='<path d="M-24,-3 C-24,-14 -22,-28 -19,-36 L19,-36 C22,-28 24,-14 24,-3 Q0,8 -24,-3Z" fill="'+PAL.top2+'"/>';
-  return '<g transform="'+body(G)+'">'+bc+PF.neck(S)+'</g><g transform="'+bodyW(G)+'">'+PF.collar(S)+'</g>'};
+  return '<g transform="'+body(G)+'">'+bc+PF.neck(S)+'</g><g transform="'+bodyW(G)+'">'+(G.pose.view==='side'?'':PF.collar(S))+'</g>'};
 function ang(a,b){return Math.atan2(b[1]-a[1],b[0]-a[0])*180/PIF-90}
 var HKIND={grip:"grip",phone:"grip"};
-Pt.arms=function(G,ch){var S=nS(G,{},{uid:G.uid},"a"),s="";
-  ["L","R"].forEach(function(n){var sh=G.A["sh_"+n],el=G.A["el_"+n],wr=G.A["wr_"+n],sp=G.pose[n]||{},sd=n==="L"?-1:1,lu=Math.hypot(el[0]-sh[0],el[1]-sh[1])/KM,lf=Math.hypot(wr[0]-el[0],wr[1]-el[1])/KM;
+Pt.arms=function(G,ch,only){only=typeof only==="string"?only:null;var S=nS(G,{},{uid:G.uid},"a"),s="";
+  ["L","R"].forEach(function(n){if(only&&only!==n)return;var sh=G.A["sh_"+n],el=G.A["el_"+n],wr=G.A["wr_"+n],sp=G.pose[n]||{},sd=n==="L"?-1:1,lu=Math.hypot(el[0]-sh[0],el[1]-sh[1])/KM,lf=Math.hypot(wr[0]-el[0],wr[1]-el[1])/KM;
     var S2=nS(G,{},{uid:G.uid},"a"+n);S2.dim=Object.assign({},DIM,{UA:lu,FA:lf});
     s+='<g transform="translate('+f(el[0])+','+f(el[1])+') rotate('+f(ang(el,wr))+') scale('+f(KM)+')">'+PF.forearm(S2)+'</g>';
     s+='<g transform="translate('+f(sh[0])+','+f(sh[1])+') rotate('+f(ang(sh,el))+') scale('+f(KM)+')">'+PF.upper_arm(S2)+'</g>';
     var rot=ang(el,wr);if(!sp.hand&&sp.abs==null)rot*=0.2; /* relaxed hand hangs, it does not follow the forearm */
     if(sp.abs!=null)rot=sp.abs;rot+=nF(sp.rot,0);
-    s+='<g transform="translate('+f(wr[0])+','+f(wr[1])+') rotate('+f(rot)+') scale('+f(KM*1.15)+')">'+PF.hand(S,sd>0?-1:1,HKIND[sp.hand]||"mitten")+'</g>'});
+    s+='<g transform="translate('+f(wr[0])+','+f(wr[1])+') rotate('+f(rot)+') scale('+f(KM*1.15)+')">'+HF.PROTO.handPaint(PF.hand(S,sd>0?-1:1,HKIND[sp.hand]||"mitten"),G.handTint,S.c)+'</g>'});
   return s};
 Pt.legs=function(G,ch){var A=G.A,H=U.HEAD,bk=G.bk,s="",pc=PAL.pants,wt=0.5*H*bk*G.S.lw,wk=0.38*H*bk*G.S.lw,wa=0.28*H*bk*G.S.lw,cp=paper.util.capsule,ss=paper.util.sideShade,S=nS(G,{},{uid:G.uid},"l");
   ["L","R"].forEach(function(n){var dir=n==="L"?-1:1,hp=A["hip_"+n],kn=A["kn_"+n],an=A["an_"+n];
     s+=cp(hp,kn,wt,wk,pc,0.012*H)+cp(kn,an,wk,wa,pc,0.03*H)+ss(hp,kn,wt,wk,pc)+ss(kn,an,wk,wa,pc);
     s+='<ellipse cx="'+f(an[0]+dir*0.05*H)+'" cy="'+f(an[1]+G.ankleH)+'" rx="'+f(0.55*H)+'" ry="'+f(0.07*H)+'" fill="#000" opacity="0.3"/>';
-    s+='<g transform="translate('+f(an[0]+dir*3)+','+f(an[1]+G.ankleH-18*KM)+') rotate('+f(dir*4)+') scale('+f(dir*KM*0.8)+','+f(KM*0.85)+')">'+PF.foot(S)+'</g>'});
+    s+='<g transform="translate('+f(an[0]+dir*3)+','+f(an[1]+G.ankleH-18*KM)+') rotate('+f(dir*4)+') scale('+f((G.pose.view==='side'||G.pose.back?1:dir)*KM*0.8)+','+f(KM*0.85)+')">'+(G.pose.back?PF.foot_back(S):PF.foot(S))+'</g>'});
   return s};
-HF.LOOKS.mama={name:"mama",expr:EXPR,parts:{hair_back:Pt.hair_back,legs:Pt.legs,torso:Pt.torso,neck:Pt.neck,head:Pt.head,arms:Pt.arms},handKind:paper.handKind,hand:paper.hand,
-  fit:{prop:{heads:{adult_m:5.6,adult_f:5.6,elder:5.4,child:4.4},sk:0.62,armHang:0.04}}};
+
+// Source-native seated/walk lower-body composition; shared standing and sit poses stay unchanged.
+var sharedLegs=Pt.legs;
+function bodyState(G,tag){var S=nS(G,{},{uid:G.uid},tag);S.ch={id:'mama'};S.dim=Object.assign({},DIM,{floor:nativeFloor(G)/KM});S.p=U.merge(G.pose,{sit:G.pose.source_seat?1:0});return S}
+Pt.chair=function(G){if(!G.pose.source_seat||G.pose.chair===false)return '';var F=HF.PROTO.femaleBody,S=bodyState(G,'nativeChair'),hip=G.A.pelvis;
+ return '<g data-native-chair="mama" transform="'+(G.pose.view==='side'?'scale('+KM+')':'translate('+f(hip[0])+','+f(hip[1])+') scale('+KM+')')+'">'+(G.pose.view==='side'?F.chairSide(S,hip[1]/KM):(G.pose.turn?F.chair34:F.chair)(S,(nativeFloor(G)-hip[1])/KM))+'</g>'};
+Pt.legs=function(G,ch){
+ if(!G.pose.source_seat&&G.pose.source_walk==null)return sharedLegs(G,ch);
+ var F=HF.PROTO.femaleBody,A=G.A,side=G.pose.view==='side',seat=G.pose.source_seat,gt=G.pose.gait||{},ps=bodyState(G,'nativePelvis'),pelvis=side?F.pelvisSide(ps):F.pelvis(ps,DIM.hs);
+ if(seat)pelvis='<clipPath id="'+ps.uid+'seat"><rect x="-100" y="-100" width="200" height="'+(side?130:84)+'"/></clipPath><g clip-path="url(#'+ps.uid+'seat)">'+pelvis+'</g>';
+ pelvis='<g transform="translate('+f(A.pelvis[0])+','+f(A.pelvis[1])+') rotate('+f(side?nF(gt.hrot,0)-5:0)+') scale('+KM+')">'+pelvis+'</g>';
+ function leg(n){var S=bodyState(G,'nativeLeg'+n),hp=A['hip_'+n],kn=A['kn_'+n],an=A['an_'+n],dir=n==='L'?-1:1,
+  ul=Math.hypot(kn[0]-hp[0],kn[1]-hp[1])/KM,ll=Math.hypot(an[0]-kn[0],an[1]-kn[1])/KM,
+  thigh=side?F.upperLegSide(S,ul):seat?F.thighSit(S,ul+4,dir,G.pose.turn?(n==='L'?1.05:.86):1,!!G.pose.turn):F.upperLeg(S,ul,dir),rot=side?nF(gt[n==='R'?'nrot':'frot'],0):dir*13;
+  var m='<g transform="translate('+f(hp[0])+','+f(hp[1])+') rotate('+f(ang(hp,kn))+') scale('+KM+')">'+thigh+'</g>'
+   +'<g transform="translate('+f(kn[0])+','+f(kn[1])+') rotate('+f(ang(kn,an))+') scale('+KM+')">'+F.lowerLeg(S,ll)+'</g>'
+   +'<g data-native-sole="'+n+'" transform="translate('+f(an[0])+','+f(an[1]+G.ankleH-23*KM)+') rotate('+f(rot)+') scale('+(side?KM:dir*KM)+','+KM+')">'+PF.foot(S)+'</g>';
+  return side&&n==='L'?'<g opacity=".8">'+m+'</g>':m;
+ }
+ return side?leg('L')+pelvis+leg('R'):pelvis+(G.pose.turn?leg('R')+leg('L'):leg('L')+leg('R'));
+};
+function nativeFloor(G){
+ if(!G.pose.source_seat&&G.pose.source_walk==null)return Math.max(G.A.ft_L[1],G.A.ft_R[1]);
+ var side=G.pose.view==='side',gt=G.pose.gait||{},points=[[-24,13],[-14,23],[40,23],[48,13],[-22,12]],curves=[[[-24,13],[-26,19],[-21,23],[-14,23]],[[40,23],[47,23],[50,18],[48,13]]];
+ return Math.max.apply(null,['L','R'].map(function(n){var dir=n==='L'?-1:1,mirror=function(p){return [p[0]*(side?1:dir),p[1]]},rot=side?nF(gt[n==='R'?'nrot':'frot'],0):dir*13,
+  bottom=HF.PROTO.projectedSole(rot,points.map(mirror),curves.map(function(c){return c.map(mirror)}));
+  return G.A['an_'+n][1]+G.ankleH+(bottom-23)*KM;
+ }));
+}
+
+function composeViews(G,ch,st){var Pt=HF.LOOKS.mama.parts;
+  if(G.pose.view!=="side"&&!G.pose.back&&!G.pose.turn)return null;
+  var face=G.pose.view==="side"?U.nz(G.pose.face,1):1;
+  if(face<0){G=JSON.parse(JSON.stringify(G));for(var a in G.A)if(Array.isArray(G.A[a]))G.A[a][0]*=-1;G.pose.face=1}
+  var upper='rotate('+f(G.lean)+' 0 '+f(G.torso)+')',up;
+  if(G.pose.view==="side")up=Pt.arms(G,ch,"L")+Pt.torso(G,ch)+Pt.neck(G,ch)+Pt.arms(G,ch,"R")+Pt.head(G,ch,st);
+  else if(G.pose.back)up=Pt.torso(G,ch)+Pt.neck(G,ch)+Pt.arms(G,ch)+Pt.head(G,ch,st);
+  else up=Pt.arms(G,ch,"R")+Pt.torso(G,ch)+Pt.neck(G,ch)+Pt.head(G,ch,st)+Pt.arms(G,ch,"L");
+  var out=Pt.chair(G)+'<g transform="'+upper+'">'+Pt.hair_back(G,ch)+'</g>'+Pt.legs(G,ch)+'<g transform="'+upper+'">'+up+'</g>';
+  return face<0?'<g transform="scale(-1,1)">'+out+'</g>':out;
+}
+function whole(G,ch,st){var Pt=HF.LOOKS.mama.parts,out=composeViews(G,ch,st);if(out!==null)return out;
+ return Pt.chair(G)+'<g transform="rotate('+f(G.lean)+' 0 '+f(G.torso)+')">'+Pt.hair_back(G,ch)+'</g>'+Pt.legs(G,ch)+'<g transform="rotate('+f(G.lean)+' 0 '+f(G.torso)+')">'+Pt.torso(G,ch)+Pt.neck(G,ch)+Pt.head(G,ch,st)+Pt.arms(G,ch)+'</g>';
+}
+var POSES={stand_3q:U.merge(HF.POSES.stand,{turn:.33,head:{yaw:.34}}),
+ stand_side:U.merge(HF.POSES.stand,{view:"side",head:{yaw:1},L:{h:null,bend:1,relaxed:true},R:{h:null,bend:1,relaxed:true}}),
+ back_view:U.merge(HF.POSES.stand,{back:1,head:{yaw:0}})};
+
+/* Mama 1.1.1 raw authored poses; the original adapter preserves her shorter, swayier gait. */
+var SOURCE_POSES={"sit_front":{"turn":0,"lean":0.04,"hipx":0,"sh":2,"fid":0,"sit":1,"view":"front","face":1,"head":{"yaw":0,"tilt":2,"dx":0,"dy":0},"L":{"h":[-41,194],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[41,194],"bend":-1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":19,"ank":26,"kin":2,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":50,"ny":0,"nrot":-16,"fx":-44,"fy":-16,"frot":34}},"sit_3q":{"turn":0.36,"lean":0.05,"hipx":0,"sh":2,"fid":0,"sit":1,"view":"front","face":1,"head":{"yaw":0.4,"tilt":2,"dx":3,"dy":0},"L":{"h":[-26,196],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[40,190],"bend":-1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":19,"ank":26,"kin":2,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":50,"ny":0,"nrot":-16,"fx":-44,"fy":-16,"frot":34}},"sit_side":{"turn":0,"lean":0.2,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[56,176],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[62,176],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":148,"ny":0,"nrot":0,"fx":138,"fy":0,"frot":0,"hipdy":158,"hrot":0},"sitS":1},"sit_side_crossed":{"turn":0,"lean":0.22,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[66,176],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[92,160],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":194,"ny":-38,"nrot":28,"fx":146,"fy":0,"frot":0,"hipdy":158,"hrot":0},"sitS":1},"walk_f0":{"turn":0,"lean":0.22,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[50,170],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[-46,180],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":44,"ny":0,"nrot":-16,"fx":-40,"fy":-18,"frot":34,"hipdy":8,"hrot":3}},"walk_f1":{"turn":0,"lean":0.21851851851851853,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[32.74074074074074,178.74074074074073],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[-30.74074074074074,184.2962962962963],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":25.22222222222222,"ny":0,"nrot":0,"fx":-32.2962962962963,"fy":-34.51851851851852,"frot":38.666666666666664,"hipdy":14.11111111111111,"hrot":1.3888888888888888}},"walk_f2":{"turn":0,"lean":0.2,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[-8,188],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[10,188],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":3,"ny":0,"nrot":0,"fx":14,"fy":-66,"frot":22,"hipdy":3,"hrot":0}},"walk_f3":{"turn":0,"lean":0.21851851851851853,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[-32.074074074074076,184.2962962962963],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[35.925925925925924,178.74074074074073],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":-20.148148148148145,"ny":0,"nrot":9.259259259259258,"fx":28.814814814814813,"fy":-41.925925925925924,"frot":3.4814814814814845,"hipdy":-0.7037037037037033,"hrot":-1.3888888888888888}},"walk_f4":{"turn":0,"lean":0.22,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[-46,180],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[50,170],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":-40,"ny":-18,"nrot":34,"fx":44,"fy":0,"frot":-16,"hipdy":8,"hrot":-3}},"walk_f5":{"turn":0,"lean":0.21851851851851853,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[-30.74074074074074,184.2962962962963],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[32.74074074074074,178.74074074074073],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":-32.2962962962963,"ny":-34.51851851851852,"nrot":38.666666666666664,"fx":25.22222222222222,"fy":0,"frot":0,"hipdy":14.11111111111111,"hrot":-1.3888888888888888}},"walk_f6":{"turn":0,"lean":0.2,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[10,188],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[-8,188],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":14,"ny":-66,"nrot":22,"fx":3,"fy":0,"frot":0,"hipdy":3,"hrot":0}},"walk_f7":{"turn":0,"lean":0.21851851851851853,"hipx":0,"sh":2,"fid":0,"sit":0,"view":"side","face":1,"head":{"yaw":1,"tilt":1,"dx":0,"dy":0},"L":{"h":[35.925925925925924,178.74074074074073],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"R":{"h":[-32.074074074074076,184.2962962962963],"bend":1,"hand":"mitten","rot":0,"s":1,"z":1},"legs":{"spread":20,"ank":31,"kin":1,"k":0,"fl":-1,"fr":1,"fsh":1,"fs":1},"gait":{"nx":28.814814814814813,"ny":-41.925925925925924,"nrot":3.4814814814814845,"fx":-20.148148148148145,"fy":0,"frot":9.259259259259258,"hipdy":-0.7037037037037033,"hrot":1.3888888888888888}}};
+function m3clone(o){return JSON.parse(JSON.stringify(o))}
+function m3adapt(p0){var p=m3clone(p0);
+  ['L','R'].forEach(function(k){var a=p[k];if(!a||!a.h)return;var y=a.h[1];if(p.sitS){if(y>100)a.h[1]=y+22}else if(p.sit){if(y>120)a.h[1]=y+32}else if(y>80)a.h[1]=y+Math.min(34,(y-80)*.31)});
+  if(p.view==='side'&&p.gait&&!p.sitS&&p.gait.hipdy<60){var g=p.gait,k=.8;
+    g.nx*=k;g.fx*=k;g.ny*=.85;g.fy*=.85;g.nrot*=.85;g.frot*=.85;
+    /* sway: bigger hip bob, shoulders counter-rotate, arms swing less and opposite the near leg */
+    g.hipdy=g.hipdy*1.25;g.hrot=g.hrot*1.5;p.shrot=-g.hrot*.7;
+    ['L','R'].forEach(function(s){var a=p[s];if(a&&a.h){a.h[0]*=.8;a.h[1]+=Math.abs(a.h[0])<20?0:6}})}
+  return p}
+function nativePose(raw,name){var p=m3adapt(raw),gt=p.gait||{},side=p.view==='side',seat=!!(p.sit||p.sitS),head=p.head||{},bob=nF(gt.hipdy,0)*KM;
+ var o=U.merge(seat?HF.POSES.sit:HF.POSES.stand,{source_seat:seat,source_walk:name.indexOf('walk_')===0?Number(name.slice(-1)):null,chair:seat,view:side?'side':'front',turn:nF(p.turn,0),lean:nF(p.lean,0)*12-nF(gt.hrot,0)*.7,
+  sh:(DIM.shY-nF(p.sh,0))*KM-.17*U.HEAD,head:{yaw:nF(head.yaw,0),tilt:nF(head.tilt,0),dx:nF(head.dx,0)*KM,dy:nF(head.dy,0)*KM+bob},legs:{mode:seat?'sit':'stand',spread:.04}});
+ if(side)o.gait={nx:nF(gt.nx,0)*KM/U.HEAD,fx:nF(gt.fx,0)*KM/U.HEAD,ny:nF(gt.ny,0)*KM/U.HEAD,fy:nF(gt.fy,0)*KM/U.HEAD,hipdy:bob/U.HEAD,nrot:nF(gt.nrot,0),frot:nF(gt.frot,0),hrot:nF(gt.hrot,0)};
+ ['L','R'].forEach(function(n){var arm=p[n]||{},v=arm.h||[0,190],sx=side?-3:(n==='L'?-33:33),sy=DIM.shY-nF(p.sh,0);
+  o[n]={h:[(sx+(v[0]-sx)*.92)*KM/U.HEAD,(sy+(v[1]-sy)*.92)*KM/U.HEAD],bend:nF(arm.bend,n==='L'?1:-1),rot:nF(arm.rot,0)};});
+ return o;
+}
+Object.keys(SOURCE_POSES).forEach(function(name){POSES[name]=nativePose(SOURCE_POSES[name],name)});
+HF.LOOKS.mama={handColor:function(G,ch){return PAL.skin},headFrame:function(G,ch){var k=HSC*KM;return {box:[-65*.68*k,-25*KM+(-45-80*.68)*k,130*.68*k,150*.68*k],pivot:[0,17]}},name:"mama",seatOffset:function(G){return G.pose.source_seat?29*KM:.125*U.HEAD},floor:nativeFloor,poses:POSES,whole:whole,expr:EXPR,parts:{chair:Pt.chair,hair_back:Pt.hair_back,legs:Pt.legs,torso:Pt.torso,neck:Pt.neck,head:Pt.head,arms:Pt.arms},handKind:paper.handKind,hand:paper.hand,
+  fit:{faceWrist:.6,prop:{heads:{adult_m:5.6,adult_f:5.6,elder:5.4,child:4.4},sk:0.62,armHang:0.04}}};
 })();

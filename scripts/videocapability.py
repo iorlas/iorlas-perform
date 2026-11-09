@@ -22,7 +22,7 @@ def engine_overlays() -> set[str]:
     return {x.split(":")[0].strip() for x in m[1].split(",")} if m else set()
 
 
-def rig_facts(ref: str) -> dict[str, Any] | None:
+def rig_facts(ref: str, look: str | None = None) -> dict[str, Any] | None:
     rid, ver = ref.split("@")
     f = ROOT / "rigs" / rid / ver / "rig.json"
     if not f.exists() or not (f.parent / "rig.lock").exists():
@@ -30,6 +30,12 @@ def rig_facts(ref: str) -> dict[str, Any] | None:
     d = json.loads(f.read_text())
     poses = d.get("poses") or []
     exprs = d.get("expressions") or []
+    if rid == "proto":
+        look = look or "paper"
+        caps = d.get("looks", {}).get("capabilities", {}).get(look)
+        if caps is None:
+            return {"poses": set(), "expressions": set(), "body_type": None, "missing_look": look}
+        poses, exprs = caps["poses"], caps["expressions"]
     return {"poses": set(poses if isinstance(poses, list) else poses.keys()), "expressions": set(exprs if isinstance(exprs, list) else exprs.keys()), "body_type": d.get("body_type")}
 
 
@@ -55,9 +61,11 @@ def check(sc: scenario.Scenario, design: dict[str, Any], layout: dict[str, Any],
             need("voice", v, "script", "gap", f"voice «{v}» speaks but has no rig in the layout/design cast", "add a cast entry (voice -> rig) or list it under offscreen")
     facts: dict[str, dict[str, Any]] = {}
     for c in by_id.values():
-        f = rig_facts(c["rig"])
+        f = rig_facts(c["rig"], c.get("char", {}).get("look"))
         if f is None:
             need("rig", c["rig"], c["id"], "gap", "no frozen rig (rig.json + rig.lock) of this id and version", "freeze the rig under video/rigs/<id>/<version>/ (no stand-ins)")
+        elif f.get("missing_look"):
+            need("look", f["missing_look"], c["id"], "gap", "the proto rig has no such look", "choose a registered look")
         else:
             facts[c["id"]] = f
             need("rig", c["rig"], c["id"], "ok")
@@ -80,6 +88,8 @@ def check(sc: scenario.Scenario, design: dict[str, Any], layout: dict[str, Any],
                     need("slot", f"{name}: {who} -> {ch.get('slot')}", name, "gap", "the art has no such slot", "add the slot to the art or point the character at an existing one")
             for g in arts[name].get("rig_gaps") or []:
                 need("rig_gap", f"{name}: {g}", name, "known", "listed by the art file itself; the set works around it", "a new rig version with the missing pose retires the workaround")
+        elif st.get("shell") in {"corridor","set_g"}:
+            need("set",name,name,"ok","reusable metric corridor shell")
         elif "svg_file" in st:
             f = art_dir / f"{st['svg_file']}.svg"
             need("set", name, name, "ok" if f.exists() else "gap", f"drawing {st['svg_file']}.svg" + ("" if f.exists() else " is missing"), "" if f.exists() else "draw the set")
@@ -108,18 +118,18 @@ def check(sc: scenario.Scenario, design: dict[str, Any], layout: dict[str, Any],
                 pose = entry.get("pose") if isinstance(entry, dict) else None
                 ch = sst.get("characters", {}).get(aid, {})
                 slot = arts.get(sset, {}).get("slots", {}).get(ch.get("slot", ""), {})
-                _pose(aid, pose or ch.get("pose") or _first(slot.get("pose")), where, facts, by_id, need, ch.get("seated_on") is not None)
+                _pose(aid, pose or ch.get("pose") or _first(slot.get("pose") or by_id.get(aid, {}).get("pose") or ("stand" if by_id.get(aid, {}).get("rig", "").startswith("proto@") else None)), where, facts, by_id, need, ch.get("seated_on") is not None)
             if "inset" in sh:
                 for entry in sh["inset"]["cast"]:
                     aid = entry if isinstance(entry, str) else entry["id"]
                     iset = design["sets"].get(sh["inset"]["set"], {})
                     ch = iset.get("characters", {}).get(aid, {})
                     slot = arts.get(sh["inset"]["set"], {}).get("slots", {}).get(ch.get("slot", ""), {})
-                    _pose(aid, (entry.get("pose") if isinstance(entry, dict) else None) or ch.get("pose") or _first(slot.get("pose")), where + " inset", facts, by_id, need, False)
+                    _pose(aid, (entry.get("pose") if isinstance(entry, dict) else None) or ch.get("pose") or _first(slot.get("pose") or by_id.get(aid, {}).get("pose") or ("stand" if by_id.get(aid, {}).get("rig", "").startswith("proto@") else None)), where + " inset", facts, by_id, need, False)
             for o in sh.get("overlays", []):
                 _overlay(o, where, need, ov_ok)
             for subj in sh.get("subjects", []):
-                if subj in by_id or subj in {a["id"] for a in (arts.get(sset, {}).get("objects") or [])} or subj in sst.get("regions", {}) or subj in {p.get("id") for p in sst.get("props", [])}:
+                if subj in by_id or subj in {a["id"] for a in (arts.get(sset, {}).get("objects") or [])} or subj in sst.get("regions", {}) or subj in {p.get("id") for p in sst.get("props", [])} or subj in {o.get("id") for o in sst.get("objects", []) if o.get("registry") or "size_m" in o}:
                     continue
                 if sset in arts or "svg_file" in sst:
                     need("subject", f"{sset}: {subj}", where, "gap", "a subject that is no character, drawn object, prop or region of the set", "name the region in the design (`regions`) or draw the object")

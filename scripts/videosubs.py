@@ -20,17 +20,28 @@ BREAK_AFTER = re.compile(r"[,.;:!?…—–-]$")
 def chunks(text: str, max_chars: int) -> list[list[str]]:
     """Words of a turn grouped into lines of at most `max_chars` characters, breaking after punctuation when it is close enough."""
     words = scenario.spoken(text).split()
+    # Pack short words with their following word before measuring the line.
+    # Otherwise an already-full line ending in "не" can grow by an entire word.
+    units: list[list[str]] = []
+    pending: list[str] = []
+    for w in words:
+        pending.append(w)
+        if not SHORT.match(re.sub(r"\W", "", w)):
+            units.append(pending)
+            pending = []
+    if pending:
+        if units:
+            units[-1].extend(pending)
+        else:
+            units.append(pending)
     out: list[list[str]] = []
     cur: list[str] = []
-    for i, w in enumerate(words):
-        glue = SHORT.match(re.sub(r"\W", "", w)) and i + 1 < len(words)  # a short word never ends a line
-        size = len(" ".join([*cur, w]))
-        if cur and size > max_chars and not (cur and SHORT.match(re.sub(r"\W", "", cur[-1]))):
+    for unit in units:
+        if cur and len(" ".join([*cur, *unit])) > max_chars:
             out.append(cur)
             cur = []
-        cur.append(w)
-        line = len(" ".join(cur))
-        if BREAK_AFTER.search(w) and line >= max_chars * 0.55 and not glue:
+        cur.extend(unit)
+        if BREAK_AFTER.search(unit[-1]) and len(" ".join(cur)) >= max_chars * 0.55:
             out.append(cur)
             cur = []
     if cur:
@@ -45,6 +56,15 @@ def captions(entries: list[dict[str, Any]], turns: list[dict[str, Any]], t0: flo
         if e.get("voice") == "narrator" and not e.get("text"):
             continue
         lines = chunks(e["text"], max_chars)
+        aligned=e.get("words") or []
+        count=sum(len(c) for c in lines)
+        if len(aligned)==count and all(isinstance(w.get("start"),(int,float)) and isinstance(w.get("end"),(int,float)) and e["start"]<=w["start"]<=w["end"]<=e["end"] for w in aligned) and all(a["end"]<=b["start"]+.04 for a,b in zip(aligned,aligned[1:])):
+            pos=0
+            for line in lines:
+                timing=aligned[pos:pos+len(line)];pos+=len(line)
+                out.append({"t0":round(timing[0]["start"]-t0,3),"t1":round(min(aligned[pos]["start"] if pos<len(aligned) else e["end"], max(timing[-1]["end"],timing[0]["start"]+MIN_HOLD))-t0,3),"voice":e["voice"],
+                            "words":[{"w":word,"t0":round(stamp["start"]-t0,3),"t1":round(stamp["end"]-t0,3)} for word,stamp in zip(line,timing,strict=True)]})
+            continue
         total = sum(len(" ".join(c)) for c in lines) or 1
         t = e["start"]
         span = e["end"] - e["start"]

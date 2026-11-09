@@ -126,3 +126,12 @@ bd prime                # Refresh Beads context
 
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
 <!-- END BEADS CODEX SETUP -->
+
+## Film project and Blender agent workflow
+
+The cinematic film project is in `projects/ru-voice-clone/`. Read
+`docs/FILM-HANDOVER.md` for the current state and local/private dependencies,
+and `projects/ru-voice-clone/tools/blender-agent/README.md` before agent-driven
+Blender work. Shared substrate code stays in the root `scripts/`, `video/` and
+`skills/` directories. Use source YAML/Fountain plus native CLI workers and
+the pinned live MCP adapter; preserve source/runtime and private-asset boundaries.

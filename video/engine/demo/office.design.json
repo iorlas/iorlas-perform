@@ -1,0 +1,29 @@
+{
+  "schema": "scene-design/2",
+  "stage": {"H": 500, "floor": 620},
+  "cast": {
+    "palych": {"rig": "proto@0.1.0", "char": {"look": "palych"}, "pose": "stand", "expr": "neutral_anxious", "prop": {"on": true, "at": "side", "hand": "L"}},
+    "stas": {"rig": "proto@0.1.0", "char": {"look": "stas"}, "pose": "stand", "expr": "neutral_anxious", "prop": {"on": true, "hand": "R"}},
+    "zinaida": {"kind": "object", "rig": "zinaida@1.0.0", "state": "idle", "screen_text": "СИСТЕМА"}
+  },
+  "sets": {"office_review": {"objects": [], "characters": {
+    "palych": {"x": 0.44, "scale": 1.5}, "stas": {"x": 1.02, "scale": 1.4}, "zinaida": {"x": 1.56, "scale": 0.85, "pose": "q"}
+  }}},
+  "scenes": {"Office looks": {
+    "set": "office_review",
+    "shots": [
+      {"id": "office.1", "beats": [1], "frame": "wide", "view": [0,0,1280,720], "cast": ["palych", "stas", "zinaida"]},
+      {"id": "office.2", "beats": [2], "frame": "wide", "view": [0,0,1280,720], "cast": [{"id": "palych", "pose": "hold_prop"}, {"id": "stas", "pose": "hold_prop"}, "zinaida"]},
+      {"id": "office.3", "beats": [3], "frame": "wide", "view": [0,0,1280,720], "cast": [{"id": "palych", "pose": "point_order"}, {"id": "stas", "pose": "stand_fidget"}, "zinaida"]},
+      {"id": "office.4", "beats": [4], "frame": "wide", "view": [0,0,1280,720], "cast": [{"id": "palych", "pose": "hold_receiver"}, {"id": "stas", "pose": "hold_prop"}, "zinaida"]}
+    ],
+    "cues": [
+      {"beat": 1, "actor": "zinaida", "state": "idle", "screen_text": "ГОТОВА", "led": "green", "shake": 0.1, "cable": 0.2},
+      {"beat": 2, "actor": "zinaida", "state": "working", "screen_text": "ОТЧЁТ", "led": "green", "shake": 0.2, "cable": 0.6},
+      {"beat": 3, "actor": "zinaida", "state": "error", "screen_text": "ОШИБКА", "led": "blink_red", "shake": 0.8, "cable": 1.1},
+      {"beat": 3, "actor": "palych", "expr": "bark"}, {"beat": 3, "actor": "stas", "expr": "panic"},
+      {"beat": 4, "actor": "zinaida", "state": "love", "screen_text": "МИР", "led": "pink", "shake": 0, "cable": 0.5},
+      {"beat": 4, "actor": "palych", "expr": "pretend"}, {"beat": 4, "actor": "stas", "expr": "pretend"}
+    ]
+  }}
+}

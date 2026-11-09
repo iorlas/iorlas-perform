@@ -1,0 +1,7 @@
+{
+  "baseline": "film.dairy-carton.v1",
+  "baseline_hash": "c3e0a69e17e34a3590800b9d71f90ecb540d49d7f8319c8972061f9ce821a83b",
+  "mutations": {
+    "scale": 1.5
+  }
+}

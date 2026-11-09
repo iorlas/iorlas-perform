@@ -1,0 +1,9 @@
+{
+  "baseline": "paper.rotary-phone.v1",
+  "baseline_hash": "04dbf065b878ab67d736d976451bcef8baed2ca8132831e470a61531bf0098d1",
+  "mutations": {
+    "colors": {
+      "303c3e": "b6b19c"
+    }
+  }
+}

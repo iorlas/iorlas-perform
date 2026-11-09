@@ -1,0 +1,62 @@
+{
+  "schema": "film-timeline/1",
+  "fps": 30,
+  "frames": 600,
+  "object_story": "pocket-watch.objects.yaml",
+  "scenes": [
+    {
+      "title": "Квартира",
+      "f0": 0,
+      "f1": 360,
+      "events": [
+        {
+          "id": "watch_mentioned",
+          "kind": "action",
+          "frame": 0,
+          "frames": 60,
+          "action": "The watch is mentioned but stays hidden.",
+          "object_beat": "watch_mentioned"
+        },
+        {
+          "id": "watch_taken",
+          "kind": "action",
+          "frame": 90,
+          "frames": 60,
+          "action": "Anton takes and checks the watch.",
+          "object_beat": "watch_taken"
+        },
+        {
+          "id": "watch_given",
+          "kind": "action",
+          "frame": 210,
+          "frames": 60,
+          "action": "Anton hands the same watch to Lena.",
+          "object_beat": "watch_given"
+        }
+      ]
+    },
+    {
+      "title": "Прихожая",
+      "f0": 360,
+      "f1": 600,
+      "events": [
+        {
+          "id": "hallway_cut",
+          "kind": "action",
+          "frame": 0,
+          "frames": 1,
+          "action": "A motivated offscreen move to the hall.",
+          "object_beat": "hallway_cut"
+        },
+        {
+          "id": "watch_placed",
+          "kind": "action",
+          "frame": 60,
+          "frames": 90,
+          "action": "Lena places the watch on the hall table.",
+          "object_beat": "watch_placed"
+        }
+      ]
+    }
+  ]
+}

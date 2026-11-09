@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var W1='ДЖУНИОР',W2='СЕНЬОР',SY=345,FS=110;
+function ptr(x,y,press,op){var s=1.5*(press?0.88:1);return '<g opacity="'+op+'" transform="translate('+x+','+y+') scale('+s+')"><path d="M0 0 L0 40 L10 31 L18 48 L26 44 L18 28 L31 28 Z" fill="'+P.cream+'" transform="translate(5,6)" opacity="0.0"/><path d="M0 0 L0 40 L10 31 L18 48 L26 44 L18 28 L31 28 Z" fill="'+P.ink+'" stroke="'+P.cream+'" stroke-width="4" stroke-linejoin="round"/></g>'}
+function zig(x0,x1,y){var d='M'+x0+' '+y,up=true;for(var x=x0;x<x1;x+=16){d+=' L'+(x+8)+' '+(y+(up?-9:9));up=!up}return d}
+function frame(t){
+  var swapped=t>=1.6, n=clamp(Math.floor((t-0.15)/0.07)+1,0,7);
+  var word=swapped?W2:W1, wpx=TW(word,FS), x0=640-wpx/2;
+  var shown=swapped?W2:W1.slice(0,n);
+  var rock=t>0.62?0:0;
+  var b='';
+  // typed text (start-anchored so it grows to the right)
+  var txt='<text x="'+x0+'" y="'+SY+'" font-size="'+FS+'" fill="'+P.roseD+'" text-anchor="start" style="'+F+'">'+shown+'</text>';
+  if(swapped){var a=clamp((t-1.6)/0.12,0,1),sc=lerp(1.25,1,a);txt='<g transform="translate(640,'+(SY-40)+') scale('+sc+') translate(-640,'+(-(SY-40))+')">'+T(W2,640,SY,FS,P.roseD)+'</g>'}
+  var caret=(!swapped&&t<0.75&&(t<0.15||Math.floor(t/0.2)%2==0||n<7))?RR(x0+TW(shown,FS)+6,SY-92,14,112,5,P.ink):'';
+  // squiggle (thick zigzag) drawn left to right under the word, 0.75..1.0
+  var sq=''; if(t>=0.75&&!swapped){var w=ease((t-0.75)/0.25)*wpx;sq='<clipPath id="q"><rect x="'+(x0-4)+'" y="'+(SY-10)+'" width="'+(w+8)+'" height="60"/></clipPath><path clip-path="url(#q)" d="'+zig(x0,x0+wpx,SY+30)+'" fill="none" stroke="'+P.red+'" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'}
+  var plate='<g transform="rotate(-3 640 405)">'+RR(150,215,980,380,60,P.cream,P.ink)+txt+caret+sq+T('ВАДИК',640,535,170,P.ink)+'</g>';
+  // suggestion bubble
+  var bub='';
+  if(t>=1.1&&t<1.6){var a=clamp((t-1.1)/0.12,0,1),sc=bo(a)*0.5+0.5*a,press=(t>1.5)?0.94:1;
+    bub='<g transform="translate(640,190) scale('+(sc*press)+') translate(-640,-190)">'+RR(470,140,340,100,30,P.apr,P.ink,10,12)+'<path d="M610 238 L640 276 L670 238 Z" fill="'+P.apr+'" stroke="'+P.apr+'" stroke-width="6" stroke-linejoin="round"/>'+T(W2,640,212,66,P.ink)+'</g>'}
+  b=plate+bub;
+  var pa=(t<1.25?0:clamp((t-1.25)/0.05,0,1))*(1-ease((t-1.75)/0.15));
+  if(pa>0.01){var u=ease((t-1.25)/0.3);b+=ptr(lerp(1150,700,u),lerp(520,190,u),t>1.5&&t<1.65,pa)}
+  return SVG(P.indigo,b)}
+window.frame=frame;window.__ok=1;
+</script>

@@ -1,0 +1,9 @@
+schema: film-scene/1
+name: Do vesny — doorway proof
+# Editable sources. JSON siblings are generated; never edit both representations.
+objects: objects.yaml
+story: room.objects.yaml
+film: room.film.yaml
+camera: camera.yaml
+look: look.yaml
+performance: performance.yaml

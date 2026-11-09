@@ -1,0 +1,64 @@
+{
+  "score": 86,
+  "band": "чисто",
+  "penalties": [
+    {
+      "reason": "рваная медитативность: 3 цепочки обрывков по 3+ подряд (самая длинная 4)",
+      "points": -14
+    }
+  ],
+  "notes": [
+    "стерильно: ни одного маркера. Так пишет 15% людей на тексте в 598 слов, остальные 85% что-нибудь да используют. Цель не ноль, а типичная для жанра частота: вычищать дальше незачем"
+  ],
+  "genre": "fiction",
+  "words": 598,
+  "hard_bans": [],
+  "hard_ban_count": 0,
+  "markers": [],
+  "marker_count": 0,
+  "muted_by_genre": {
+    "hard_bans": 1,
+    "markers": 0
+  },
+  "rhythm": {
+    "sentences": 128,
+    "words": 598,
+    "mean_len": 4.7,
+    "stdev_len": 2.8,
+    "cv_len": 0.599,
+    "min_len": 1,
+    "max_len": 16,
+    "short_share": 0.547,
+    "long_share": 0.0,
+    "em_dash": 7,
+    "ellipsis": 0,
+    "parentheses": 3,
+    "questions": 12,
+    "staccato_runs": 3,
+    "staccato_max": 4
+  },
+  "morph": {
+    "nouns": 232,
+    "verbs": 118,
+    "noun_verb_ratio": 1.97,
+    "nominalizations": 1,
+    "tokens": 582
+  },
+  "structure": {
+    "paragraphs": 64,
+    "para_mean_sent": 2.1,
+    "para_cv": 0.525,
+    "list_items": 0,
+    "listicle_share": 0.0,
+    "title_case_headings": 2,
+    "truncated_ending": false
+  },
+  "lexical": {
+    "tokens": 582,
+    "mattr": 0.8982919254658385
+  },
+  "repeats": {
+    "tokens": 582,
+    "phrases": []
+  }
+}

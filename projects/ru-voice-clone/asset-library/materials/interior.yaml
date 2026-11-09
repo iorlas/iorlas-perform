@@ -1,0 +1,77 @@
+schema: material-library/1
+# GPU formulas live in shader code. These are reusable art-direction presets.
+defaults:
+  surface:
+    shader: surface
+    tint: ffffff
+    roughness: 0.72
+    mottle_scale: 5.0
+    mottle_strength: 0.045
+    fine_strength: 0.025
+    roughness_variation: 0.08
+    micro_strength: 0.035
+    weave_strength: 0.0
+    weave_scale: 600.0
+    sheen: 0.0
+    specular: 0.35
+  glass:
+    shader: glass
+    tint: b8d1d6
+    roughness: 0.16
+    opacity: 0.07
+    fresnel_strength: 0.13
+    frost_width: 0.065
+    frost_strength: 0.18
+presets:
+  winter_plaster:
+    shader: surface
+    roughness: 0.94
+    mottle_scale: 3.5
+    mottle_strength: 0.13
+    fine_strength: 0.04
+    micro_strength: 0.085
+  aged_timber:
+    shader: surface
+    roughness: 0.68
+    mottle_strength: 0.025
+    fine_strength: 0.012
+    roughness_variation: 0.13
+    micro_strength: 0.025
+  painted_timber:
+    shader: surface
+    roughness: 0.57
+    mottle_strength: 0.035
+    fine_strength: 0.018
+  enamel:
+    shader: surface
+    roughness: 0.42
+    mottle_strength: 0.018
+    micro_strength: 0.012
+  ceramic:
+    shader: surface
+    roughness: 0.3
+    mottle_strength: 0.012
+    fine_strength: 0.008
+    micro_strength: 0.008
+    specular: 0.5
+  cloth:
+    shader: surface
+    roughness: 0.93
+    weave_strength: 0.022
+    weave_scale: 550.0
+    micro_strength: 0.07
+    sheen: 0.14
+  paper:
+    shader: surface
+    roughness: 0.89
+    fine_strength: 0.035
+    micro_strength: 0.025
+  aged_brass:
+    shader: surface
+    roughness: 0.4
+    mottle_strength: 0.018
+    fine_strength: 0.006
+    micro_strength: 0.008
+    roughness_variation: 0.12
+  winter_glass:
+    shader: glass

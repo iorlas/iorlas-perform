@@ -1,0 +1,63 @@
+{
+  "fps": 30,
+  "frames": 360,
+  "object_story": "room.objects.yaml",
+  "scenes": [
+    {
+      "events": [
+        {
+          "action": "Показать снег и улицу за окном, глухую внешнюю стену и отсутствие места для ещё одной комнаты.",
+          "frame": 0,
+          "frames": 45,
+          "id": "establish_room",
+          "kind": "action",
+          "object_beat": "establish_room"
+        },
+        {
+          "action": "Антон подходит к глухой внешней стене, не задевая мебель.",
+          "frame": 45,
+          "frames": 75,
+          "id": "anton_approaches",
+          "kind": "action",
+          "object_beat": "anton_approaches"
+        },
+        {
+          "action": "В штукатурке внешней стены проявляется дверь; раньше её не было видно.",
+          "frame": 90,
+          "frames": 45,
+          "id": "door_appears",
+          "kind": "action",
+          "object_beat": "door_appears"
+        },
+        {
+          "action": "Антон касается латунной ручки полноразмерной двери.",
+          "frame": 138,
+          "frames": 48,
+          "id": "anton_reaches",
+          "kind": "action",
+          "object_beat": "anton_reaches"
+        },
+        {
+          "action": "Дверь открывается в невозможную тёплую комнату, которой нет в обычном пространстве за стеной.",
+          "frame": 186,
+          "frames": 63,
+          "id": "doorway_opens",
+          "kind": "action",
+          "object_beat": "doorway_opens"
+        },
+        {
+          "action": "Антон смотрит через невозможный проём; за окном остаётся тот же снег и улица.",
+          "frame": 261,
+          "frames": 99,
+          "id": "warm_hold",
+          "kind": "action",
+          "object_beat": "warm_hold"
+        }
+      ],
+      "f0": 0,
+      "f1": 360,
+      "title": "Холодная комната"
+    }
+  ],
+  "schema": "film-timeline/1"
+}

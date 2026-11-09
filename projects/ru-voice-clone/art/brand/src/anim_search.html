@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+var SY=345,FS=110,TXT='ВАДИК ДЖ';
+function row(y,s,hot,op,sc){var f=hot?P.apr:P.cream;
+  return '<g opacity="'+op+'" transform="translate(640,'+(y+40)+') scale('+(sc==null?1:sc)+') translate(-640,'+(-(y+40))+')">'+RR(240,y,800,80,28,f,P.ink,8,10)+T(s,290,y+57,44,P.ink,'start')+'</g>'}
+function frame(t){
+  var n=clamp(Math.floor((t-0.3)/0.1)+1,0,8);
+  var pick=t>=1.75, end=ease((t-2.0)/0.4);
+  // bar -> plate morph
+  var bx=lerp(240,150,end),by=lerp(80,215,end),bw=lerp(800,980,end),bh=lerp(110,380,end),br=lerp(55,60,end),rot=lerp(0,-3,end);
+  var inner='';
+  // bar text
+  var bt=pick?'ВАДИК СЕНЬОР':TXT.slice(0,n);
+  var caretOn=!pick&&t<1.7&&(Math.floor(t/0.2)%2==0||n<8);
+  var tx=290, ty=157;
+  var barAlpha=1-clamp(end*3,0,1);
+  inner+='<g opacity="'+barAlpha+'">'+T(bt,tx,ty,56,P.ink,'start')+(caretOn?RR(tx+TW(bt,56)+6,ty-48,10,60,4,P.mauve):'')+'</g>';
+  // plate text
+  var pa=clamp((end-0.5)/0.5,0,1);
+  inner+='<g opacity="'+pa+'">'+T('СЕНЬОР',640,SY,FS,P.roseD)+T('ВАДИК',640,535,170,P.ink)+'</g>';
+  var out='<g transform="rotate('+rot+' 640 405)">'+RR(bx,by,bw,bh,br,P.cream,P.ink,12,14)+inner+'</g>';
+  // dropdown
+  var dd='';
+  if(t>=0.95&&t<2.05){
+    var up=1-ease((t-1.9)/0.15);
+    var shift=ease((t-1.15)/0.25)*90;
+    var a=clamp((t-0.95)/0.12,0,1)*up;
+    dd+=row(230+shift,'ВАДИК ДЖУН',false,a);
+    dd+=row(320+shift,'ВАДИК ДЖУНИОР',false,a);
+    dd+=row(410+shift,'ВАДИК ДЖУН РЕЗЮМЕ',false,a);
+    if(t>=1.15){var b=clamp((t-1.15)/0.2,0,1),hot=t>=1.5;
+      var nx=bo(b);dd+=row(230,'ВАДИК СЕНЬОР',hot,up,0.85+0.15*Math.min(nx,1.1))}
+  }
+  return SVG(P.indigo,out+dd)}
+window.frame=frame;window.__ok=1;
+</script>

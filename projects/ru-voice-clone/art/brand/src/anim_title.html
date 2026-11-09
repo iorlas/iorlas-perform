@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#3b3768}svg{display:block}</style><div id=c></div>
+<script src="file:///Users/iorlas/Workspaces/iorlas-perform-video-spike/video/rigs/vadik/1.3.0/golden/harness/hf.js"></script><script src="file:///Users/iorlas/Workspaces/iorlas-perform-video-spike/video/rigs/vadik/1.3.0/golden/harness/poses.js"></script><script src="file:///Users/iorlas/Workspaces/iorlas-perform-video-spike/video/rigs/vadik/1.3.0/golden/harness/puppet.js"></script><script src="file:///Users/iorlas/Workspaces/iorlas-perform-video-spike/video/rigs/vadik/1.3.0/art/vadik_cut.js"></script>
+<script>
+var P={ink:'#231f3a',indigo:'#3b3768',roseD:'#a85a73',cream:'#f6e7cc'};
+var F="font-family:'Arial Black','Arial Rounded MT Bold',Arial;font-weight:900";
+function J(x){return JSON.parse(JSON.stringify(x))}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function lerp(a,b,w){return a+(b-a)*w}
+function ss(a,b,t){var x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)}           // smoothstep 0..1 between a,b
+function backOut(x){x=clamp(x,0,1);var c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function blendE(a,b,w){var o={};for(var k in a)o[k]=lerp(a[k],b[k],w);return o}
+var K=2.0;                         // rig scale
+var PC={x:640,y:522,w:980,h:340};   // plate centre/size (1280x720 space)
+var TOP=PC.y-PC.h/2;
+function plateRot(t){ // degrees: slam wobble, grabbed tilt, fall kick, settle
+  var r=-3;
+  r+= -1.6*ss(0.5,0.75,t)*(1-ss(1.9,2.0,t));           // weight of grabbing hand pulls it
+  if(t>1.98){var u=t-1.98;r+=5.5*Math.exp(-u*5.5)*Math.cos(u*16)*(u>0?1:0)-1.6*0;}
+  if(t<0.45){var u=t;r+=7*Math.exp(-u*9)*Math.cos(u*26);}
+  return r;
+}
+function platePop(t){return t<0.22?lerp(0.7,1,backOut(t/0.22)):1}
+function plateDy(t){var d=0;if(t>1.98){var u=t-1.98;d=10*Math.exp(-u*7)*Math.sin(u*22)}return d}
+function rotPt(x,y,ang){var a=ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dx=x-PC.x,dy=y-PC.y-plateDy(curT);return[PC.x+dx*c-dy*s,PC.y+plateDy(curT)+dx*s+dy*c]}
+var curT=0;
+function edge(xo,ang){return rotPt(PC.x+xo,TOP-4,ang)}  // point just above the top rim at x offset xo
+function frame(t){
+  curT=t;var ang=plateRot(t),sc=platePop(t);
+  // body: neck-base world position
+  var nx=600+8*Math.sin(t*2.2),ny;
+  var rise=ss(0.25,0.62,t), fall=clamp((t-2.0)/0.5,0,1);
+  ny=lerp(760,TOP+30,backOut((t-0.25)/0.45>=1?1:(t-0.25)/0.45));
+  if(t<0.25)ny=760;
+  var wob=0;
+  if(t>1.0&&t<1.95){ny+=-6*Math.sin((t-1.0)*5)}                       // bounce while greeting
+  if(t>=2.0){ny=TOP+30+ 900*fall*fall+ (t>2.0?0:0); }                // gravity drop
+  var ex=(t<0.5?'neutral_anxious':'x');
+  var E=HF.EXPR, expr;
+  if(t<0.6)expr=E.neutral_anxious;
+  else if(t<1.0)expr=blendE(E.neutral_anxious,E.pretend,ss(0.6,0.8,t));      // sheepish grin
+  else if(t<1.95)expr=E.pretend;
+  else expr=blendE(E.pretend,E.panic,ss(1.95,2.1,t));
+  // mouth: 'при-вет, при-вет' 4 syllables 1.05..1.85
+  var m=0;if(t>1.05&&t<1.9){var u=(t-1.05)/0.2;m=0.85*Math.abs(Math.sin(Math.PI*u))*(u<4?1:0)}
+  if(t>2.0&&t<2.35)m=0.9;
+  var pose=J(HF.POSES.stand_still);
+  pose.lean=0; pose.head.tilt=3+4*Math.sin(t*3);
+  if(t>1.0&&t<1.95)pose.head.tilt=6*Math.sin((t-1.0)*6.5);
+  var kk=K;
+  // hand targets (world -> local)
+  function loc(w){return[(w[0]-nx)/kk,(w[1]-ny)/kk]}
+  var Lw=edge(-330,ang), Rw=edge(330,ang);
+  // L grips whole time until slip; R grips until 1.0 then waves, regrips? no: waves till fall
+  var gripL=t<2.05, ret=t<0.25;
+  var lt=gripL?loc(Lw):[-50,-130];
+  if(t>=2.0&&t<2.1)lt=loc(Lw);
+  var rt;
+  if(t<1.0)rt=loc(Rw);
+  else if(t<1.95){var w=ss(1.0,1.2,t);var wv=[PC.x+430+22*Math.sin((t-1.0)*19),TOP-200+ -10*Math.sin((t-1.0)*5)];var a=loc(Rw),b=loc(wv);rt=[lerp(a[0],b[0],w),lerp(a[1],b[1],w)]}
+  else {var wv2=[PC.x+430,TOP-200];var b2=loc(wv2);var up=ss(1.95,2.1,t);rt=[lerp(b2[0],60,up),lerp(b2[1],-150,up)]}
+  if(t<0.25){lt=[-60,150];rt=[60,150]}
+  pose.L.h=lt;pose.R.h=rt;pose.L.bend=-1;pose.R.bend=1;
+  pose.L.rot=0;pose.R.rot=(t>1.0&&t<1.95)?25*Math.sin((t-1.0)*19):0;
+  var st={ch:"vadik_cut",uid:"t",pose:pose,expr:expr,mouth:m,gaze:{x:0,y:0,cam:0.8},key:1,stand:false,t:t,shake:{x:0,y:0,r:0}};
+  var actor=HF.drawActor(st);
+  var vad='<g transform="translate('+nx+','+ny+') scale('+kk+')">'+actor+'</g>';var vadC='<g clip-path="url(#bc)">'+vad+'</g>';
+  var plate='<g transform="translate(0,'+plateDy(t)+') rotate('+ang+' '+PC.x+' '+PC.y+') translate('+PC.x+','+PC.y+') scale('+sc+') translate('+(-PC.x)+','+(-PC.y)+')">'
+   +'<rect x="'+(PC.x-PC.w/2+14)+'" y="'+(TOP+16)+'" width="'+PC.w+'" height="'+PC.h+'" rx="60" fill="'+P.ink+'"/>'
+   +'<rect x="'+(PC.x-PC.w/2)+'" y="'+TOP+'" width="'+PC.w+'" height="'+PC.h+'" rx="60" fill="'+P.cream+'"/>'
+   +'<text x="640" y="'+(PC.y-44)+'" font-size="110" fill="'+P.roseD+'" text-anchor="middle" style="'+F+'">СЕНЬОР</text>'
+   +'<text x="640" y="'+(PC.y+120)+'" font-size="170" fill="'+P.ink+'" text-anchor="middle" style="'+F+'">ВАДИК</text></g>';
+  // front copy of Vadik clipped to the hand circles that grip the rim (fingers over the edge)
+  var clips='<clipPath id="bc"><rect x="0" y="0" width="1280" height="620"/></clipPath>',front='';
+  if(t>=0.5&&t<2.05){
+    var Lc=Lw,Rc=Rw;
+    var circ='<circle cx="'+Lc[0]+'" cy="'+(Lc[1]+10)+'" r="46"/>'+(t<1.1?'<circle cx="'+Rc[0]+'" cy="'+(Rc[1]+10)+'" r="46"/>':'');
+    clips+='<clipPath id="hc">'+circ+'</clipPath>';
+    front='<g clip-path="url(#hc)">'+vad+'</g>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><defs>'+clips+'</defs><rect width="1280" height="720" fill="'+P.indigo+'"/>'+vadC+plate+front+'</svg>';
+}
+window.frame=frame;window.__ok=1;
+</script>

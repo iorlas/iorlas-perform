@@ -1,0 +1,478 @@
+{
+  "schema": "film-timeline/1",
+  "fps": 30,
+  "frames": 5400,
+  "scenes": [
+    {
+      "title": "Лёд в июле",
+      "f0": 0,
+      "f1": 660,
+      "events": [
+        {
+          "id": "ice",
+          "kind": "action",
+          "frame": 0,
+          "action": "Ника очищает ладонью иней изнутри."
+        },
+        {
+          "id": "nika_window",
+          "kind": "action",
+          "frame": 120,
+          "action": "Ника замечает снег за летним окном."
+        },
+        {
+          "id": "forecast",
+          "kind": "action",
+          "frame": 240,
+          "action": "12 июля. Прогноз всё ещё обещает +24."
+        },
+        {
+          "id": "weather_line",
+          "kind": "speech",
+          "frame": 252,
+          "frames": 105,
+          "voice": "weather",
+          "text": "Этот год обещает стать ещё теплее."
+        },
+        {
+          "id": "tv_break",
+          "kind": "sound",
+          "frame": 354,
+          "frames": 15,
+          "sfx": "static"
+        },
+        {
+          "id": "courtyard",
+          "kind": "action",
+          "frame": 360,
+          "action": "Засыпанный снегом летний зонт во дворе."
+        },
+        {
+          "id": "seal",
+          "kind": "action",
+          "frame": 480,
+          "action": "Антон проверяет уплотнитель, замечает масштаб снегопада."
+        },
+        {
+          "id": "dad_call",
+          "kind": "speech",
+          "frame": 510,
+          "frames": 30,
+          "voice": "nika",
+          "text": "Пап?"
+        },
+        {
+          "id": "father_look",
+          "kind": "action",
+          "frame": 570,
+          "action": "Он переводит взгляд с окна на дочь."
+        }
+      ]
+    },
+    {
+      "title": "Дом перестаёт греть",
+      "f0": 660,
+      "f1": 1440,
+      "events": [
+        {
+          "id": "tap_live",
+          "kind": "action",
+          "frame": 0,
+          "action": "Последняя струйка воды."
+        },
+        {
+          "id": "water",
+          "kind": "sound",
+          "frame": 0,
+          "frames": 60,
+          "sfx": "water"
+        },
+        {
+          "id": "tap_dead",
+          "kind": "action",
+          "frame": 120,
+          "action": "Вода прекращается."
+        },
+        {
+          "id": "kettle_on",
+          "kind": "action",
+          "frame": 222,
+          "action": "Красный огонёк чайника."
+        },
+        {
+          "id": "switch",
+          "kind": "sound",
+          "frame": 222,
+          "frames": 9,
+          "sfx": "click"
+        },
+        {
+          "id": "kettle_off",
+          "kind": "action",
+          "frame": 300,
+          "action": "Погасли огонёк и свет."
+        },
+        {
+          "id": "power",
+          "kind": "sound",
+          "frame": 300,
+          "frames": 24,
+          "sfx": "power"
+        },
+        {
+          "id": "wet_shoe",
+          "kind": "action",
+          "frame": 390,
+          "action": "Лена снимает мокрый кед."
+        },
+        {
+          "id": "summer_shoes",
+          "kind": "action",
+          "frame": 510,
+          "action": "В коробке только летняя обувь."
+        },
+        {
+          "id": "winter_boots",
+          "kind": "speech",
+          "frame": 540,
+          "frames": 60,
+          "voice": "lena",
+          "text": "Зимние на даче."
+        },
+        {
+          "id": "lena_blanket",
+          "kind": "action",
+          "frame": 630,
+          "action": "Лена закутывает Нику."
+        },
+        {
+          "id": "car_keys",
+          "kind": "action",
+          "frame": 720,
+          "action": "Антон берёт ключи."
+        },
+        {
+          "id": "car_heat",
+          "kind": "speech",
+          "frame": 720,
+          "frames": 60,
+          "voice": "anton",
+          "text": "В машине есть печка."
+        }
+      ]
+    },
+    {
+      "title": "Лестница и зеркало",
+      "f0": 1440,
+      "f1": 2250,
+      "events": [
+        {
+          "id": "at_door",
+          "kind": "action",
+          "frame": 0,
+          "action": "Все трое у двери."
+        },
+        {
+          "id": "stairs",
+          "kind": "action",
+          "frame": 120,
+          "action": "Лёд перекрыл лестницу."
+        },
+        {
+          "id": "door_open",
+          "kind": "sound",
+          "frame": 120,
+          "frames": 15,
+          "sfx": "door"
+        },
+        {
+          "id": "failed_step",
+          "kind": "action",
+          "frame": 240,
+          "action": "Антон оступается и удерживается у перил."
+        },
+        {
+          "id": "slip",
+          "kind": "sound",
+          "frame": 246,
+          "frames": 15,
+          "sfx": "scrape"
+        },
+        {
+          "id": "early_reflection",
+          "kind": "action",
+          "frame": 330,
+          "action": "Отражение уже повернулось; Антон ещё боком."
+        },
+        {
+          "id": "actual_turn",
+          "kind": "action",
+          "frame": 420,
+          "action": "Теперь настоящий Антон поворачивается."
+        },
+        {
+          "id": "nika_mirror",
+          "kind": "action",
+          "frame": 510,
+          "action": "Ника смотрит на зеркало, затем на отца."
+        },
+        {
+          "id": "dad_mirror",
+          "kind": "speech",
+          "frame": 510,
+          "frames": 36,
+          "voice": "nika",
+          "text": "Пап?"
+        },
+        {
+          "id": "test_mirror",
+          "kind": "action",
+          "frame": 600,
+          "action": "Он поднимает руку. Отражение синхронно."
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "frame": 720,
+          "action": "Лена уводит Нику от двери."
+        },
+        {
+          "id": "door_shut",
+          "kind": "sound",
+          "frame": 720,
+          "frames": 15,
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "title": "Холод и подсказка",
+      "f0": 2250,
+      "f1": 3150,
+      "events": [
+        {
+          "id": "cold_family",
+          "kind": "action",
+          "frame": 0,
+          "action": "Семья сжалась под одним одеялом."
+        },
+        {
+          "id": "lena_test",
+          "kind": "action",
+          "frame": 150,
+          "action": "Лена просит ответить на прикосновение."
+        },
+        {
+          "id": "squeeze_request",
+          "kind": "speech",
+          "frame": 159,
+          "frames": 36,
+          "voice": "lena",
+          "text": "Сожми."
+        },
+        {
+          "id": "failed_grip",
+          "kind": "action",
+          "frame": 270,
+          "action": "Ника не может сомкнуть пальцы."
+        },
+        {
+          "id": "anton_stops",
+          "kind": "action",
+          "frame": 420,
+          "action": "Антон перестаёт снова проверять батарею."
+        },
+        {
+          "id": "preview_touch",
+          "kind": "action",
+          "frame": 570,
+          "action": "В зеркале он уже стоит у стены. Настоящий ещё сидит."
+        },
+        {
+          "id": "watch_seam",
+          "kind": "action",
+          "frame": 750,
+          "action": "Антон замечает янтарную черту в отражении."
+        }
+      ]
+    },
+    {
+      "title": "Тёплая стена",
+      "f0": 3150,
+      "f1": 4020,
+      "events": [
+        {
+          "id": "test_spot",
+          "kind": "action",
+          "frame": 0,
+          "action": "Антон встаёт и проверяет место из отражения."
+        },
+        {
+          "id": "lena_call",
+          "kind": "speech",
+          "frame": 60,
+          "frames": 30,
+          "voice": "anton",
+          "text": "Лена."
+        },
+        {
+          "id": "warm_palm",
+          "kind": "action",
+          "frame": 150,
+          "action": "Он касается тёплого участка."
+        },
+        {
+          "id": "second_witness",
+          "kind": "action",
+          "frame": 270,
+          "action": "Лена сама проверяет тепло."
+        },
+        {
+          "id": "seam_opens",
+          "kind": "action",
+          "frame": 390,
+          "action": "Тонкая линия становится проходом."
+        },
+        {
+          "id": "space_shift",
+          "kind": "sound",
+          "frame": 390,
+          "frames": 60,
+          "sfx": "shift"
+        },
+        {
+          "id": "warm_room",
+          "kind": "action",
+          "frame": 510,
+          "action": "За наружной стеной стул и сухая ткань."
+        },
+        {
+          "id": "other_family",
+          "kind": "action",
+          "frame": 660,
+          "action": "В дальнем проёме другой взрослый держит ребёнка."
+        },
+        {
+          "id": "nika_waits",
+          "kind": "action",
+          "frame": 780,
+          "action": "Ника ждёт, опустив руки."
+        }
+      ]
+    },
+    {
+      "title": "Вместе через порог",
+      "f0": 4020,
+      "f1": 4800,
+      "events": [
+        {
+          "id": "offer",
+          "kind": "action",
+          "frame": 0,
+          "action": "Антон протягивает открытую ладонь."
+        },
+        {
+          "id": "together_line",
+          "kind": "speech",
+          "frame": 30,
+          "frames": 36,
+          "voice": "anton",
+          "text": "Вместе."
+        },
+        {
+          "id": "supported_grip",
+          "kind": "action",
+          "frame": 120,
+          "action": "Руки взрослых поддерживают детское запястье."
+        },
+        {
+          "id": "first_step",
+          "kind": "action",
+          "frame": 240,
+          "action": "Антон проверяет пол и оборачивается к семье."
+        },
+        {
+          "id": "crossing",
+          "kind": "action",
+          "frame": 390,
+          "action": "Ника переступает тёплую границу; рядом ноги взрослых."
+        },
+        {
+          "id": "threshold_step",
+          "kind": "sound",
+          "frame": 414,
+          "frames": 21,
+          "sfx": "cloth"
+        },
+        {
+          "id": "nika_inside",
+          "kind": "action",
+          "frame": 480,
+          "action": "Ника на тёплой стороне. Родители рядом за кадром."
+        },
+        {
+          "id": "inside",
+          "kind": "action",
+          "frame": 570,
+          "action": "Все трое на тёплой стороне. Позади виден холодный коридор."
+        },
+        {
+          "id": "lena_checks",
+          "kind": "action",
+          "frame": 690,
+          "action": "Лена приседает рядом с дочерью."
+        }
+      ]
+    },
+    {
+      "title": "Пальцы снова слушаются",
+      "f0": 4800,
+      "f1": 5400,
+      "events": [
+        {
+          "id": "dry_feet",
+          "kind": "action",
+          "frame": 0,
+          "action": "Мокрые кеды сменились сухой тканью."
+        },
+        {
+          "id": "nika_reaches",
+          "kind": "action",
+          "frame": 120,
+          "action": "Ника сама протягивает руку."
+        },
+        {
+          "id": "grip_returns",
+          "kind": "action",
+          "frame": 210,
+          "action": "Пальцы смыкаются вокруг папиного пальца."
+        },
+        {
+          "id": "cloth",
+          "kind": "sound",
+          "frame": 210,
+          "frames": 21,
+          "sfx": "cloth"
+        },
+        {
+          "id": "parents_release",
+          "kind": "action",
+          "frame": 300,
+          "action": "Антон ощущает сжатие; Лена выдыхает."
+        },
+        {
+          "id": "frost_stops",
+          "kind": "action",
+          "frame": 420,
+          "action": "Иней останавливается на тёплой границе."
+        },
+        {
+          "id": "last_hand",
+          "kind": "action",
+          "frame": 540,
+          "action": "Дочь держится за руки обоих родителей."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+var L={bg:[],mid:[],mid_front:[],fg:[]},OBJS=[],Z=0;
+var TF={pennant:[0,'translate(0,-62)'],folder_stack:[175],label_maker:[175],kristina_notebook:[175],credenza_plant:[175],credenza:[175],ring_light:[172],palych_notepad:[194],thermos:[204],mug_palych:[202],table_label_head:[77],carafe:[444],remote:[534],kristina_sticky:[-255,'translate(-255,-100)'],wall_screen:[975-800,'translate(975,86) scale(.88) translate(-800,-86)']};
+function add(id,layer,bbox,desc,svg,o){o=o||{};if(TF[id]){svg='<g transform="'+(TF[id][1]||'translate('+TF[id][0]+',0)')+'">'+svg+'</g>';bbox=[bbox[0]+TF[id][0],bbox[1],bbox[2],bbox[3]]}L[layer].push(svg);var r={id:'setC_meeting_'+id,layer:layer,z:Z++,bbox:bbox,desc:desc};for(var k in o)r[k]=o[k];r.svg=svg;OBJS.push(r)}
+var FLOOR_Y=592;
+/* ---------- bg ---------- */
+add('wall','bg',[0,0,1280,560],'back wall, pale sage + one top band','<rect width="1280" height="560" fill="'+C.wall+'"/><rect width="1280" height="22" fill="'+C.wallS+'"/>');
+add('wainscot','bg',[0,396,1280,164],'lower wall panel + chair rail','<rect y="404" width="1280" height="156" fill="'+C.wain+'"/><rect y="396" width="1280" height="8" fill="'+C.rail+'"/>');
+add('baseboard','bg',[0,548,1280,12],'baseboard','<rect y="548" width="1280" height="12" fill="'+C.rail+'"/>');
+add('floor','bg',[0,560,1280,160],'cool light-grey carpet, one shade band at the bottom','<rect y="560" width="1280" height="160" fill="'+C.floor+'"/><rect y="690" width="1280" height="30" fill="'+C.floorS+'"/>');
+add('shadow_table','bg',[96,590,540,30],'flat contact shadow of table on floor','<path d="M384 590 H896 L910 616 H372Z" fill="#8f979b" fill-opacity=".8"/>');
+add('shadow_credenza','bg',[796,566,340,18],'flat contact shadow of cabinet','<path d="M804 570 H1086 L1094 584 H796Z" fill="#8f979b" fill-opacity=".7"/>');
+(function(){var x=36,y=118,s='';
+ s+=prect(x,y,110,222,3,C.cream,C.creamS,4)+'<rect x="'+(x+52)+'" y="'+(y-6)+'" width="6" height="10" fill="#8a6742"/>';
+ s+='<rect x="'+x+'" y="'+y+'" width="110" height="30" fill="'+C.red+'"/>'+tx(x+55,y+20,13,'НОЯБРЬ',C.cream);
+ s+=tx(x+55,y+44,6.5,'ГРАФИК · НЕДЕЛЯ 45 · ПРАВКИ НЕ ВНОСИТЬ','#a39d86',{w:600});
+ var rows=[['пн','07:00 планёрка'],['вт','07:00 планёрка'],['ср','07:00 планёрка'],['чт','15:00 ДЕМО'],['пт','07:00 планёрка']];
+ rows.forEach(function(r,i){var ry=y+52+i*34,hot=i==3;
+  s+='<rect x="'+(x+6)+'" y="'+ry+'" width="98" height="30" fill="'+(hot?'#f6e3a6':(i%2?C.cream:'#f1e9d0'))+'"/>';
+  s+=tx(x+12,ry+19,hot?11:9,r[0]+' '+r[1],hot?C.red:'#a39d86',{a:'start',w:hot?800:500})});
+ add('wall_planner','bg',[x-4,y-6,114,232],'weekly planner, ruler-straight handwriting: every day 07:00 planёrka, Thursday 15:00 ДЕМО in red',s,{story_text:'чт 15:00 ДЕМО',quiet_text:'ГРАФИК · НЕДЕЛЯ 45 · ПРАВКИ НЕ ВНОСИТЬ; пн/вт/ср/пт 07:00 планёрка'});})();
+(function(){var o=290,s='<rect x="'+o+'" y="102" width="124" height="7" rx="2" fill="'+C.woodS+'"/><rect x="'+(o+4)+'" y="98" width="5" height="10" fill="'+C.woodS+'"/><rect x="'+(o+115)+'" y="98" width="5" height="10" fill="'+C.woodS+'"/>';
+ var d='M'+(o+8)+' 109 H'+(o+120)+' L'+(o+96)+' 137 L'+(o+120)+' 165 H'+(o+8)+'Z';
+ s+=ppath(d,'#5d7a52','#46603e',4,5);
+ var cx=o+26,cy=137,pts=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?3.4:8;pts.push((cx+Math.cos(a)*r).toFixed(1)+','+(cy+Math.sin(a)*r).toFixed(1))}
+ s+='<polygon points="'+pts.join(' ')+'" fill="#e0b24a"/>';
+ s+=tx(o+70,134,9.5,'ЛУЧШИЙ СКЛАД','#e8cf86')+tx(o+70,148,7.5,'ОКРУГА · 2009','#cfd6a0',{w:600});
+ add('pennant','bg',[o-2,96,128,76],'felt pennant: best warehouse of the district, 2009',s,{quiet_text:'ЛУЧШИЙ СКЛАД ОКРУГА · 2009'});})();
+(function(){var x=690,y=100,s=prect(x,y,100,78,3,C.wood,C.woodS,4)+'<rect x="'+(x+6)+'" y="'+(y+6)+'" width="88" height="66" fill="'+C.cream+'"/><rect x="'+(x+9)+'" y="'+(y+9)+'" width="82" height="60" fill="#efe3bb"/><rect x="'+(x+12)+'" y="'+(y+12)+'" width="76" height="54" fill="'+C.cream+'"/>';
+ s+=tx(x+50,y+25,9,'ГРАМОТА',C.red,{w:800})+tx(x+50,y+37,6.2,'начальнику склада №1',C.ink,{w:600})+tx(x+50,y+46,6.2,'Г. П. Палычу — за 100 %',C.ink,{w:700})+tx(x+50,y+54,6.2,'сходимость остатков',C.ink,{w:700});
+ s+='<path d="M'+(x+50)+' '+(y+57)+' l5 5 -5 5 -5 -5z" fill="#e0b24a"/>';
+ add('certificate','bg',[x-2,y-2,106,84],'framed certificate: 100% stock reconciliation',s,{story_text:'Г. П. Палычу — за 100 % сходимость остатков'});})();
+(function(){var x=614,y=36,s=prect(x,y,54,54,8,C.woodS,'#b3b99f',3)+'<rect x="'+(x+5)+'" y="'+(y+5)+'" width="44" height="44" rx="4" fill="'+C.cream+'"/>'
+ +'<rect x="'+(x+25)+'" y="'+(y+8)+'" width="4" height="6" fill="#5a4638"/><rect x="'+(x+25)+'" y="'+(y+40)+'" width="4" height="6" fill="#5a4638"/><rect x="'+(x+8)+'" y="'+(y+25)+'" width="6" height="4" fill="#5a4638"/><rect x="'+(x+40)+'" y="'+(y+25)+'" width="6" height="4" fill="#5a4638"/>'
+ +'<path d="M'+(x+27)+' '+(y+27)+' L'+(x+27)+' '+(y+13)+' M'+(x+27)+' '+(y+27)+' L'+(x+39)+' '+(y+27)+'" stroke="#5a4638" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="'+(x+24)+'" y="'+(y+24)+'" width="6" height="6" rx="1" fill="'+C.red+'"/>';
+ add('clock','bg',[x,y,58,58],'square wall clock, 15:00',s);})();
+(function(){var x=200,y=112,s=prect(x,y,86,102,2,'#f6f1e0','#c6c0a6',3)+'<rect x="'+(x+34)+'" y="'+(y-3)+'" width="18" height="7" fill="#d9d2b4"/>';
+ s+=tx(x+43,y+16,6,'ПРАВИЛА ПЕРЕГОВОРКИ','#8f8a74',{w:800});
+ var rules=['1. Заходить за 5 минут','2. Телефоны экраном вниз','3. Опоздавший стоит','4. Кружки подписаны','5. Вопросы после доклада','6. Порядок — сила'];
+ rules.forEach(function(r,i){s+=tx(x+6,y+31+i*11.5,5.6,r,i==2?'#8a3a2e':'#a8a38c',{a:'start',w:i==2?800:500})});
+ add('rules_sheet','bg',[x,y-3,90,108],'rules of the room, small print A4 sheet',s,{story_text:'3. Опоздавший стоит',quiet_text:'ПРАВИЛА ПЕРЕГОВОРКИ + other 5 rules'});})();
+(function(){var x=800,y=86,s=prect(x,y,330,204,8,C.dark,'#b3b9a6',5)+'<rect x="'+(x+12)+'" y="'+(y+12)+'" width="306" height="180" fill="#e7dcc2"/><rect x="'+(x+12)+'" y="'+(y+12)+'" width="100" height="180" fill="'+C.navy+'"/>';
+ s+=tx(x+62,y+32,10,'tests/','#efe7d2')+tx(x+62,y+122,78,'0',C.green,{w:800})+tx(x+62,y+150,24,'failed','#efe7d2');
+ var n=0;for(var r=0;r<4;r++)for(var c=0;c<4;c++){if(n++>=14)break;var tx0=x+126+c*48,ty0=y+26+r*42,w=40,h=36;
+  s+='<rect x="'+(tx0+3)+'" y="'+(ty0+3)+'" width="'+w+'" height="'+h+'" fill="#8fb89a"/><path d="M'+tx0+' '+ty0+' H'+(tx0+w-9)+' L'+(tx0+w)+' '+(ty0+9)+' V'+(ty0+h)+' H'+tx0+'Z" fill="'+C.mint+'"/><path d="M'+(tx0+w-9)+' '+ty0+' L'+(tx0+w)+' '+(ty0+9)+' H'+(tx0+w-9)+'Z" fill="#9fcfae"/>'
+   +'<path d="M'+(tx0+11)+' '+(ty0+22)+' L'+(tx0+18)+' '+(ty0+29)+' L'+(tx0+30)+' '+(ty0+14)+'" stroke="#2f6b47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
+ s+='<rect x="'+(x+244)+'" y="'+(y+193)+'" width="70" height="9" fill="'+C.tape+'"/>'+tx(x+279,y+200.5,6.2,'ЭКРАН №2','#8a8a80',{w:700});
+ s+='<rect x="'+(x+150)+'" y="'+(y+204)+'" width="30" height="8" fill="#9aa08a"/>';
+ add('wall_screen','bg',[x,y,336,210],'CI dashboard: navy counter panel «0 failed» in green + 14 mint paper tiles with ticks (stress tiles_2 style)',s,{story_text:'0 failed',quiet_text:'tests/, ЭКРАН №2 label'});})();
+(function(){var s='<rect x="1060" y="190" width="30" height="30" fill="#e3d98a" fill-opacity="0"/>';
+ s='<g transform="rotate(-6 1177 180)">'+prect(1160,162,34,34,1,'#f4dc7e','#d4bd5e',2)+tx(1177,176,7.4,'хук за','#8a3a2e',{w:800})+tx(1177,187,7.4,'3 сек!','#8a3a2e',{w:800})+'</g>';
+ add('kristina_sticky','bg',[1156,158,44,44],'Кристина: reels-style sticky note on the wall right of the screen: «хук за 3 сек!»',s,{story_text:'хук за 3 сек!'});})();
+/* ---------- mid ---------- */
+(function(){var s='<rect x="800" y="384" width="290" height="170" fill="#c9b996"/><rect x="800" y="372" width="290" height="12" fill="#b9a57e"/><rect x="812" y="398" width="126" height="140" fill="#bfab86"/><rect x="952" y="398" width="126" height="140" fill="#bfab86"/><rect x="926" y="440" width="8" height="26" fill="#8a7650"/><rect x="956" y="440" width="8" height="26" fill="#8a7650"/><rect x="800" y="554" width="290" height="16" fill="#a99770"/>';
+ add('credenza','mid',[800,372,290,198],'low cabinet under the screen, standing on the floor with a plinth',s);})();
+(function(){var x=818,s='<rect x="'+(x+5)+'" y="326" width="82" height="46" fill="#a89a7a" fill-opacity=".7"/>';
+ var cols=['#cdb87e','#bda86c','#cdb87e','#bda86c'];for(var i=0;i<4;i++)s+='<rect x="'+x+'" y="'+(372-12*(i+1))+'" width="78" height="12" fill="'+cols[i]+'"/>';
+ s+='<rect x="'+(x+37)+'" y="326" width="4" height="46" fill="#7a5a3a"/><rect x="'+x+'" y="346" width="78" height="4" fill="#7a5a3a"/><path d="M'+(x+39)+' 346 l-10 -9 v11z M'+(x+39)+' 346 l10 -9 v11z" fill="#7a5a3a"/><rect x="'+(x+36)+'" y="344" width="6" height="8" fill="#5f4529"/>'
+  +'<rect x="'+(x+4)+'" y="354" width="24" height="9" fill="'+C.tape+'"/>'+tx(x+16,361,5.4,'ИНВ. 14','#8a8a80',{w:700});
+ add('folder_stack','mid',[x,314,82,60],'4 khaki folders in a dead-straight stack tied with string and a bow, inventory label',s,{quiet_text:'ИНВ. 14'});})();
+(function(){var x=912,s='<rect x="'+x+'" y="324" width="44" height="12" fill="'+C.tape+'"/>'+tx(x+22,333,6.4,'ЭКРАН №2','#6a6a60',{w:700})+prect(x-2,338,48,34,5,'#3f6a73','#a89a7a',3)+'<rect x="'+(x+4)+'" y="343" width="36" height="8" fill="#dfeee0"/>';
+ for(var r=0;r<2;r++)for(var c=0;c<6;c++)s+='<rect x="'+(x+5+c*6)+'" y="'+(355+r*7)+'" width="5" height="5" fill="#9fc3c4"/>';
+ add('label_maker','mid',[x-2,322,52,52],'label maker with a fresh strip «ЭКРАН №2» (same label is on the screen)',s,{quiet_text:'ЭКРАН №2'});})();
+(function(){var s=prect(984,350,60,22,3,C.rose,C.roseS,3)+'<rect x="990" y="355" width="20" height="10" fill="#f6e6e2"/>'+tx(1000,363,6.2,'✦ vibe','#b86f6a',{w:800});
+ add('kristina_notebook','mid',[982,348,66,26],'Кристина: branded notebook «✦ vibe» lying on the cabinet',s,{quiet_text:'✦ vibe'});})();
+(function(){var s=prect(1052,350,32,22,3,C.terra,'#a89a7a',3)+leaf(1068,352,100,32,7,C.leaf,C.leafS)+leaf(1068,352,75,30,7,C.leaf,C.leafS)+leaf(1068,352,125,26,6,C.leaf,C.leafS)+leaf(1068,352,55,24,6,C.leaf,C.leafS);
+ add('credenza_plant','mid',[1048,316,44,58],'small plant on the cabinet',s);})();
+(function(){var cx=672,cy=330,s='';
+ s+='<path d="M672 358 L640 584 H650 L672 400 L694 584 H704Z" fill="'+C.dark+'"/><rect x="668" y="358" width="8" height="120" fill="'+C.dark+'"/>';
+ var ring='M'+(cx-30)+' '+cy+' a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0Z M'+(cx-19)+' '+cy+' a19 19 0 1 1 38 0 a19 19 0 1 1 -38 0Z';
+ s+='<path fill-rule="evenodd" d="'+ring+'" transform="translate(3,3)" fill="#c9c2ae"/><path fill-rule="evenodd" d="'+ring+'" fill="#f4efe4"/>';
+ s+='<rect x="'+(cx-7)+'" y="'+(cy-11)+'" width="14" height="22" rx="2" fill="'+C.dark+'"/><rect x="'+(cx-5)+'" y="'+(cy-9)+'" width="10" height="16" fill="#cfe6ee"/>';
+ add('ring_light','mid',[618,298,70,290],'Кристина: floor ring light on a tripod with a phone clip (ring is functional, not decoration)',s);})();
+(function(){var cx=640,s='<g transform="translate(5,6)" fill="#957250"><rect x="'+(cx-60)+'" y="300" width="120" height="176" rx="10"/><rect x="'+(cx-68)+'" y="294" width="136" height="16" rx="7"/><rect x="'+(cx-76)+'" y="420" width="32" height="16" rx="5"/><rect x="'+(cx+44)+'" y="420" width="32" height="16" rx="5"/></g>';
+ s+='<rect x="'+(cx-60)+'" y="300" width="120" height="176" rx="10" fill="'+C.wood+'"/><rect x="'+(cx-68)+'" y="294" width="136" height="16" rx="7" fill="#a68258"/><rect x="'+(cx-76)+'" y="420" width="32" height="16" rx="5" fill="#a68258"/><rect x="'+(cx+44)+'" y="420" width="32" height="16" rx="5" fill="#a68258"/>';
+ add('chair_palych','mid',[564,292,152,186],'head-of-table wooden armchair as ONE object: back, headrest rail and armrests on the centre line x640, one flat shadow',s,{slot_behind:'palych'});})();
+/* ---------- mid_front: table (small, dark walnut) ---------- */
+add('table_top','mid_front',[380,436,520,42],'small meeting table top, dark walnut','<path d="M406 436 H874 L900 478 H380Z" fill="'+C.tableTop+'"/>');
+add('table_front','mid_front',[380,478,520,114],'table edge band + solid front panel','<rect x="380" y="478" width="520" height="12" fill="'+C.tableEdge+'"/><rect x="388" y="490" width="504" height="102" fill="'+C.tableFront+'"/>');
+add('table_label_head','mid_front',[518,479,92,10],'label-maker strip on the table edge: ГОЛОВА СТОЛА','<rect x="520" y="480" width="86" height="9" fill="'+C.tape+'"/>'+tx(563,487,6.2,'ГОЛОВА СТОЛА','#8a8a80',{w:700}),{quiet_text:'ГОЛОВА СТОЛА'});
+(function(){var s='<rect x="398" y="446" width="62" height="18" fill="#6e5238"/><rect x="396" y="448" width="62" height="18" fill="'+C.cream+'"/><rect x="464" y="454" width="30" height="5" fill="'+C.dark+'"/>';
+ add('palych_notepad','mid_front',[394,446,104,22],'notepad squared to the table edge + pen, parallel',s);})();
+(function(){var s='<rect x="514" y="414" width="26" height="54" rx="5" fill="'+C.khakiS+'" transform="translate(3,3)"/><rect x="512" y="412" width="26" height="54" rx="5" fill="'+C.khaki+'"/><rect x="514" y="404" width="22" height="10" rx="2" fill="#3d4a30"/><rect x="512" y="428" width="26" height="8" fill="'+C.khakiS+'"/>';
+ add('thermos','mid_front',[510,402,34,68],'army-green thermos',s);})();
+(function(){var s='<rect x="466" y="442" width="30" height="26" rx="4" fill="'+C.steelS+'" transform="translate(3,3)"/><rect x="466" y="442" width="30" height="26" rx="4" fill="'+C.steel+'"/><path d="M466 448 H460 Q456 448 456 454 V458 Q456 464 460 464 H466" stroke="'+C.steel+'" stroke-width="5" fill="none"/>'
+ +'<rect x="469" y="452" width="24" height="9" fill="'+C.tape+'"/>'+tx(481,459.2,5.4,'Г. ПАЛЫЧ','#3a3a3a',{w:800});
+ add('mug_palych','mid_front',[452,440,48,32],'metal mug with a label-maker name «Г. ПАЛЫЧ»',s,{story_text:'Г. ПАЛЫЧ'});})();
+(function(){var s='<rect x="336" y="438" width="20" height="30" rx="3" fill="#cfe6ee"/><rect x="340" y="432" width="12" height="8" fill="#aecbd6"/><rect x="362" y="452" width="14" height="16" rx="2" fill="#cfe6ee"/><rect x="380" y="452" width="14" height="16" rx="2" fill="#cfe6ee"/>';
+ add('carafe','mid_front',[334,430,62,40],'water carafe and two glasses mid-table',s);})();
+(function(){var s='<rect x="296" y="458" width="32" height="10" rx="2" fill="'+C.dark+'"/><rect x="300" y="452" width="22" height="7" fill="'+C.tape+'"/>'+tx(311,458,4.8,'ПУЛЬТ','#8a8a80',{w:700});
+ add('remote','mid_front',[294,450,36,20],'screen remote with a label',s,{quiet_text:'ПУЛЬТ'});})();
+
+/* ---------- polish: details ---------- */
+(function(){var x=430,y=40,w=156,h=92,s=prect(x,y,w,h,3,'#eef0e4','#c4cab8',4)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="4" fill="#b9bfae"/><rect x="'+x+'" y="'+(y+h-4)+'" width="'+w+'" height="4" fill="#b9bfae"/>';
+ var ink='#7d93ab',red='#b07a70';
+ function box(bx,by,bw,bh,t,c){return '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="'+c+'" stroke-width="2.4"/>'+tx(bx+bw/2,by+bh/2+3,8,t,c,{w:800})}
+ s+=box(x+10,y+14,36,20,'тесты',ink)+'<path d="M'+(x+46)+' '+(y+24)+' H'+(x+62)+'" stroke="'+ink+'" stroke-width="2.4" fill="none"/><path d="M'+(x+62)+' '+(y+24)+' l-5 -4 v8z" fill="'+ink+'"/>'+box(x+64,y+14,30,20,'CI',ink);
+ s+='<path d="M'+(x+79)+' '+(y+34)+' V'+(y+56)+'" stroke="'+ink+'" stroke-width="2.4" fill="none"/>'+box(x+58,y+56,42,18,'прод?',red);
+ s+='<path d="M'+(x+98)+' '+(y+8)+' H'+(x+150)+' V'+(y+62)+' L'+(x+118)+' '+(y+84)+' H'+(x+92)+'Z" fill="#e4e8da"/>';
+ s+='<rect x="'+(x+10)+'" y="'+(y+h+2)+'" width="30" height="5" rx="2" fill="#a9b09a"/><rect x="'+(x+14)+'" y="'+(y+h-1)+'" width="22" height="3" fill="#7d93ab"/>';
+ add('whiteboard','bg',[x,y,w+4,h+8],'whiteboard corner, half-erased diagram: тесты → CI → прод? (right half wiped)',s,{quiet_text:'тесты → CI → прод?'});})();
+(function(){var cx=520,cy=455,s='';
+ function star(dx,dy,c){var g='<g transform="translate('+(cx+dx)+','+(cy+dy)+') scale(1,.42)" fill="'+c+'">';[-90,30,150].forEach(function(a){g+='<rect x="-6" y="-6" width="12" height="36" rx="6" transform="rotate('+(a+90)+')"/>'});return g+'<rect x="-12" y="-12" width="24" height="24" rx="12"/></g>'}
+ s+=star(3,4,'#8a7a68')+star(0,0,'#4a5266')+'<rect x="'+(cx-4)+'" y="'+(cy-3)+'" width="8" height="5" rx="2.5" fill="#cfd6dc"/>';
+ add('conference_phone','mid_front',[cx-34,cy-16,72,44],'star-shaped conference phone, three arms, one button',s);})();
+(function(){var x=556,s='';
+ function cup(cx,y){return '<path d="M'+(cx-9)+' '+y+' H'+(cx+9)+' L'+(cx+6)+' '+(y+20)+' H'+(cx-6)+'Z" fill="#f4efe4"/><rect x="'+(cx-10)+'" y="'+(y-2)+'" width="20" height="3" rx="1.5" fill="#cbbfa2"/>'}
+ s+='<path d="M'+(x+3)+' 468 H'+(x+27)+' L'+(x+30)+' 474 H'+x+'Z" fill="#7e5c3e" fill-opacity=".6"/>';
+ s+=cup(x+14,450)+cup(x+14,446)+cup(x+14,442)+cup(x+14,438);
+ add('paper_cups','mid_front',[x-1,438,32,38],'stack of paper cups with a red band',s);})();
+function sceneBG(){return L.bg.join('')+L.mid.join('')}
+/* ---------- cast ---------- */
+var n=0;
+function A(ch,pose,expr,extra){var st={ch:ch,uid:'sc'+(++n),pose:J(pose),expr:J(expr),mouth:0,gaze:{x:0,y:0,cam:0},key:1,stand:true,t:.6,shake:{x:0,y:0,r:0}};for(var k in (extra||{}))st[k]=extra[k];return HF.drawActor(st)}
+
+function hand(cx,y,w,len,sk,sd,ang,side){var fw=(w-1.2)/4,s='',L1=[.8,1,1,.78];
+ var g='<g transform="rotate('+(ang||0)+' '+cx+' '+y+')">';
+ g+='<rect x="'+(cx-w/2+1)+'" y="'+(y+1.4)+'" width="'+w+'" height="'+(len*.62)+'" rx="'+(w*.3)+'" fill="'+sd+'"/>';
+ g+='<rect x="'+(cx-w/2)+'" y="'+(y-1)+'" width="'+w+'" height="'+(len*.5)+'" rx="'+(w*.25)+'" fill="'+sk+'"/>';
+ for(var i=0;i<4;i++){var fx=cx-w/2+i*(fw+.4),fl=len*.52*L1[i];g+='<rect x="'+fx.toFixed(2)+'" y="'+(y+len*.28)+'" width="'+fw.toFixed(2)+'" height="'+fl.toFixed(2)+'" rx="'+(fw/2).toFixed(2)+'" fill="'+sk+'"/>'}
+ if(side)g+='<rect x="'+(cx+side*(w/2-.2))+'" y="'+(y+1)+'" width="'+(w*.3)+'" height="'+(len*.4)+'" rx="'+(w*.15)+'" fill="'+sk+'" transform="rotate('+(side*-16)+' '+(cx+side*w/2)+' '+(y+1)+')"/>';
+ return g+'</g>'}
+var SLOTS={palych:{x:640,y:339},kristina:{x:905,y:240},vadik:{x:440,y:283,k:.6}};
+function castBack(){var P=HF.RIG.palych,s='<defs><clipPath id="castclip"><path clip-rule="evenodd" d="M0 0H1280V590H0Z M858 344H875V364H858Z M945.5 350H960V370.5H945.5Z"/></clipPath></defs><g clip-path="url(#castclip)">';
+ s+='<g transform="translate('+SLOTS.palych.x+','+SLOTS.palych.y+') scale(.62)">'+A('palych_cut',P.poses.stand_still,P.expr.proud,{mouth:.3})+'</g>';
+ s+='<g transform="translate('+SLOTS.kristina.x+','+SLOTS.kristina.y+') scale(.62)">'+A('kristina',HF.POSES_F.stand_still,HF.EXPR_F.kristina.smile,{mouth:.3})+'</g></g>';s+=hand(866.5,343,8,14,'#f3d1b4','#c8a58a',3,0)+hand(952.5,351,8,14,'#f3d1b4','#c8a58a',-3,0);return s}
+function vadikFront(){var po=J(HF.POSES.stand_still);po.turn=0;po.head.yaw=0;
+ return '<defs><clipPath id="vclip"><path clip-rule="evenodd" d="M0 0H1280V720H0Z M388 421H406V453H388Z M474 421H493V453H474Z"/></clipPath></defs><path d="M394 650 H486 L500 664 H380Z" fill="#8f979b" fill-opacity=".8"/><g clip-path="url(#vclip)"><g transform="translate('+SLOTS.vadik.x+','+SLOTS.vadik.y+') scale('+SLOTS.vadik.k+')">'+A('vadik_cut',po,HF.EXPR.neutral_anxious)+'</g></g>'+hand(397,420,14,24,'#e7bc8e','#cfa073',0,0)+hand(482,420,14,24,'#e7bc8e','#cfa073',0,0)}
+function front(){return L.mid_front.join('')+L.fg.join('')}
+var HALO='M860 18 L1190 48 Q1208 52 1204 72 L1170 650 Q1165 672 1145 668 L828 628 Q806 624 808 604 L842 40 Q845 18 862 18Z';
+function INSETF(x,y,w,h,sh){sh=sh||14;return '<defs><clipPath id="insetclip"><path d="'+HALO+'"/></clipPath></defs><svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="805 10 410 665" overflow="visible"><path d="'+HALO+'" transform="translate('+sh+','+(sh*1.3)+')" fill="#3b4254" fill-opacity=".35"/><image href="../../set_a/inset_B_final.png" x="0" y="0" width="1280" height="720" clip-path="url(#insetclip)"/></svg>'}
+function build(mode){
+ var scene='<g id="scene">'+sceneBG()+(mode=='empty'?'':castBack())+L.mid_front.join('')+(mode=='empty'?'':vadikFront())+L.fg.join('')+'</g>';
+ if(mode!='frames')return '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'+scene+'</svg>';
+ var VB='292 150 280 157.5';
+ var fr=[['Общий · субъект: Палыч + экран · 3.1 / 3.8','0 0 1280 720',0],['Двойной · субъект: Палыч · 3.2','540 125 460 258.75',0],['Средний · субъект: Палыч · 3.5','520 205 290 163.1',0],['Наезд · субъект: Вадик · 3.3',VB,0],['Вставка · субъект: «0 failed» · 3.4','962 74 318 178.9',0],['Вадик + врезка-«ящик» (на месте) · 3.6/3.7',VB,INSETF(503,160,63,104,10)]];
+ var W=1280,H=1500,fw=622,fh=394,g=12,o='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="'+W+'" height="'+H+'" fill="#1f2638"/><g id="sceneDef" style="display:none">'+scene+'</g>';
+ fr.forEach(function(f,i){var x=12+(i%2)*(fw+g),y=34+Math.floor(i/2)*(fh+g),ih=350;
+  o+='<g><clipPath id="fcl'+i+'"><rect x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" rx="10"/></clipPath><g clip-path="url(#fcl'+i+')"><svg x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" viewBox="'+f[1]+'"><use href="#scene"/>'+(f[2]?f[2].split('insetclip').join('insetclip'+i):'')+'</svg></g>'
+   +'<rect x="'+x+'" y="'+(y+ih)+'" width="'+fw+'" height="44" fill="#f3ead6"/>'+tx(x+14,y+ih+28,19,(i+1)+' · '+f[0],'#2c3040',{a:'start'})+'</g>'});
+ /* slide-in strip: 4 stills */
+ var stills=[['0 · за кадром',580,10],['1 · въезжает',543,10],['2 · доехал, перелёт',496,10],['3 · на месте, тень',503,10]];
+ var sy=34+3*(fh+g),cw=(W-12*5)/4,chh=Math.round(cw*9/16);
+ stills.forEach(function(q,i){var x=12+i*(cw+12),k=cw/360;
+  o+='<g><clipPath id="scl'+i+'"><rect x="'+x+'" y="'+sy+'" width="'+cw+'" height="'+chh+'" rx="8"/></clipPath><g clip-path="url(#scl'+i+')"><svg x="'+x+'" y="'+sy+'" width="'+cw+'" height="'+chh+'" viewBox="'+VB+'"><use href="#scene"/>'+INSETF(q[1],160,63,104,q[2]).split('insetclip').join('insetclip_s'+i)+'</svg></g>'
+   +'<rect x="'+x+'" y="'+(sy+chh)+'" width="'+cw+'" height="30" fill="#f3ead6"/>'+tx(x+10,sy+chh+21,14,q[0],'#2c3040',{a:'start'})+'</g>'});
+ return o+'<text x="20" y="24" font-size="19" font-family="'+F+'" font-weight="700" fill="#efe7d2">Set C · Переговорка · кадры + вылет врезки справа</text></svg>';}
+var m=location.hash.slice(1)||'cast';
+document.body.style.margin=0;document.body.innerHTML=build(m);window.__objs=OBJS;window.__ok=1;
+</script></body></html>

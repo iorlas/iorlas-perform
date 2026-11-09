@@ -193,3 +193,11 @@ Full guide: [skills/voice/SKILL.md](skills/voice/SKILL.md).
 
 Code: MIT. Model weights are not in this repo; Fish S2 Pro and Drama 3 are under Fish Audio
 licences (non-commercial), Qwen3-TTS under Apache 2.0.
+
+## Cinematic film project
+
+Film worlds, the reusable object library and native Blender/Cycles tooling live
+in [projects/ru-voice-clone](projects/ru-voice-clone/README.md). Start with the
+[handover](docs/FILM-HANDOVER.md), [next-agent prompt](docs/FILM-HANDOVER-PROMPT.md)
+and [agentic Blender workflow](projects/ru-voice-clone/tools/blender-agent/README.md).
+Shared engine/scenario code remains in the root source directories.

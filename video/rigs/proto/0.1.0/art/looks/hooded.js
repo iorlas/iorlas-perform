@@ -14,7 +14,7 @@ function folds(G,ch){
       var x0=sd*sx*w[0],xb=sd*sx*w[0]*w[3]+sd*0.04*H,yt=sy+(i===2?0.28:0.12)*H,yb=y1-(i===1?0.06:0.02)*H-tt*0.08*H*(i+1);
       s+='<path d="M'+f(x0-w[1]*H*0.5)+','+f(yt)+' L'+f(x0+w[1]*H*0.5)+','+f(yt)+' L'+f(xb+w[2]*H*0.5)+','+f(yb)+' L'+f(xb-w[2]*H*0.5)+','+f(yb)+'Z" fill="'+dk+'" opacity="0.5"/>'})});
   return s}
-HF.LOOKS.hooded={name:"hooded",
+HF.LOOKS.hooded={handColor:function(G,ch){return ch.glove||shade(ch.top,1.5)},name:"hooded",headFrame:function(G){return {box:[-.65*HEAD,-1.125*HEAD-22,1.3*HEAD,HEAD+22],pivot:[0,-.625*HEAD]}},
   parts:{
     hair_back:function(G,ch){return PP.hair_back(G,on(ch))},
     legs:function(G,ch){return PP.legs(G,on(ch))},
@@ -27,5 +27,5 @@ HF.LOOKS.hooded={name:"hooded",
         pose[n]=sp});
       return PP.arms(Object.assign({},G,{pose:pose}),c)}},
   handKind:paper.handKind,hand:paper.hand,
-  fit:{prop:{heads:{adult_m:7.6,adult_f:7.4,elder:7.0},lw:0.9,armHang:0.06}}};
+  fit:{prop:{heads:{adult_m:7.6,adult_f:7.4,elder:7.0},lw:0.9,armHang:0.02,armStraight:true}}};
 })();

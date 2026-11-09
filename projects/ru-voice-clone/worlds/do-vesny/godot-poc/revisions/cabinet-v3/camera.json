@@ -1,0 +1,13 @@
+{
+  "schema": "cinematic-camera/1",
+  "fps": 30,
+  "frames": 360,
+  "sensor_height_mm": 20.25,
+  "shots": [
+    {"id":"establish","f0":0,"f1":45,"lens_mm":24,"intent":"Establish Anton, the route to the cupboard and the furniture before the action.","eye":[-0.6,2.05,6.5],"eye_end":[-0.6,2.05,6.25],"target":[-0.25,1.0,-0.2]},
+    {"id":"follow","f0":45,"f1":120,"lens_mm":35,"subject":"anton_floor","intent":"Follow the approach with look-ahead space; preserve left-to-right travel and show floor contact.","eye":[0.45,1.35,3.4],"target":[0.45,0.95,0]},
+    {"id":"contact","f0":120,"f1":186,"lens_mm":50,"intent":"Show face, shoulder, forearm and actual handle contact in one connected action frame.","eye":[0.15,1.5,2.8],"target":[0.18,1.32,0.4]},
+    {"id":"opening","f0":186,"f1":261,"lens_mm":40,"intent":"Hold the character and the hinged door together while the warm compartment is revealed.","eye":[-0.45,1.58,3.0],"target":[0.43,1.15,0.2]},
+    {"id":"warm_hold","f0":261,"f1":360,"lens_mm":40,"intent":"Hold a closer two-shot of Anton and the revealed shelf; a small push supports the discovery.","eye":[0.05,1.45,2.7],"eye_end":[0.05,1.45,2.6],"target":[0.35,1.22,0.2]}
+  ]
+}

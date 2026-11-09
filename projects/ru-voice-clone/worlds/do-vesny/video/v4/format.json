@@ -1,0 +1,45 @@
+{
+  "_doc": "Development portrait format. Frame-centered quiet captions; symmetric clearance from the right-side platform UI. Timing is authored for this film, not a universal Shorts rule.",
+  "id": "do-vesny-v4-development",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "crop": [
+    9,
+    16
+  ],
+  "zones": {
+    "top": 0.12,
+    "bottom": 0.3,
+    "left": 0.0,
+    "right": 0.15
+  },
+  "subtitle": {
+    "y": [
+      0.55,
+      0.7
+    ]
+  },
+  "gates": {
+    "static_warn_s": 5,
+    "static_block_s": 6,
+    "shot_min_s": 0.8,
+    "total_max_s": 180,
+    "total_target_s": [
+      170,
+      180
+    ],
+    "hook_s": null,
+    "first_voice_by_s": null,
+    "min_font_px": 34,
+    "caption_chars_per_line": 18,
+    "shot_max_s": 6,
+    "event_max_s": 8
+  },
+  "caption_style": {
+    "align": "frame",
+    "theme": "paper"
+  }
+}

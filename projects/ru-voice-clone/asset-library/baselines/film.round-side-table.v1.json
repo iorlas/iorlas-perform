@@ -1,0 +1,67 @@
+{
+  "id": "film.round-side-table.v1",
+  "kind": "side-table",
+  "name": "Round pale-grey table on splayed painted legs",
+  "aliases": [
+    "side-table",
+    "round pale-grey table on splayed painted legs",
+    "round-side-table"
+  ],
+  "features": [
+    "round-top"
+  ],
+  "appearance": {
+    "description": "Round pale-grey table on splayed painted legs",
+    "analogy": "A small round-to-oval pale-grey tabletop on light painted splayed legs",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    0.7050806879997253,
+    0.7536459577343706,
+    0.66250941157341
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/coffee_table_017-67e255cf1b0b-pbr.glb",
+  "glb_sha256": "b981d9729ad5142e4be4ecc8acd6e991323913363367e3d0dd7afd3f610b6cd2",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 4,
+      "columns": 5,
+      "page": "pages/026.png",
+      "row": 0,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/coffee_table/coffee_table_017.fbx",
+    "source_asset": "ithappy.Interior_Realistic.coffee_table_017",
+    "source_sha256": "67e255cf1b0b69e2cfc6380bed8b994339a622d9ab3f2c050f594182fdc40021",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": [],
+  "surfaces": {
+    "top": {
+      "origin_m": [
+        0,
+        0.7536459577343706,
+        0
+      ],
+      "size_m": [
+        0.4583024471998215,
+        0.43063111752271654
+      ]
+    }
+  }
+}

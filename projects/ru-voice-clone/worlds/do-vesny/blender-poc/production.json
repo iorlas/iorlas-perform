@@ -1,0 +1,38 @@
+{
+  "blend": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene.blend",
+  "source": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/scene/scene.yaml",
+  "frames": 360,
+  "fps": 30,
+  "engine": "CYCLES",
+  "objects": 17,
+  "protected_geometry": {
+    "floor": "dfa83c77ac42c0ade4250bf2c71dc6958b49d3d4725883f6f9a1717e53c5a773",
+    "north_wall": "713b33807ff71436188c17c420c90c650ff29a43a3af78427acf8a73ea43225f",
+    "west_wall": "6f1d1cc139de1572b89caea9d22bd5509d16ce3d223e2beed46e4740c12de557",
+    "window": "915232d50d1d6251072b692a0ce852105d79c702113df076c6ed3a7ffe3b7e08",
+    "radiator": "1807ae3c42d060a852226b01311cb429e7cbb3385fe0027e14e744b1d8e3f4e7",
+    "writing_table": "231b0b1248f45e77cb00de6c14bbfd80ac81af149e3c0088a7c13899c0960989",
+    "table_phone": "22b362d97654bda386fb41c7edac3aaeaac556112624db3536280cbd4cbd05e8",
+    "table_mug": "4ac6869fb3672c310d84eec3f1e1a90b7326cd71bb6f905faf77f6892ab2f4b4",
+    "table_book": "37a3f02f5b5f8ab131e675eb883b7670e870592dc2d02bd28842a3e6dbf4538b",
+    "chair": "91914ee5cb0eed172d81d9a5c724899e92ca8ff86f081e7211432513a173b0ac",
+    "doorway": "6fa714be4c1700dcc4d801cdcab7cb20630d14b517439ca6242b0752d64313e2",
+    "sofa": "3762e03c7a70ad5609c4bd4832542fef5358fa0a1850cbf5c61a1748409a49f6",
+    "side_table": "b981d9729ad5142e4be4ecc8acd6e991323913363367e3d0dd7afd3f610b6cd2",
+    "pocket_shell": "988a419187253016cc15d94160fed7e5b8ea1d84e4a74abc84b23ea52271537c",
+    "street_set": "7a5064b8247893a21af09d08fa0b1cf63c311c32eb3c3e437e387449fe346440",
+    "preserving_jar": "1714dec6f16f9ae526e550d967a9645aa97d64569da9d2c707bd2758b07751d8",
+    "food_carton": "9faa5c1af5a4ff6a8a12f0f591a709ea54b683a506634edbe45547941d4df9f0"
+  },
+  "scenes": [
+    "FILM \u2014 impossible exterior"
+  ],
+  "portal_method": "native Cycles Ray Portal BSDF",
+  "destination_offset_blender_m": [
+    100.0,
+    0.0,
+    0.0
+  ],
+  "camera_markers": 5,
+  "actor_sequence": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/anton"
+}

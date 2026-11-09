@@ -16,8 +16,14 @@
     return HF.RIG[id] || { expr: snap && snap.expr, poses: snap && snap.poses, draw: snap && snap.draw, default_expression: "neutral" };
   }
   // Rigs register differently: expressions/poses on the rig (mihalych, palych) or in the shared HF.EXPR/HF.POSES (vadik); draw as HF.RIGS[id](st) or rig.draw(st).
-  function exprs(rig) { return rig.expr || HF.EXPR; }
-  function poses(rig) { return rig.poses || HF.POSES; }
+  function exprs(rig, a) {
+    var look = a && a.char && HF.LOOKS && HF.LOOKS[a.char.look];
+    return look && look.expr ? Object.assign({}, HF.EXPR, look.expr) : rig.expr || HF.EXPR;
+  }
+  function poses(rig, a) {
+    var look = a && a.char && HF.LOOKS && HF.LOOKS[a.char.look];
+    return look && look.poses ? Object.assign({}, rig.poses || HF.POSES, look.poses) : rig.poses || HF.POSES;
+  }
   function drawFn(rig, a) { var id = a.rig.split("@")[0], f = (HF.SNAP && HF.SNAP[id] && HF.SNAP[id].draw) || (HF.RIGS && HF.RIGS[id]); return f || rig.draw.bind(rig); }
 
   // Pose = the rig's named pose + the actor's static override + the pose track key's override (hand targets, head turn), eased over 0.3 s between keys.
@@ -30,29 +36,72 @@
     return b;
   }
   function poseOf(rig, a, pk, t) {
-    function make(key) { var p = clone(poses(rig)[key.value]); deepMerge(p, a.pose_override || {}); return deepMerge(p, key.override || {}); }
+    function make(key) { var source = poses(rig, a)[key.value]; if (!source) throw new Error("actor "+a.id+" ("+(a.char&&a.char.look||a.rig)+"): unsupported pose "+key.value); var p = clone(source); deepMerge(p, a.pose_override || {}); return deepMerge(p, key.override || {}); }
     var pose;
     if (!pk) pose = make({ value: a.pose });
     else {
       var k = keyAt(pk.keys, t), i = pk.keys.indexOf(k), prev = i > 0 ? pk.keys[i - 1] : k;
       pose = make(k);
-      if (prev !== k && t < k.t + 0.3) { var u = (t - k.t) / 0.3; pose = deepLerp(make(prev), pose, u * u * (3 - 2 * u)); }
+      var blend = pk.blend == null ? 0.3 : pk.blend;
+      if (prev !== k && blend > 0 && t < k.t + blend) {
+        var u = (t-k.t)/blend;u=u*u*(3-2*u);
+        var from=make(prev),to=pose;pose=deepLerp(from,to,u);
+        // Raised semantic targets must resolve before easing. Lift outside the body on a shoulder-centred arc.
+        if(a.rig.split("@")[0]==="proto"&&HF.PROTO&&["L","R"].some(function(n){return from[n]&&from[n].at==="raised"||to[n]&&to[n].at==="raised"})){
+          var ch=a.char||{},A=HF.PROTO.geometry(ch,HF.PROTO.resolvePose(ch,from)),B=HF.PROTO.geometry(ch,HF.PROTO.resolvePose(ch,to)),H=HF.PROTO.util.HEAD;
+          ["L","R"].forEach(function(n){
+            var aw=A.A["wr_"+n],bw=B.A["wr_"+n],point=[aw[0]+(bw[0]-aw[0])*u,aw[1]+(bw[1]-aw[1])*u];
+            if(from[n]&&from[n].at==="raised"||to[n]&&to[n].at==="raised"){
+              var ash=A.A["sh_"+n],bsh=B.A["sh_"+n],av=[aw[0]-ash[0],aw[1]-ash[1]],bv=[bw[0]-bsh[0],bw[1]-bsh[1]],
+                  angle=Math.atan2(av[1],av[0]),delta=Math.atan2(bv[1],bv[0])-angle;
+              while(delta>Math.PI)delta-=2*Math.PI;while(delta<-Math.PI)delta+=2*Math.PI;
+              var radius=Math.hypot(av[0],av[1])*(1-u)+Math.hypot(bv[0],bv[1])*u;
+              point=[ash[0]+(bsh[0]-ash[0])*u+Math.cos(angle+delta*u)*radius,ash[1]+(bsh[1]-ash[1])*u+Math.sin(angle+delta*u)*radius];
+              // Keep the elbow branch and hand orientation through the lift/lower arc.
+              pose[n].bend=(to[n]&&to[n].at==="raised"?to[n].bend:from[n].bend)||1;
+              if(!pose[n].hand)pose[n].hand=to[n]&&to[n].hand||from[n]&&from[n].hand||"flat";
+            }
+            pose[n]=pose[n]||{};pose[n].h=point.map(function(v){return v/H});pose[n].relaxed=false;pose[n].reach=.999;
+            pose[n].upperProjection=(from[n]&&from[n].upperProjection||1)*(1-u)+(to[n]&&to[n].upperProjection||1)*u;
+          });
+        }
+      }
     }
     if (pose._typing) { pose.L.h = [pose.L.h[0], pose.L.h[1] + Math.sin(t * 38) * 5]; pose.R.h = [pose.R.h[0], pose.R.h[1] + Math.sin(t * 38 + 2) * 5]; }
     delete pose._typing;
     return pose;
   }
 
+  // Gaze keys are normalized eye offsets; partial keys inherit the actor's static gaze.
+  function gazeOf(a,t,pose){
+    var zero={x:0,y:0,cam:0},base=deepMerge(clone(zero),a.gaze||{}),tr=track(a.id,"gaze");
+    function resolved(g){
+      var yaw=pose.head&&pose.head.yaw||0,x=g.cam?-Math.sin(yaw*Math.PI/2)*.85:g.x,y=g.cam?0:g.y;
+      function n(v){return typeof v==="number"&&isFinite(v)?Math.max(-1.4,Math.min(1.4,v)):0}
+      return {x:n(x),y:n(y),cam:0};
+    }
+    function make(key){return resolved(key.value==null?clone(zero):deepMerge(clone(base),key.value))}
+    if(!tr||!tr.keys.length||t<tr.keys[0].t)return resolved(base);
+    var k=keyAt(tr.keys,t),i=tr.keys.indexOf(k),prev=i>0?make(tr.keys[i-1]):resolved(base),target=make(k),blend=tr.blend==null?.2:tr.blend;
+    if(blend<=0||t>=k.t+blend)return target;
+    var u=Math.max(0,(t-k.t)/blend);u=u*u*(3-2*u);
+    return {x:prev.x+(target.x-prev.x)*u,y:prev.y+(target.y-prev.y)*u,cam:target.cam};
+  }
+
   function drawActor(a, t) {
     var rig = rigOf(a), id = a.id;
+    if(a.rig.split("@")[0]==="proto"&&a.world)HF.PROTO.configureWorld(a.world,a.world.world_id);
     if (a.kind === "object") {
       var st = track(id, "state"), k = st ? keyAt(st.keys, t) : { value: a.state || "idle" };
-      var s = { uid: "o_" + id, pose: a.pose, state: k.value, t: t };
-      ["screen_text", "led", "shake", "cable"].forEach(function (p) { if (k[p] != null) s[p] = k[p]; });
-      return rig.draw(s);
+      var pkObj = track(id, "pose"), op = pkObj || a.pose_override ? poseOf(rig, a, pkObj, t) : a.pose;
+      var s = { uid: "o_" + id, pose: op, state: k.value, t: t };
+      ["screen_text", "led", "shake", "cable"].forEach(function (p) { if (k[p] != null) s[p] = k[p]; else if (a[p] != null) s[p] = a[p]; });
+      if (s.cable != null) s.expr = Object.assign({}, exprs(rig, a)[k.value], { cable: s.cable });
+      var objSvg = rig.draw(s), prefix = "obj_" + id + "_";
+      return objSvg.replace(/\bid="([^"]+)"/g, 'id="' + prefix + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + prefix + '$1)');
     }
     var ex = track(id, "expr"), pk = track(id, "pose"), poseName = pk ? keyAt(pk.keys, t).value : a.pose, pose = poseOf(rig, a, pk, t);
-    var E = exprs(rig), expr = E[a.expr || rig.default_expression || "neutral_anxious"] || E[Object.keys(E)[0]];
+    var E = exprs(rig, a), expr = E[a.expr || rig.default_expression || "neutral_anxious"] || E[Object.keys(E)[0]];
     if (ex) {
       var k2 = keyAt(ex.keys, t), i = ex.keys.indexOf(k2), prev = i > 0 ? ex.keys[i - 1] : k2;
       var u = k2 === prev ? 1 : Math.min(1, (t - k2.t) / (ex.blend || 0.25));
@@ -60,19 +109,29 @@
     }
     // Lip-sync owns the jaw: rigs combine eff = 1-(1-expr.mo)(1-mouth_open), so an expression with a base-open mouth (bark mo=1, panic) would pin it open whatever is said.
     if (M[id] && expr.mo) { expr = clone(expr); expr.mo = 0; }
-    return drawFn(rig, a)({ ch: id, uid: "c_" + id, pose: pose, expr: expr, mouth: mouthAt(id, t), gaze: { x: 0, y: 0, cam: 0 }, key: 1, stand: !a.seated && !/^sit/.test(poseName), shake: { x: 0, y: 0, r: 0 }, t: t }, a.char);   // a.char: the character definition for parametric rigs (proto); fixed-character rigs ignore the second argument
+    return drawFn(rig, a)({ ch: id, uid: "c_" + id, pose: pose, expr: expr, mouth: mouthAt(id, t), gaze: gazeOf(a,t,pose), key: 1, stand: !a.seated && !/^sit/.test(poseName), shake: { x: 0, y: 0, r: 0 }, t: t, hand_tint: a.hand_tint!==undefined?a.hand_tint:S.hand_tint, prop: a.prop, tether: a.tether }, a.char);   // a.char: the character definition for parametric rigs (proto); fixed-character rigs ignore the second argument
   }
 
   function captions(t, vb) {
     var cs = (S.captions || []).filter(function (c) { return t >= c.t0 && t < c.t1; })[0];
     if (!cs) return "";
-    var x = vb[0] + vb[2] / 2, y = vb[1] + vb[3] - vb[3] * 0.06, fs = vb[3] * 0.055, o = "";
-    var total = cs.words.reduce(function (a, w) { return a + w.w.length + 1; }, 0) * fs * 0.55, cx = x - total / 2;
-    cs.words.forEach(function (w) {
-      var on = t >= w.t0 && t < w.t1;
-      o += '<text x="' + cx + '" y="' + y + '" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="' + fs + '" fill="' + (on ? "#ffd84a" : "#ffffff") + '" stroke="#000" stroke-width="' + fs * 0.08 + '" paint-order="stroke">' + w.w + "</text>";
-      cx += (w.w.length + 1) * fs * 0.55;
+    var style=S.caption_style||{},x=vb[0]+vb[2]*(style.x==null?.5:style.x),y=vb[1]+vb[3]*(style.y==null?.94:style.y),fs=style.max_width?Math.min(vb[3]*.055,vb[2]*.045):vb[3]*.055,o="";
+    var chars=cs.words.map(function(w){return w.w}).join(" ").length;
+    if(style.max_width)fs=Math.min(fs,vb[2]*style.max_width/(chars*.6));
+    // Optional film treatment: quiet complete phrases, centered as one shaped run.
+    if(style.theme === "paper") {
+      fs=Math.min(vb[2]*.040, vb[2]*(style.max_width||.7)/Math.max(1,chars*.62));
+      var text=cs.words.map(function(w){return esc(w.w)}).join(" ");
+      return '<text data-caption="paper" x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="'+fs+'" fill="#faf4e6" stroke="#1c2c35" stroke-width="'+fs*.055+'" stroke-linejoin="round" paint-order="stroke">'+text+'</text>';
+    }
+    // One SVG text run lets the font shape and space every word consistently.
+    // Separate positioned text nodes overlap on proportional Cyrillic glyphs.
+    o='<text x="'+x+'" y="'+y+'" text-anchor="middle" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="'+fs+'" stroke="#000" stroke-width="'+fs*.08+'" paint-order="stroke">';
+    cs.words.forEach(function(w,i){
+      var on=t>=w.t0&&t<w.t1;
+      o+='<tspan fill="'+(on?"#ffd84a":"#ffffff")+'">'+(i?' ':'')+esc(w.w)+'</tspan>';
     });
+    o+='</text>';
     return o;
   }
 
@@ -83,7 +142,10 @@
   function viewBox(t) {
     var sh = shotAt(t), c = sh.camera, a = c.viewBox;
     if (!c.push_to) return a;
-    var end = (SHOTS[SHOTS.indexOf(sh) + 1] || { t0: S.duration }).t0, u = ease(Math.max(0, Math.min(1, (t - sh.t0) / Math.max(0.001, end - sh.t0))));
+    var end = (SHOTS[SHOTS.indexOf(sh) + 1] || { t0: S.duration }).t0;
+    var dur = c.move_duration == null ? end - sh.t0 : Math.min(c.move_duration, end - sh.t0);
+    var u = Math.max(0, Math.min(1, (t - sh.t0) / Math.max(0.001, dur)));
+    u = c.easing === "linear" ? u : c.easing === "out_cubic" ? 1 - Math.pow(1 - u, 3) : ease(u);
     return a.map(function (v, i) { return v + (c.push_to[i] - v) * u; });
   }
   function esc(x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -92,6 +154,7 @@
   // Flat placeholders carry the real ids (sets and props); a staged <id>.svg from video/assets replaces the placeholder with no code change.
   function drawSet(id, vb) {
     var d = (S.sets || {})[id]; if (!d) return '<rect x="-3000" y="-3000" width="9000" height="9000" fill="' + S.background + '"/>';
+    if (d.sprites) return metricProp(d,t,inst,w,h,at);
     if (d.svg) return d.svg;
     return '<rect x="-3000" y="-3000" width="9000" height="9000" fill="' + d.bg + '"/><rect x="-3000" y="478" width="9000" height="3000" fill="' + (d.floor || d.bg) + '"/>' + label(id, vb[0] + vb[2] * 0.5, vb[1] + vb[3] - vb[3] * 0.02, vb[3] * 0.03);
   }
@@ -214,10 +277,38 @@
     }
     return null;
   }
+  function heldAnchor(own,t) {
+    var sh=shotAt(t),a=actorsOf(sh,sh.cast).filter(function(a){return a.id===own.actor})[0];
+    if(a)a=movingActor(a,t);
+    if(!a)return null;
+    if(a.rig.split("@")[0]!=="proto")throw new Error("metric held props require proto measured anchors: "+a.id);
+    if(a.world)HF.PROTO.configureWorld(a.world,a.world.world_id);
+    var pose=poseOf(rigOf(a),a,track(a.id,"pose"),t),contact=HF.PROTO.measure(a.char||{},pose).hand_contacts[own.hand],point=contact.point;
+    if(own.offset_heads){var off=own.offset_heads,angle=contact.rotation*Math.PI/180,x=off[0]*contact.mirror*contact.unit,y=off[1]*contact.unit;point=[contact.wrist[0]+x*Math.cos(angle)-y*Math.sin(angle),contact.wrist[1]+x*Math.sin(angle)+y*Math.cos(angle)]}
+    var k=a.scale||1,at=a.offset||[0,0];return {x:at[0]+point[0]*k,y:at[1]+point[1]*k,rotation:contact.rotation,unit:contact.unit*k,skin:contact.skin,tint:a.hand_tint!==undefined?a.hand_tint:(a.char||{}).handTint};
+  }
+  function metricProp(d,t,inst,w,h,at) {
+    if(d.visible===false)return "";
+    var state=d.state,svg=d.sprites[state];if(svg==null)throw new Error("prop "+inst+": unsupported state "+state);
+    if(d.registry==="clock"){
+      var clock=d.clock||"12:00",hour=Number(clock.slice(0,2)),minute=Number(clock.slice(3)),ha=(hour%12+minute/60)*Math.PI/6,ma=minute*Math.PI/30;
+      svg=svg.replace('<!--clock-hands-->','<path d="M50,50 L'+(50+Math.sin(ha)*25)+','+(50-Math.cos(ha)*25)+' M50,50 L'+(50+Math.sin(ma)*36)+','+(50-Math.cos(ma)*36)+'" stroke="#3c4551" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="3" fill="#3c4551"/>');
+    }
+    if(d.screen&&(d.registry==="phone"?state!=="idle":state!=="off")&&S.screens&&S.screens[d.screen]){var panel=d.screen_box||[5,6,90,77];svg=svg.replace('<!--screen-->',drawScreen(panel[0],panel[1],panel[2],panel[3],{def:S.screens[d.screen],dt:Math.max(0,(S.scene_t0||0)+t-(d.screen_started_abs||0)),t:t}));}
+    var inner='<svg width="'+w+'" height="'+h+'" viewBox="'+d.sprite_viewBox.join(' ')+'" preserveAspectRatio="none">'+svg+'</svg>';
+    if(d.owner){var anchor=heldAnchor(d.owner,t);if(!anchor)return "";var grip=d.anchors_rel.grip||[.5,.5],rotation=d.rotation==null?anchor.rotation:d.rotation;
+      var fw=Math.min(anchor.unit*.16,w*.65),fh=Math.min(anchor.unit*.055,h*.18),side=d.owner.hand==="R"?1:-1,fx=side>0?(1-grip[0])*w-fw*.7:-grip[0]*w-fw*.3,fingers='';
+      for(var finger=0;finger<3;finger++)fingers+='<rect x="'+fx+'" y="'+((finger-1)*fh*1.3)+'" width="'+fw+'" height="'+fh+'" rx="'+fh/2+'" fill="'+anchor.skin+'"/>';
+      fingers=HF.PROTO.handPaint(fingers,anchor.tint,{skin:anchor.skin});
+      return '<g data-prop="'+esc(inst)+'" data-owner="'+esc(d.owner.actor+':'+d.owner.hand)+'" transform="translate('+anchor.x+','+anchor.y+') rotate('+rotation+')"><g transform="translate('+(-grip[0]*w)+','+(-grip[1]*h)+')">'+inner+'</g><g data-slot="grip-fingers" transform="rotate('+(anchor.rotation-rotation)+')">'+fingers+'</g></g>';
+    }
+    return '<g data-prop="'+esc(inst)+'" data-state="'+esc(state)+'" transform="translate('+at[0]+','+at[1]+')">'+inner+'</g>';
+  }
   function drawProp(p, t) {
     var inst = p.inst || p.id, vis = track(inst, "visible");
     if (vis && keyAt(vis.keys, t).value === false) return "";
-    var d = Object.assign({}, (S.props || {})[p.id] || {}, p), at = d.at || [0, 0], k = d.scale || 1, w = (d.w || 60) * k, h = (d.h || 60) * k, o;
+    var d = Object.assign({}, (S.props || {})[p.id] || {}, p, (shotAt(t).prop_state||{})[inst]||{}), at = d.at || [0, 0], k = d.scale || 1, w = (d.w || 60) * k, h = (d.h || 60) * k, o;
+    if (d.sprites) return metricProp(d,t,inst,w,h,at);
     if (d.svg) return '<g transform="translate(' + at[0] + " " + at[1] + ') scale(' + k + ')">' + d.svg + "</g>";
     var x0 = at[0], y0 = at[1], special = drawKind(d, x0, y0, w, h, t, inst);
     if (special !== null) return special + label(d.id, x0 + w / 2, y0 + h + 14, 11, "#ffffffaa");
@@ -233,9 +324,20 @@
       return a;
     });
   }
+  // Opt-in root travel. Positions are scene pixels; times are scene-relative seconds.
+  function movingActor(a,t) {
+    if(!a.motion)return a;
+    var m=a.motion;
+    if(!Array.isArray(m.from)||!Array.isArray(m.to)||m.from.length!==2||m.to.length!==2||![m.t0,m.t1].concat(m.from,m.to).every(Number.isFinite)||m.t1<=m.t0)
+      throw new Error("actor "+a.id+": motion requires finite from/to pairs and t1 > t0");
+    var u=Math.max(0,Math.min(1,(t-m.t0)/(m.t1-m.t0)));
+    if(m.easing==="smooth")u=ease(u);
+    return Object.assign({},a,{offset:m.from.map(function(v,i){return v+(m.to[i]-v)*u})});
+  }
   function drawCast(cast, t) {
     var out = "";
     cast.sort(function (a, b) { return (a.layer || 0) - (b.layer || 0); }).forEach(function (a) {
+      a=movingActor(a,t);
       var off = a.offset || [0, 0], k = a.scale || 1, body = '<g transform="translate(' + off[0] + " " + off[1] + ")" + (k !== 1 ? " scale(" + k + ")" : "") + '">' + drawActor(a, t) + "</g>";
       // a drawn set's slot clips the rig below a line: the legs it cannot hide behind furniture (no seated pose)
       if (a.filter) body = '<g filter="url(#' + a.filter + ')">' + body + "</g>";
@@ -258,7 +360,7 @@
   function drawInset0(sh, t, vb) {
     var ins = sh.inset; if (!ins) return "";
     var r = ins.rect, x = vb[0] + r[0] * vb[2], y = vb[1] + r[1] * vb[3], w = r[2] * vb[2], h = r[3] * vb[3], iv = ins.camera, id = "inset_" + sh.id, rad = (ins.radius || 0.03) * vb[2];
-    var idef = (S.sets || {})[ins.set] || {}, inner = drawSet(ins.set, iv) + (idef.props || []).filter(function (p) { return !p.front; }).map(function (p) { return drawProp(p, t); }).join("") + drawCast(actorsOf(sh, ins.cast), t) + (idef.front || "") + (idef.props || []).filter(function (p) { return p.front; }).map(function (p) { return drawProp(p, t); }).join("");
+    var idef=(S.sets||{})[ins.set]||{},light=lightAt(ins.light||idef.light,sh,t,iv),inner=lightWrap(drawSet(ins.set,iv),"set",light,"inset_back")+lightGlow(light,"inset")+(idef.props||[]).filter(function(p){return!p.front&&!p.owner}).map(function(p){return litProp(p,t,light,"inset_prop_")}).join('')+litCast(actorsOf(sh,ins.cast),t,light,"inset_cast_")+lightWrap(idef.front||'',"set",light,"inset_front")+(idef.props||[]).filter(function(p){return p.front||p.owner}).map(function(p){return litProp(p,t,light,"inset_front_prop_")}).join('');
     return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rad + '"/></clipPath><g clip-path="url(#' + id + ')"><svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + iv.join(" ") + '" preserveAspectRatio="xMidYMid slice">' + inner + '</svg></g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rad + '" fill="none" stroke="#f3e9d2" stroke-width="' + vb[2] * 0.004 + '"/>' + caller(ins, t, x, y, w, h, id, rad);
   }
   // Phone call card: name bar and a ringing animation over the inset (style "caller"); the avatar is the character's own head, lip-synced while he speaks.
@@ -370,7 +472,16 @@
     }
     return o + "</g></g>";
   }
-  var OVER = { card: cardOv, wall: wallDisplay, resume: resume, voice_card: voiceCard, waveform: waveCard, crt: crtRules, tape: tape, bubble: bubble, glow: glow };
+  // Authored vector effects remain frame-driven: a mirror insert, moving paper panel,
+  // or other bounded set-space element. Content/state is authored data, not a JavaScript animation callback.
+  function svgOv(ov,x,y,w,h,t) {
+    var state=(ov.states||[]).filter(function(k){return k.t0<=t}).pop(), content=state&&state.svg!=null?state.svg:ov.svg||"";
+    var motion=ov.motion||{},from=motion.from||[0,0,1,0],to=motion.to||from;
+    var u=motion.duration?ease(Math.max(0,Math.min(1,(t-ov.t0-(motion.delay||0))/motion.duration))):0;
+    var v=from.map(function(a,i){return a+(to[i]-a)*u}),view=ov.viewBox||[0,0,1280,720];
+    return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="'+view.join(' ')+'" overflow="hidden"><g transform="translate('+v[0]+' '+v[1]+') scale('+v[2]+') rotate('+v[3]+')">'+content+'</g></svg>';
+  }
+  var OVER = { svg: svgOv, card: cardOv, wall: wallDisplay, resume: resume, voice_card: voiceCard, waveform: waveCard, crt: crtRules, tape: tape, bubble: bubble, glow: glow };
   function overlays(sh, t, vb) {
     var o = "";
     (sh.overlays || []).forEach(function (ov) {
@@ -383,21 +494,53 @@
     return o;
   }
 
+  function lightAt(selection,sh,t,vb) {
+    if(!selection)return null;var light=Object.assign({},selection,{viewport:vb});
+    if(selection.source){var source=Object.assign({},selection.source),id=source.prop,state=(sh.prop_state||{})[id]||{},d=(S.props||{})[id];
+      source.active=true;
+      if(id){source.active=source.active_states.indexOf(state.state||(d||{}).state)>=0;
+        if(state.owner){var held=heldAnchor(state.owner,t);if(held){var grip=d.anchors_rel.grip,local=d.anchors_rel[source.anchor||"flame"]||[.5,.5],w=state.w||d.w,h=state.h||d.h,angle=(state.rotation==null?held.rotation:state.rotation)*Math.PI/180,x=(local[0]-grip[0])*w,y=(local[1]-grip[1])*h;source.at=[held.x+x*Math.cos(angle)-y*Math.sin(angle),held.y+x*Math.sin(angle)+y*Math.cos(angle)]}else source.active=false}
+        else source.at=(state.anchors||{})[source.anchor||"flame"]||(state.anchors||{}).center||source.at;
+      }light.source=source;
+    }return light;
+  }
+  function lightWrap(markup,role,light,id,point,emitter) {
+    if(!light||!markup)return markup;var gains=(light.gains[role]||[1,1,1]).slice(),source=light.source;
+    if(source&&source.active&&point){var dx=point[0]-source.at[0],dy=point[1]-source.at[1],weight=.7*Math.exp(-(dx*dx+dy*dy)/(source.radius*source.radius));gains=gains.map(function(v,i){return v+weight*light.hot_gain[i]})}
+    if(emitter)gains=[1,1,1];
+    var name="substrate_light_"+id.replace(/[^a-zA-Z0-9_-]/g,"_"),v=light.viewport,m=[gains[0],0,0,0,0,0,gains[1],0,0,0,0,0,gains[2],0,0,0,0,0,1,0];
+    return '<defs><filter id="'+name+'" filterUnits="userSpaceOnUse" x="'+(v[0]-v[2]*.05)+'" y="'+(v[1]-v[3]*.05)+'" width="'+v[2]*1.1+'" height="'+v[3]*1.1+'" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="'+m.join(' ')+'"/></filter></defs><g filter="url(#'+name+')">'+markup+'</g>';
+  }
+  function lightGlow(light,id) {
+    var src=light&&light.source;if(!src||!src.active)return '';var name="substrate_glow_"+id;
+    return '<defs><radialGradient id="'+name+'"><stop offset="0" stop-color="'+src.color+'" stop-opacity=".24"/><stop offset="1" stop-color="'+src.color+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="'+src.at[0]+'" cy="'+src.at[1]+'" rx="'+src.radius+'" ry="'+src.radius*.8+'" fill="url(#'+name+')"/>';
+  }
+  function litCast(cast,t,light,prefix) {
+    if(!light)return drawCast(cast,t);
+    return cast.sort(function(a,b){return(a.layer||0)-(b.layer||0)}).map(function(a){a=movingActor(a,t);var at=a.offset||[0,0];return lightWrap(drawCast([a],t),"cast",light,prefix+a.id,[at[0],at[1]+.25*(a.scale||1)*64])}).join('');
+  }
+  function litProp(p,t,light,prefix) {
+    var state=(shotAt(t).prop_state||{})[p.inst||p.id]||{},d=Object.assign({},(S.props||{})[p.id]||{},p,state),at=d.at||[0,0],point=[at[0]+(d.w||0)/2,at[1]+(d.h||0)/2];
+    if(d.owner){var held=heldAnchor(d.owner,t);if(held)point=[held.x,held.y]}
+    return lightWrap(drawProp(p,t),d.owner?"cast":"props",light,prefix+(p.inst||p.id),point,d.emissive===true||light&&light.source&&light.source.active&&light.source.prop===(p.inst||p.id));
+  }
+
   function frame(t) {
-    var sh = shotAt(t), vb = viewBox(t), set = sh.set || S.set;
-    if (sh.look === "label") return cardFrame(sh, vb) + transitions(t, vb);
-    var out = drawSet(set, vb);
-    var def = (S.sets || {})[set], props = ((def && def.props) || []).concat(sh.props || []);
-    out += props.filter(function (p) { return !p.front; }).map(function (p) { return drawProp(p, t); }).join("");
-    var cast = actorsOf(sh, sh.cast);
-    out += drawCast(cast.filter(function (a) { return a.deck !== "cast_front"; }), t);
-    out += (def && def.mid) || "";   // a set with two cast layers: the furniture between them (a table in front of the one behind it)
-    out += drawCast(cast.filter(function (a) { return a.deck === "cast_front"; }), t);
-    out += (def && def.front) || "";   // a drawn set: its layers in front of the cast (island, table, foreground)
-    out += props.filter(function (p) { return p.front; }).map(function (p) { return drawProp(p, t); }).join(""); // in front of the cast: a person behind a desk
+    var sh=shotAt(t),vb=viewBox(t),set=sh.set||S.set;
+    if(sh.look==="label")return cardFrame(sh,vb)+transitions(t,vb);
+    var def=(S.sets||{})[set],light=lightAt(sh.light||(def||{}).light,sh,t,vb),out=lightWrap(drawSet(set,vb),"set",light,"main_set_back")+lightGlow(light,"main");
+    var props=((def&&def.props)||[]).concat(sh.props||[]).map(function(p){return Object.assign({},p,(sh.prop_state||{})[p.inst||p.id]||{})});
+    Object.keys(sh.prop_state||{}).forEach(function(id){var state=sh.prop_state[id];if(state.owner&&!props.some(function(p){return(p.inst||p.id)===id})&&S.props&&S.props[id])props.push(Object.assign({id:id},S.props[id],state))});
+    out+=props.filter(function(p){return!p.front&&!p.owner}).map(function(p){return litProp(p,t,light,"main_back_")}).join('');
+    var cast=actorsOf(sh,sh.cast);
+    out+=litCast(cast.filter(function(a){return a.deck!=="cast_front"}),t,light,"main_cast_");
+    out+=lightWrap((def&&def.mid)||'',"set",light,"main_set_mid");
+    out+=litCast(cast.filter(function(a){return a.deck==="cast_front"}),t,light,"main_cast_");
+    out+=lightWrap((def&&def.front)||'',"set",light,"main_set_front");
+    out+=props.filter(function(p){return p.front||p.owner}).map(function(p){return litProp(p,t,light,"main_front_")}).join('');
     if (sh.look === "hatch") out = hatch(out, vb);
     if (sh.look === "memory") out = '<defs><filter id="memF" filterUnits="userSpaceOnUse" x="' + vb[0] + '" y="' + vb[1] + '" width="' + vb[2] + '" height="' + vb[3] + '"><feColorMatrix type="saturate" values="0.65"/></filter></defs><g filter="url(#memF)">' + out + "</g>";
     return out + overlays(sh, t, vb) + drawInset(sh, t, vb) + captions(t, vb) + transitions(t, vb);
   }
-  window.SpikeCore = { frame: frame, viewBox: viewBox, bg: function () { return ""; } };
+  window.SpikeCore = { frame: frame, viewBox: viewBox, bg: function () { return ""; }, movingActor: movingActor };
 })();

@@ -1,0 +1,223 @@
+{
+  "architecture": {
+    "inspection": "Open-ceiling cutaway for simultaneous views",
+    "release": "Crop cutaway edges with authored camera framing",
+    "shadow_policy": "Walls, trim, door and actor cast shadows. Translucent window panes transmit light; they do not cast an opaque rectangle."
+  },
+  "name": "Winter daylight / inhabited apartment",
+  "pocket": {
+    "ambient_color": "f1d8ab",
+    "ambient_energy": 0.5,
+    "background_color": "302c24",
+    "light_color": "ffd49b",
+    "light_energy": 1.0,
+    "light_position_m": [
+      1.6,
+      2.4,
+      -1.2
+    ],
+    "light_range_m": 5,
+    "light_size_m": 0.3
+  },
+  "reveal": {
+    "color": "ffc16c",
+    "energy": 0.22,
+    "position_m": [
+      0.77,
+      1.5,
+      0.6
+    ],
+    "range_m": 4.0,
+    "shadows": true
+  },
+  "schema": "cinematic-look/1",
+  "sky": {
+    "ambient_energy": 0.42,
+    "curve": 0.22,
+    "ground": "67767c",
+    "horizon": "d4dcd9",
+    "sun_angle_max": 2.2,
+    "top": "6e8d9e"
+  },
+  "sun": {
+    "angular_distance_deg": 1.2,
+    "color": "fff0d8",
+    "energy": 0.85,
+    "rotation_deg": [
+      -38,
+      155,
+      0
+    ],
+    "shadow_bias": 0.025,
+    "shadow_distance_m": 24,
+    "shadows": true
+  },
+  "surfaces": {
+    "bindings": {
+      "chair": "aged_timber",
+      "doorway": "painted_timber",
+      "floor": "aged_timber",
+      "food_carton": "paper",
+      "north_wall": "winter_plaster",
+      "pocket_shell": "winter_plaster",
+      "preserving_jar": "ceramic",
+      "radiator": "enamel",
+      "side_table": "painted_timber",
+      "sofa": "cloth",
+      "street_set": "winter_plaster",
+      "table_book": "cloth",
+      "table_mug": "ceramic",
+      "table_phone": "painted_timber",
+      "west_wall": "winter_plaster",
+      "window": "painted_timber",
+      "writing_table": "aged_timber"
+    },
+    "glass": "winter_glass",
+    "library": "../../../asset-library/materials/interior.yaml",
+    "overrides": [
+      {
+        "preset": "winter_plaster",
+        "source_material": "Lime plaster"
+      },
+      {
+        "preset": "aged_brass",
+        "source_metallic_min": 0.4
+      }
+    ],
+    "presets": {
+      "aged_brass": {
+        "fine_strength": 0.006,
+        "micro_strength": 0.008,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.018,
+        "roughness": 0.4,
+        "roughness_variation": 0.12,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "aged_timber": {
+        "fine_strength": 0.012,
+        "micro_strength": 0.025,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.025,
+        "roughness": 0.68,
+        "roughness_variation": 0.13,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "ceramic": {
+        "fine_strength": 0.008,
+        "micro_strength": 0.008,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.012,
+        "roughness": 0.3,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.5,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "cloth": {
+        "fine_strength": 0.025,
+        "micro_strength": 0.07,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.045,
+        "roughness": 0.93,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.14,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 550.0,
+        "weave_strength": 0.022
+      },
+      "enamel": {
+        "fine_strength": 0.025,
+        "micro_strength": 0.012,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.018,
+        "roughness": 0.42,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "painted_timber": {
+        "fine_strength": 0.018,
+        "micro_strength": 0.035,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.035,
+        "roughness": 0.57,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "paper": {
+        "fine_strength": 0.035,
+        "micro_strength": 0.025,
+        "mottle_scale": 5.0,
+        "mottle_strength": 0.045,
+        "roughness": 0.89,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      },
+      "winter_glass": {
+        "fresnel_strength": 0.13,
+        "frost_strength": 0.18,
+        "frost_width": 0.065,
+        "opacity": 0.07,
+        "roughness": 0.16,
+        "shader": "glass",
+        "tint": "b8d1d6"
+      },
+      "winter_plaster": {
+        "fine_strength": 0.04,
+        "micro_strength": 0.085,
+        "mottle_scale": 3.5,
+        "mottle_strength": 0.13,
+        "roughness": 0.94,
+        "roughness_variation": 0.08,
+        "shader": "surface",
+        "sheen": 0.0,
+        "specular": 0.35,
+        "tint": "ffffff",
+        "weave_scale": 600.0,
+        "weave_strength": 0.0
+      }
+    }
+  },
+  "window_bounce": {
+    "attenuation": 0.7,
+    "color": "cadde7",
+    "energy": 0.35,
+    "position_m": [
+      -1.55,
+      1.8,
+      -1.85
+    ],
+    "range_m": 5.0,
+    "shadows": false
+  }
+}

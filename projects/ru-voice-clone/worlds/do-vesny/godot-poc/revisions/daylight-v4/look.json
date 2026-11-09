@@ -1,0 +1,10 @@
+{
+  "schema": "cinematic-look/1",
+  "name": "Winter daylight / inhabited apartment",
+  "sky": {"top": "6e8d9e", "horizon": "d4dcd9", "ground": "67767c", "ambient_energy": 0.42},
+  "sun": {"rotation_deg": [-27, 155, 0], "color": "fff0d8", "energy": 0.85, "angular_distance_deg": 1.2, "shadows": true},
+  "window_bounce": {"position_m": [-1.55, 1.8, -1.85], "color": "cadde7", "energy": 0.35, "range_m": 5.0},
+  "reveal": {"position_m": [1.05, 1.5, -0.6], "color": "ffc16c", "energy": 0.38, "range_m": 4.0},
+  "surfaces": {"shader": "surface.gdshader", "preserve_source_textures": true, "details": ["world-space plaster mottling", "surface roughness variation", "subtle microrelief", "cloth weave"], "glass_shader": "window.gdshader"},
+  "architecture": {"inspection": "Open-ceiling cutaway for simultaneous views", "release": "Crop cutaway edges with authored camera framing", "shadow_policy": "Walls, trim, door and actor cast shadows. Translucent window panes transmit light; they do not cast an opaque rectangle."}
+}

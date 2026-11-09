@@ -1,0 +1,2 @@
+# Production brief
+Working title: До весны. YouTube vertical short, about three minutes, Russian dialogue, domestic survival/cosmic horror. Original fictional Saint Petersburg family; July freeze. The spectator should feel both relief that the child can sleep and unease about who controls the room. Success: a comprehensible emotional story and a reproducible scenario-to-video production through the reusable substrate, not a montage of unrelated generated stills. Publishing and commercial use are outside this local production test.

@@ -1,0 +1,305 @@
+schema: scene-objects/1
+scene: do-vesny-godot-room
+objects:
+- id: floor
+  baseline: film.exterior-floor.v1
+  description: L-shaped apartment timber floor
+  analogy: 'An apartment floor ending at an exterior corner: no floor occupies the
+    street behind the mysterious door'
+  placement:
+    relation: world
+    offset_m:
+    - 0.0
+    - 0.0
+    - 0.375
+  must_have:
+  - timber
+  - planks
+  selection_reason: Four original 4m timber tiles joined and trimmed to 8×6m; UV scale
+    retained, not stretched
+- id: north_wall
+  baseline: film.exterior-window-wall.v1
+  description: Short exterior wall with existing window aperture
+  analogy: A window wall ending at the apartment exterior corner; street continues
+    beyond it
+  placement:
+    relation: world
+    offset_m:
+    - -1.8999998569488525
+    - 0.0
+    - -2.2500000335276127
+  must_have:
+  - plaster
+  - window-aperture
+  selection_reason: Dimensioned room panel from the owned wall mesh; real Boolean
+    window aperture
+- id: west_wall
+  baseline: film.west-wall.v1
+  description: Plain side plaster wall. A full-thickness west wall matched to the
+    room height
+  analogy: A full-thickness west wall matched to the room height
+  placement:
+    relation: world
+    offset_m:
+    - -4.05
+    - 0
+    - 0
+    yaw_deg: 90
+  must_have:
+  - plaster
+  selection_reason: Dimensioned side-wall panel from the owned wall mesh
+- id: window
+  baseline: film.cross-window.v1
+  description: White cross-mullioned apartment window. A white domestic four-pane
+    window with real translucent glass and a projecting sill
+  analogy: A white domestic four-pane window with real translucent glass and a projecting
+    sill
+  must_have:
+  - four-panes
+  - sill
+  placement:
+    parent: north_wall
+    relation: relative
+    offset_m:
+    - 0.3499998569488525
+    - 1.0
+    - 0.12
+  selection_reason: Uniform scale 0.78; glass made translucent for the real wall aperture
+- id: radiator
+  baseline: film.sectional-radiator.v1
+  description: Nine-section enamelled cast-iron radiator. An old cast-iron apartment
+    radiator, paired rounded tubes, manifolds and a visible shut-off valve
+  analogy: An old cast-iron apartment radiator, paired rounded tubes, manifolds and
+    a visible shut-off valve
+  placement:
+    parent: north_wall
+    relation: against
+    offset_m:
+    - 0.3499998569488525
+    - 0.2
+    - 0.35
+  must_have:
+  - nine-sections
+  - valve
+  selection_reason: Nine paired rounded cast-iron sections, two manifolds and an accessible
+    valve; original authored baseline, not a NAS asset
+- id: writing_table
+  baseline: film.wood-table.v1
+  description: Solid four-legged timber writing table. The selected plain rectangular
+    wooden kitchen table, repurposed as a writing table
+  analogy: The selected plain rectangular wooden kitchen table, repurposed as a writing
+    table
+  must_have:
+  - four-legs
+  - rectangular-top
+  selection_reason: Inspected rendered source preview against the scene brief
+  placement:
+    relation: world
+    offset_m:
+    - -2.78
+    - 0
+    - -0.75
+  variant:
+    scale: 0.85
+- id: table_phone
+  baseline: film.smartphone.v1
+  description: Dark slab smartphone with camera cluster. A contemporary black smartphone
+    with a thick protective case, lying flat on the tabletop
+  analogy: A contemporary black smartphone with a thick protective case, lying flat
+    on the tabletop
+  must_have:
+  - smartphone
+  - camera-cluster
+  placement:
+    parent: writing_table
+    relation: 'on'
+    surface: top
+    slot: rear_right
+    edge_margin_m: 0.06
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 0.5
+- id: table_mug
+  baseline: film.ceramic-mug.v1
+  description: Plain grey handled ceramic mug. An unmarked large ceramic mug with
+    a round opening and a proper handle
+  analogy: An unmarked large ceramic mug with a round opening and a proper handle
+  placement:
+    parent: writing_table
+    relation: 'on'
+    slot: front_left
+    edge_margin_m: 0.06
+  must_have:
+  - handle
+  - open-rim
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 0.8
+- id: table_book
+  baseline: film.clothbound-book.v1
+  description: Closed brown clothbound hardback. A single closed hardback with visible
+    page block and dark brown cover
+  analogy: A single closed hardback with visible page block and dark brown cover
+  placement:
+    parent: writing_table
+    relation: 'on'
+    slot: front_right
+    edge_margin_m: 0.04
+  must_have:
+  - closed
+  - page-block
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 0.6
+- id: chair
+  baseline: film.timber-chair.v1
+  description: Timber ladder-back kitchen chair. A straight four-legged wooden chair
+    with slatted back and seat, not a stool or swivel chair
+  analogy: A straight four-legged wooden chair with slatted back and seat, not a stool
+    or swivel chair
+  must_have:
+  - four-legs
+  - backrest
+  placement:
+    parent: writing_table
+    relation: relative
+    offset_m:
+    - -0.18
+    - 0
+    - 0.87
+    yaw_deg: 180
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 0.85
+- id: doorway
+  baseline: film.room-doorway.v1
+  description: Полноразмерная дверь проявляется в глухой внешней стене, за которой
+    сразу заснеженная улица.
+  analogy: 'Невозможный проём во внешней стене квартиры: отдельное тёплое пространство
+    вместо улицы.'
+  must_have:
+  - right-hinge
+  - left-handle
+  - full-height-door
+  - real-aperture
+  - room-return-wall
+  placement:
+    relation: world
+    offset_m:
+    - 2.0287500955164433
+    - 0.0
+    - -0.9237499684095383
+  selection_reason: Existing framed doorway reused on the exterior corner; destination
+    is a separate World3D, not a room occupying the street.
+- id: preserving_jar
+  baseline: film.lidded-jar.v1
+  description: Small preserving jar with timber lid. A small pale cylindrical storage
+    jar with a separate flat wooden lid
+  analogy: A small pale cylindrical storage jar with a separate flat wooden lid
+  placement:
+    parent: side_table
+    relation: 'on'
+    surface: top
+    slot: center
+    offset_m:
+    - -0.12
+    - 0
+    - 0
+    space: impossible_room
+  must_have:
+  - cylindrical
+  - lid
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 1.1
+- id: food_carton
+  baseline: film.dairy-carton.v1
+  description: Blue-and-white capped dairy carton. An unbranded gable-top dairy carton
+    with a screw cap; a concrete household food package
+  analogy: An unbranded gable-top dairy carton with a screw cap; a concrete household
+    food package
+  placement:
+    parent: side_table
+    relation: 'on'
+    surface: top
+    slot: center
+    offset_m:
+    - 0.12
+    - 0
+    - 0
+    space: impossible_room
+  must_have:
+  - paper
+  - carton
+  - cap
+  selection_reason: Inspected rendered source preview against the scene brief
+  variant:
+    scale: 1.5
+- id: sofa
+  baseline: film.upholstered-sofa.v1
+  description: Brown upholstered sofa. A low brown sofa with shaped arms and individual
+    upholstered cushions
+  analogy: A low brown sofa with shaped arms and individual upholstered cushions
+  placement:
+    relation: world
+    space: impossible_room
+    offset_m:
+    - 2.7
+    - 0
+    - -1.2
+  selection_reason: Inspected rendered source preview against the scene brief
+  must_have:
+  - upholstered
+- id: side_table
+  baseline: film.round-side-table.v1
+  description: Round pale-grey table on splayed painted legs. A small round-to-oval
+    pale-grey tabletop on light painted splayed legs
+  analogy: A small round-to-oval pale-grey tabletop on light painted splayed legs
+  placement:
+    parent: sofa
+    relation: relative
+    offset_m:
+    - -1.65
+    - 0
+    - -0.55
+    space: impossible_room
+  must_have:
+  - round-top
+  selection_reason: Inspected rendered source preview against the scene brief
+- id: pocket_shell
+  baseline: film.pocket-shell.v1
+  description: Warm room shell in a separate render space
+  analogy: A floor, three plaster walls and ceiling; this geometry exists only in
+    the portal destination World3D
+  must_have:
+  - timber
+  - plaster
+  - separate-space
+  placement:
+    relation: world
+    space: impossible_room
+    offset_m:
+    - 2.0999999046325684
+    - 0.0
+    - -1.0149999856948853
+  selection_reason: Authored to make exterior street and isolated impossible space
+    inspectable.
+- id: street_set
+  baseline: film.winter-street.v1
+  description: Snowy pavement and opposite apartment facades
+  analogy: Snow-covered ground directly behind the exterior wall, a kerb/asphalt lane
+    and repeated windows on the opposite street
+  must_have:
+  - snow
+  - pavement
+  - road
+  - opposite-facades
+  placement:
+    relation: world
+    space: outside
+    offset_m:
+    - -2.0999999046325684
+    - -0.4399999976158142
+    - -7.625
+  selection_reason: Authored to make exterior street and isolated impossible space
+    inspectable.

@@ -1,0 +1,14 @@
+{
+  "v4-a-cupboard": {
+    "cues": 36,
+    "spoken_words": 184,
+    "narrator_cues": 3,
+    "duration_status": "Three-minute target, not yet performed or timed in an animatic."
+  },
+  "v4-b-landing": {
+    "cues": 38,
+    "spoken_words": 185,
+    "narrator_cues": 3,
+    "duration_status": "Three-minute target, not yet performed or timed in an animatic."
+  }
+}

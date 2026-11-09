@@ -1,0 +1,96 @@
+schema: cinematic-look/1
+name: Winter daylight / inhabited apartment
+sky:
+  top: 6e8d9e
+  horizon: d4dcd9
+  ground: 67767c
+  ambient_energy: 0.42
+  curve: 0.22
+  sun_angle_max: 2.2
+sun:
+  rotation_deg:
+  - -38
+  - 155
+  - 0
+  color: fff0d8
+  energy: 0.85
+  angular_distance_deg: 1.2
+  shadows: true
+  shadow_distance_m: 24
+  shadow_bias: 0.025
+window_bounce:
+  position_m:
+  - -1.55
+  - 1.8
+  - -1.85
+  color: cadde7
+  energy: 0.35
+  range_m: 5.0
+  attenuation: 0.7
+  shadows: false
+reveal:
+  position_m:
+  - 0.77
+  - 1.5
+  - 0.6
+  color: ffc16c
+  energy: 0.22
+  range_m: 4.0
+  shadows: true
+surfaces:
+  library: ../../../asset-library/materials/interior.yaml
+  glass: winter_glass
+  bindings:
+    floor: aged_timber
+    north_wall: winter_plaster
+    west_wall: winter_plaster
+    window: painted_timber
+    radiator: enamel
+    writing_table: aged_timber
+    table_phone: painted_timber
+    table_mug: ceramic
+    table_book: cloth
+    chair: aged_timber
+    doorway: painted_timber
+    preserving_jar: ceramic
+    food_carton: paper
+    sofa: cloth
+    side_table: painted_timber
+    pocket_shell: winter_plaster
+    street_set: winter_plaster
+  overrides:
+  - source_material: Lime plaster
+    preset: winter_plaster
+  - source_metallic_min: 0.4
+    preset: aged_brass
+architecture:
+  inspection: Open-ceiling cutaway for simultaneous views
+  release: Crop cutaway edges with authored camera framing
+  shadow_policy: Walls, trim, door and actor cast shadows. Translucent window panes
+    transmit light; they do not cast an opaque rectangle.
+quality:
+  renderer: forward_plus
+  msaa_samples: 4
+  temporal_aa: false
+  release_scale: 1.5
+  review_scale: 1.0
+  shadow_atlas_size: 4096
+  ssao_enabled: true
+  ssao_radius_m: 0.28
+  ssao_intensity: 1.1
+  ssil_enabled: true
+  ssil_intensity: 0.25
+  glow_enabled: true
+  glow_intensity: 0.12
+pocket:
+  ambient_color: f1d8ab
+  ambient_energy: 0.5
+  background_color: 302c24
+  light_color: ffd49b
+  light_energy: 1.0
+  light_position_m:
+  - 1.6
+  - 2.4
+  - -1.2
+  light_range_m: 5
+  light_size_m: 0.3

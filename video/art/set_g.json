@@ -1,0 +1,67 @@
+{
+  "schema": "set-shell/1",
+  "id": "corridor",
+  "m_px": 200,
+  "size": [
+    1280,
+    720
+  ],
+  "floor": 620,
+  "ceiling_m": 2.7,
+  "palette": {
+    "wall": "#d6d2c5",
+    "ceiling": "#e7e0d1",
+    "floor": "#a6a79a",
+    "skirting": "#777d72"
+  },
+  "slots": {
+    "left": {
+      "x_m": 2.1,
+      "depth_layer": "cast"
+    },
+    "right": {
+      "x_m": 3.1,
+      "depth_layer": "cast"
+    },
+    "near": {
+      "x_m": 2.5,
+      "depth_layer": "fg"
+    }
+  },
+  "objects": [
+    {
+      "id": "door",
+      "registry": "door",
+      "place_m": {
+        "x": 5.5
+      },
+      "from": "invented"
+    },
+    {
+      "id": "window",
+      "registry": "window",
+      "place_m": {
+        "x": 0.7
+      },
+      "from": "invented"
+    },
+    {
+      "id": "console",
+      "registry": "table",
+      "place_m": {
+        "x": 3.8
+      },
+      "layer": "front",
+      "from": "invented"
+    },
+    {
+      "id": "candle",
+      "registry": "candle",
+      "place_m": {
+        "x": 3.6,
+        "on": "console"
+      },
+      "from": "invented"
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "schema": "shots/2",
+  "known_actors": [
+    "anton",
+    "lena",
+    "nika"
+  ],
+  "world": {
+    "world_id": "do-vesny",
+    "default_style": "serious",
+    "worlds": {
+      "do-vesny": {
+        "default_style": "serious"
+      }
+    }
+  },
+  "scene": "s01",
+  "title": "Квартира, июль",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "duration": 1,
+  "scene_t0": 0.0,
+  "camera": {
+    "viewBox": [
+      -470,
+      -380,
+      1564,
+      880
+    ]
+  },
+  "background": "#26344f",
+  "actors": [
+    {
+      "id": "nika",
+      "rig": "proto@0.1.0",
+      "char": {
+        "look": "paper",
+        "body": "child",
+        "style": "serious",
+        "build": "slim",
+        "hairStyle": "ponytail",
+        "hair": "#69503b",
+        "skin": "#e5bd9e",
+        "top": "#789e92",
+        "pants": "#48516a",
+        "shoe": "#b2b5b0",
+        "eyes": "pupils",
+        "nose": "button",
+        "hands": "fingers",
+        "outfit": "tee"
+      },
+      "pose": "stand",
+      "world": {
+        "world_id": "do-vesny",
+        "default_style": "serious",
+        "worlds": {
+          "do-vesny": {
+            "default_style": "serious"
+          }
+        }
+      }
+    },
+    {
+      "id": "anton",
+      "rig": "proto@0.1.0",
+      "char": {
+        "look": "paper",
+        "body": "adult_m",
+        "style": "serious",
+        "build": "average",
+        "hairStyle": "short",
+        "hair": "#423a34",
+        "skin": "#d7b293",
+        "top": "#62777b",
+        "pants": "#35404b",
+        "shoe": "#48413b",
+        "face": "square",
+        "eyes": "pupils",
+        "nose": "long",
+        "brows": "wedge",
+        "hands": "fingers",
+        "outfit": "tee"
+      },
+      "pose": "stand",
+      "world": {
+        "world_id": "do-vesny",
+        "default_style": "serious",
+        "worlds": {
+          "do-vesny": {
+            "default_style": "serious"
+          }
+        }
+      }
+    }
+  ],
+  "tracks": [],
+  "caption_style": {
+    "y": 0.6849999999999999,
+    "x": 0.425,
+    "max_width": 0.79
+  },
+  "captions": [],
+  "set": "flat",
+  "shots": [
+    {
+      "id": "1.1",
+      "lead": 0,
+      "set": "flat",
+      "frame": "medium_close",
+      "beats": [
+        1
+      ],
+      "camera": {
+        "viewBox": [
+          492,
+          310,
+          126,
+          224
+        ]
+      },
+      "cast": [
+        {
+          "id": "nika",
+          "offset": [
+            530,
+            447
+          ],
+          "pose": "stand",
+          "scale": 0.78125,
+          "pose_override": {
+            "R": {
+              "h": [
+                1.3,
+                -0.5
+              ],
+              "abs": 180,
+              "hand": "flat"
+            }
+          },
+          "gaze": {
+            "x": 0.8026676046267013,
+            "y": -0.5964266228823405
+          },
+          "expr": "worried"
+        }
+      ],
+      "prop_changes": {},
+      "prop_state": {
+        "table": {
+          "state": "clear",
+          "owner": null,
+          "w": 240.0,
+          "h": 150.0,
+          "anchors": {
+            "support": [
+              940.0,
+              620.0
+            ],
+            "top": [
+              940.0,
+              470.0
+            ],
+            "center": [
+              940.0,
+              545.0
+            ],
+            "floor": [
+              940.0,
+              620.0
+            ]
+          }
+        },
+        "cup": {
+          "state": "full",
+          "owner": null,
+          "w": 24.0,
+          "h": 20.0,
+          "anchors": {
+            "support": [
+              900.0,
+              470.0
+            ],
+            "top": [
+              900.0,
+              450.0
+            ],
+            "center": [
+              900.0,
+              460.0
+            ],
+            "grip": [
+              900.0,
+              460.0
+            ]
+          }
+        },
+        "phone": {
+          "state": "lit",
+          "screen": "weather",
+          "owner": null,
+          "screen_started_abs": 0,
+          "w": 14.000000000000002,
+          "h": 30.0,
+          "anchors": {
+            "support": [
+              980.0,
+              470.0
+            ],
+            "top": [
+              980.0,
+              440.0
+            ],
+            "center": [
+              980.0,
+              455.0
+            ],
+            "grip": [
+              980.0,
+              455.0
+            ],
+            "screen": [
+              980.0,
+              452.6
+            ]
+          }
+        },
+        "door": {
+          "state": "shut",
+          "owner": null,
+          "w": 180.0,
+          "h": 400.0,
+          "anchors": {
+            "support": [
+              400.0,
+              620.0
+            ],
+            "top": [
+              400.0,
+              220.0
+            ],
+            "center": [
+              400.0,
+              420.0
+            ],
+            "floor": [
+              400.0,
+              620.0
+            ],
+            "hinge": [
+              317.2,
+              420.0
+            ],
+            "handle": [
+              463.0,
+              428.0
+            ]
+          }
+        },
+        "bed": {
+          "state": "made",
+          "owner": null,
+          "w": 400.0,
+          "h": 110.00000000000001,
+          "anchors": {
+            "support": [
+              440.0,
+              620.0
+            ],
+            "top": [
+              440.0,
+              510.0
+            ],
+            "center": [
+              440.0,
+              565.0
+            ],
+            "floor": [
+              440.0,
+              620.0
+            ]
+          }
+        }
+      },
+      "m_px": 200,
+      "prop_boxes": {
+        "table": [
+          820.0,
+          470.0,
+          240.0,
+          150.0
+        ],
+        "cup": [
+          888.0,
+          450.0,
+          24.0,
+          20.0
+        ],
+        "phone": [
+          973.0,
+          440.0,
+          14.000000000000002,
+          30.0
+        ]
+      },
+      "t0": 0,
+      "overlays": [
+        {
+          "kind": "svg",
+          "t0": 0,
+          "t1": 1,
+          "rect": [
+            0.08,
+            0.13,
+            0.74,
+            0.19
+          ],
+          "viewBox": [
+            0,
+            0,
+            760,
+            360
+          ],
+          "fade": false,
+          "svg": "<text x=\"0\" y=\"125\" font-family=\"Arial\" font-size=\"120\" font-weight=\"700\" fill=\"#f2eee4\" stroke=\"#263f4c\" stroke-width=\"6\" paint-order=\"stroke\">ДО</text><text x=\"0\" y=\"280\" font-family=\"Arial\" font-size=\"120\" font-weight=\"700\" fill=\"#f2eee4\" stroke=\"#263f4c\" stroke-width=\"6\" paint-order=\"stroke\">ВЕСНЫ</text>"
+        }
+      ],
+      "light": {
+        "state": "night",
+        "gains": {
+          "set": [
+            0.18,
+            0.25,
+            0.34
+          ],
+          "cast": [
+            0.74,
+            0.78,
+            0.83
+          ],
+          "props": [
+            0.2,
+            0.28,
+            0.38
+          ]
+        }
+      }
+    }
+  ],
+  "sets": {
+    "flat": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\" width=\"1280\" height=\"720\" viewBox=\"0 0 1280 720\"><rect x=\"-5000\" y=\"-5000\" width=\"10000\" height=\"10000\" fill=\"#9fa6a0\"/><rect x=\"-5000\" y=\"620\" width=\"10000\" height=\"5000\" fill=\"#777c71\"/><path d=\"M-5000,620 H5000\" stroke=\"#505e66\" stroke-width=\"7\"/><rect x=\"570\" y=\"140\" width=\"280\" height=\"310\" fill=\"#525e64\"/><rect x=\"582\" y=\"152\" width=\"256\" height=\"286\" fill=\"#aabac1\"/><path d=\"M582,290 V245 H620 V226 L648,210 L676,226 V246 H710 V264 H755 V240 L785,218 L813,240 V280 H838 V438 H582Z\" fill=\"#6d7f8b\"/><path d=\"M582,380 Q680,320 742,370 Q785,326 838,350 V438 H582Z\" fill=\"#d9e3e3\"/><rect x=\"606\" y=\"277\" width=\"13\" height=\"24\" fill=\"#485e6b\"/><rect x=\"654\" y=\"277\" width=\"13\" height=\"24\" fill=\"#485e6b\"/><rect x=\"706\" y=\"277\" width=\"13\" height=\"24\" fill=\"#485e6b\"/><rect x=\"764\" y=\"277\" width=\"13\" height=\"24\" fill=\"#485e6b\"/><rect x=\"807\" y=\"277\" width=\"13\" height=\"24\" fill=\"#485e6b\"/><path d=\"M582,152 H838 V438 H582Z M710,152 V438 M582,305 H838\" fill=\"none\" stroke=\"#e5e3d8\" stroke-width=\"12\"/><path d=\"M582,438 V386 L606,410 L614,362 L640,395 L654,354 L674,402 L691,383 L710,423 L733,387 L757,405 L784,367 L805,405 L838,375 V438Z\" fill=\"#dce8e7\"/><path d=\"M556,450 H862 V464 H556Z\" fill=\"#b7bcb5\"/><path d=\"M548,510 H815 M548,554 H815\" stroke=\"#8f9792\" stroke-width=\"10\"/><rect x=\"562\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"590\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"618\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"646\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"674\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"702\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"730\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"758\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><rect x=\"786\" y=\"484\" width=\"22\" height=\"93\" rx=\"8\" fill=\"#c3c4b8\"/><path d=\"M460,295 L514,292 L518,369 L465,372Z\" fill=\"#c2c2ae\"/><text x=\"490\" y=\"316\" text-anchor=\"middle\" fill=\"#7a8178\" font-size=\"11\" font-family=\"Arial\">ИЮЛЬ</text><text x=\"491\" y=\"350\" text-anchor=\"middle\" fill=\"#7a8178\" font-size=\"27\" font-family=\"Arial\">17</text></svg>",
+      "props": [
+        {
+          "fill": "#7a5a3a",
+          "id": "table",
+          "registry": "table",
+          "metric": true,
+          "size_m": [
+            1.2,
+            0.75
+          ],
+          "m_px": 200.0,
+          "depth_layer": "cast",
+          "anchors_rel": {
+            "support": [
+              0.5,
+              1
+            ],
+            "top": [
+              0.5,
+              0
+            ],
+            "center": [
+              0.5,
+              0.5
+            ],
+            "floor": [
+              0.5,
+              1
+            ]
+          },
+          "mount_m": 0,
+          "state": "clear",
+          "states": [
+            "clear",
+            "set"
+          ],
+          "sprites": {
+            "clear": "<rect x=\"5\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"87\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"9\" rx=\"2\" fill=\"#9a754c\"/><rect x=\"0\" y=\"1\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#b89a71\"/><rect x=\"10\" y=\"72\" width=\"80\" height=\"5\" rx=\"0\" fill=\"#6e5139\"/>",
+            "set": "<rect x=\"5\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"87\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"9\" rx=\"2\" fill=\"#9a754c\"/><rect x=\"0\" y=\"1\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#b89a71\"/><rect x=\"10\" y=\"72\" width=\"80\" height=\"5\" rx=\"0\" fill=\"#6e5139\"/><ellipse cx=\"50\" cy=\"4\" rx=\"9\" ry=\"2\" fill=\"#ede7d9\" />"
+          },
+          "sprite_viewBox": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "anchor": "floor",
+          "w": 240.0,
+          "h": 150.0,
+          "at": [
+            820.0,
+            470.0
+          ],
+          "anchors": {
+            "support": [
+              940.0,
+              620.0
+            ],
+            "top": [
+              940.0,
+              470.0
+            ],
+            "center": [
+              940.0,
+              545.0
+            ],
+            "floor": [
+              940.0,
+              620.0
+            ]
+          }
+        },
+        {
+          "id": "cup",
+          "registry": "mug",
+          "metric": true,
+          "size_m": [
+            0.12,
+            0.1
+          ],
+          "m_px": 200.0,
+          "depth_layer": "cast",
+          "anchors_rel": {
+            "support": [
+              0.5,
+              1
+            ],
+            "top": [
+              0.5,
+              0
+            ],
+            "center": [
+              0.5,
+              0.5
+            ],
+            "grip": [
+              0.5,
+              0.5
+            ]
+          },
+          "mount_m": 0,
+          "state": "full",
+          "states": [
+            "full",
+            "empty"
+          ],
+          "sprites": {
+            "full": "<ellipse cx=\"76\" cy=\"52\" rx=\"17\" ry=\"27\" fill=\"none\" stroke=\"#6e5139\" stroke-width=\"10\"/><rect x=\"9\" y=\"22\" width=\"65\" height=\"65\" rx=\"8\" fill=\"#c78c5c\"/><ellipse cx=\"41.5\" cy=\"86\" rx=\"32.5\" ry=\"12\" fill=\"#c78c5c\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"32.5\" ry=\"12\" fill=\"#e3bd90\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"25\" ry=\"7\" fill=\"#5d3f2c\" /><rect x=\"17\" y=\"35\" width=\"7\" height=\"40\" rx=\"3\" fill=\"#e3bd90\"/>",
+            "empty": "<ellipse cx=\"76\" cy=\"52\" rx=\"17\" ry=\"27\" fill=\"none\" stroke=\"#6e5139\" stroke-width=\"10\"/><rect x=\"9\" y=\"22\" width=\"65\" height=\"65\" rx=\"8\" fill=\"#c78c5c\"/><ellipse cx=\"41.5\" cy=\"86\" rx=\"32.5\" ry=\"12\" fill=\"#c78c5c\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"32.5\" ry=\"12\" fill=\"#e3bd90\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"25\" ry=\"7\" fill=\"#b48a63\" /><rect x=\"17\" y=\"35\" width=\"7\" height=\"40\" rx=\"3\" fill=\"#e3bd90\"/>"
+          },
+          "sprite_viewBox": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "anchor": "table",
+          "w": 24.0,
+          "h": 20.0,
+          "at": [
+            888.0,
+            450.0
+          ],
+          "anchors": {
+            "support": [
+              900.0,
+              470.0
+            ],
+            "top": [
+              900.0,
+              450.0
+            ],
+            "center": [
+              900.0,
+              460.0
+            ],
+            "grip": [
+              900.0,
+              460.0
+            ]
+          }
+        },
+        {
+          "fill": "#3a3d48",
+          "id": "phone",
+          "registry": "phone",
+          "state": "lit",
+          "screen": "weather",
+          "metric": true,
+          "size_m": [
+            0.07,
+            0.15
+          ],
+          "m_px": 200.0,
+          "depth_layer": "cast",
+          "anchors_rel": {
+            "support": [
+              0.5,
+              1
+            ],
+            "top": [
+              0.5,
+              0
+            ],
+            "center": [
+              0.5,
+              0.5
+            ],
+            "grip": [
+              0.5,
+              0.5
+            ],
+            "screen": [
+              0.5,
+              0.42
+            ]
+          },
+          "mount_m": 0,
+          "states": [
+            "idle",
+            "lit",
+            "lifted"
+          ],
+          "sprites": {
+            "idle": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#253e46\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><!--screen-->",
+            "lit": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#8eb6be\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><path d=\"M25,23 L70,23\" fill=\"none\" stroke=\"#ede7d9\" stroke-width=\"3\" stroke-linecap=\"round\"/><!--screen-->",
+            "lifted": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#8eb6be\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><!--screen-->"
+          },
+          "sprite_viewBox": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "anchor": "table",
+          "screen_box": [
+            13,
+            9,
+            74,
+            73
+          ],
+          "w": 14.0,
+          "h": 30.0,
+          "at": [
+            973.0,
+            440.0
+          ],
+          "anchors": {
+            "support": [
+              980.0000000000001,
+              470.0
+            ],
+            "top": [
+              980.0000000000001,
+              440.0
+            ],
+            "center": [
+              980.0000000000001,
+              455.0
+            ],
+            "grip": [
+              980.0000000000001,
+              455.0
+            ],
+            "screen": [
+              980.0000000000001,
+              452.6
+            ]
+          }
+        }
+      ],
+      "light": {
+        "gains": {
+          "set": [
+            1,
+            1,
+            1
+          ],
+          "cast": [
+            1,
+            1,
+            1
+          ],
+          "props": [
+            1,
+            1,
+            1
+          ]
+        },
+        "state": "day",
+        "palette": "neutral"
+      }
+    }
+  },
+  "props": {
+    "clock": {
+      "w": 120,
+      "h": 120,
+      "shape": "circle",
+      "fill": "#efe9d6"
+    },
+    "dashboard": {
+      "w": 360,
+      "h": 200,
+      "fill": "#0f1218",
+      "screen": true
+    },
+    "phone": {
+      "id": "phone",
+      "registry": "phone",
+      "state": "lit",
+      "screen": "weather",
+      "metric": true,
+      "size_m": [
+        0.07,
+        0.15
+      ],
+      "m_px": 200.0,
+      "depth_layer": "cast",
+      "anchors_rel": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ],
+        "screen": [
+          0.5,
+          0.42
+        ]
+      },
+      "mount_m": 0,
+      "states": [
+        "idle",
+        "lit",
+        "lifted"
+      ],
+      "sprites": {
+        "idle": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#253e46\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><!--screen-->",
+        "lit": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#8eb6be\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><path d=\"M25,23 L70,23\" fill=\"none\" stroke=\"#ede7d9\" stroke-width=\"3\" stroke-linecap=\"round\"/><!--screen-->",
+        "lifted": "<rect x=\"6\" y=\"0\" width=\"88\" height=\"100\" rx=\"10\" fill=\"#3c4551\"/><rect x=\"13\" y=\"9\" width=\"74\" height=\"73\" rx=\"4\" fill=\"#8eb6be\"/><ellipse cx=\"50\" cy=\"91\" rx=\"4\" ry=\"3\" fill=\"#ede7d9\" /><!--screen-->"
+      },
+      "sprite_viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": "table",
+      "screen_box": [
+        13,
+        9,
+        74,
+        73
+      ],
+      "w": 14.0,
+      "h": 30.0,
+      "at": [
+        973.0,
+        440.0
+      ],
+      "cx": 980.0000000000001,
+      "top": 440.0,
+      "bottom": 470.0,
+      "anchors": {
+        "support": [
+          980.0000000000001,
+          470.0
+        ],
+        "top": [
+          980.0000000000001,
+          440.0
+        ],
+        "center": [
+          980.0000000000001,
+          455.0
+        ],
+        "grip": [
+          980.0000000000001,
+          455.0
+        ],
+        "screen": [
+          980.0000000000001,
+          452.6
+        ]
+      }
+    },
+    "monitor": {
+      "w": 220,
+      "h": 150,
+      "fill": "#cfc6a8",
+      "screen": true
+    },
+    "desk": {
+      "w": 460,
+      "h": 178,
+      "fill": "#6b5238"
+    },
+    "shelf": {
+      "w": 300,
+      "h": 14,
+      "fill": "#5a4630"
+    },
+    "chair": {
+      "fill": "#2f3644"
+    },
+    "keyboard": {
+      "fill": "#232630"
+    },
+    "window_dusk": {
+      "fill": "#e08a3c"
+    },
+    "window_night": {
+      "fill": "#101a30"
+    },
+    "sill": {
+      "fill": "#5a4630"
+    },
+    "lamp": {
+      "fill": "#e8c070"
+    },
+    "armchair": {
+      "fill": "#6a4a3a"
+    },
+    "coatrack": {
+      "fill": "#4a4036"
+    },
+    "colleague": {
+      "fill": "#7a7f8c"
+    },
+    "handset": {
+      "fill": "#24262e"
+    },
+    "sign": {
+      "fill": "#f2efe3",
+      "ink": "#222222"
+    },
+    "whiteboard": {
+      "fill": "#f4f6f8"
+    },
+    "table": {
+      "id": "table",
+      "registry": "table",
+      "metric": true,
+      "size_m": [
+        1.2,
+        0.75
+      ],
+      "m_px": 200.0,
+      "depth_layer": "cast",
+      "anchors_rel": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "mount_m": 0,
+      "state": "clear",
+      "states": [
+        "clear",
+        "set"
+      ],
+      "sprites": {
+        "clear": "<rect x=\"5\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"87\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"9\" rx=\"2\" fill=\"#9a754c\"/><rect x=\"0\" y=\"1\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#b89a71\"/><rect x=\"10\" y=\"72\" width=\"80\" height=\"5\" rx=\"0\" fill=\"#6e5139\"/>",
+        "set": "<rect x=\"5\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"87\" y=\"7\" width=\"8\" height=\"93\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"9\" rx=\"2\" fill=\"#9a754c\"/><rect x=\"0\" y=\"1\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#b89a71\"/><rect x=\"10\" y=\"72\" width=\"80\" height=\"5\" rx=\"0\" fill=\"#6e5139\"/><ellipse cx=\"50\" cy=\"4\" rx=\"9\" ry=\"2\" fill=\"#ede7d9\" />"
+      },
+      "sprite_viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": "floor",
+      "w": 240.0,
+      "h": 150.0,
+      "at": [
+        820.0,
+        470.0
+      ],
+      "cx": 940.0,
+      "top": 470.0,
+      "bottom": 620.0,
+      "anchors": {
+        "support": [
+          940.0,
+          620.0
+        ],
+        "top": [
+          940.0,
+          470.0
+        ],
+        "center": [
+          940.0,
+          545.0
+        ],
+        "floor": [
+          940.0,
+          620.0
+        ]
+      }
+    },
+    "stove": {
+      "fill": "#bfc3c8"
+    },
+    "kettle": {
+      "fill": "#8a96a6"
+    },
+    "plate": {
+      "fill": "#efeade"
+    },
+    "zinaida": {
+      "fill": "#d8cfae",
+      "screen": true
+    },
+    "wallscreen": {
+      "fill": "#14181f",
+      "screen": true
+    },
+    "window_day": {
+      "fill": "#9fd0f0"
+    },
+    "cup": {
+      "id": "cup",
+      "registry": "mug",
+      "metric": true,
+      "size_m": [
+        0.12,
+        0.1
+      ],
+      "m_px": 200.0,
+      "depth_layer": "cast",
+      "anchors_rel": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "grip": [
+          0.5,
+          0.5
+        ]
+      },
+      "mount_m": 0,
+      "state": "full",
+      "states": [
+        "full",
+        "empty"
+      ],
+      "sprites": {
+        "full": "<ellipse cx=\"76\" cy=\"52\" rx=\"17\" ry=\"27\" fill=\"none\" stroke=\"#6e5139\" stroke-width=\"10\"/><rect x=\"9\" y=\"22\" width=\"65\" height=\"65\" rx=\"8\" fill=\"#c78c5c\"/><ellipse cx=\"41.5\" cy=\"86\" rx=\"32.5\" ry=\"12\" fill=\"#c78c5c\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"32.5\" ry=\"12\" fill=\"#e3bd90\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"25\" ry=\"7\" fill=\"#5d3f2c\" /><rect x=\"17\" y=\"35\" width=\"7\" height=\"40\" rx=\"3\" fill=\"#e3bd90\"/>",
+        "empty": "<ellipse cx=\"76\" cy=\"52\" rx=\"17\" ry=\"27\" fill=\"none\" stroke=\"#6e5139\" stroke-width=\"10\"/><rect x=\"9\" y=\"22\" width=\"65\" height=\"65\" rx=\"8\" fill=\"#c78c5c\"/><ellipse cx=\"41.5\" cy=\"86\" rx=\"32.5\" ry=\"12\" fill=\"#c78c5c\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"32.5\" ry=\"12\" fill=\"#e3bd90\" /><ellipse cx=\"41.5\" cy=\"23\" rx=\"25\" ry=\"7\" fill=\"#b48a63\" /><rect x=\"17\" y=\"35\" width=\"7\" height=\"40\" rx=\"3\" fill=\"#e3bd90\"/>"
+      },
+      "sprite_viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": "table",
+      "w": 24.0,
+      "h": 20.0,
+      "at": [
+        888.0,
+        450.0
+      ],
+      "cx": 900.0,
+      "top": 450.0,
+      "bottom": 470.0,
+      "anchors": {
+        "support": [
+          900.0,
+          470.0
+        ],
+        "top": [
+          900.0,
+          450.0
+        ],
+        "center": [
+          900.0,
+          460.0
+        ],
+        "grip": [
+          900.0,
+          460.0
+        ]
+      }
+    },
+    "door": {
+      "id": "door",
+      "registry": "door",
+      "metric": true,
+      "size_m": [
+        0.9,
+        2
+      ],
+      "m_px": 200.0,
+      "depth_layer": "cast",
+      "anchors_rel": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ],
+        "hinge": [
+          0.04,
+          0.5
+        ],
+        "handle": [
+          0.85,
+          0.52
+        ]
+      },
+      "mount_m": 0,
+      "state": "shut",
+      "states": [
+        "shut",
+        "open"
+      ],
+      "sprites": {
+        "shut": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"5\" y=\"2\" width=\"90\" height=\"98\" rx=\"0\" fill=\"#252b31\"/><rect x=\"4\" y=\"2\" width=\"92\" height=\"98\" rx=\"0\" fill=\"#9a754c\"/><rect x=\"7\" y=\"5\" width=\"86\" height=\"91\" rx=\"0\" fill=\"#b38b5c\"/><path d=\"M85,52 L91,52\" fill=\"none\" stroke=\"#d7c27c\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"0\" y=\"98\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#6e5139\"/>",
+        "open": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"5\" y=\"2\" width=\"90\" height=\"98\" rx=\"0\" fill=\"#252b31\"/><rect x=\"4\" y=\"2\" width=\"29\" height=\"98\" rx=\"0\" fill=\"#9a754c\"/><rect x=\"7\" y=\"5\" width=\"23\" height=\"91\" rx=\"0\" fill=\"#b38b5c\"/><path d=\"M22,52 L28,52\" fill=\"none\" stroke=\"#d7c27c\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"0\" y=\"98\" width=\"100\" height=\"2\" rx=\"0\" fill=\"#6e5139\"/>"
+      },
+      "sprite_viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": "floor",
+      "state_anchors": {
+        "open": {
+          "handle": [
+            0.25,
+            0.52
+          ]
+        }
+      },
+      "w": 180.0,
+      "h": 400.0,
+      "at": [
+        310.0,
+        220.0
+      ],
+      "cx": 400.0,
+      "top": 220.0,
+      "bottom": 620.0,
+      "anchors": {
+        "support": [
+          400.0,
+          620.0
+        ],
+        "top": [
+          400.0,
+          220.0
+        ],
+        "center": [
+          400.0,
+          420.0
+        ],
+        "floor": [
+          400.0,
+          620.0
+        ],
+        "hinge": [
+          317.2,
+          420.0
+        ],
+        "handle": [
+          463.0,
+          428.0
+        ]
+      }
+    },
+    "bed": {
+      "id": "bed",
+      "registry": "bed",
+      "metric": true,
+      "size_m": [
+        2,
+        0.55
+      ],
+      "m_px": 200.0,
+      "depth_layer": "cast",
+      "anchors_rel": {
+        "support": [
+          0.5,
+          1
+        ],
+        "top": [
+          0.5,
+          0
+        ],
+        "center": [
+          0.5,
+          0.5
+        ],
+        "floor": [
+          0.5,
+          1
+        ]
+      },
+      "mount_m": 0,
+      "state": "made",
+      "states": [
+        "made",
+        "unmade"
+      ],
+      "sprites": {
+        "made": "<rect x=\"0\" y=\"2\" width=\"7\" height=\"98\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"93\" y=\"39\" width=\"7\" height=\"61\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"4\" y=\"43\" width=\"92\" height=\"29\" rx=\"4\" fill=\"#ede7d9\"/><rect x=\"4\" y=\"69\" width=\"92\" height=\"12\" rx=\"0\" fill=\"#9a754c\"/><rect x=\"11\" y=\"35\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#e4decf\"/><path d=\"M34,37 H93 V70 H34Z\" fill=\"#59756f\" />",
+        "unmade": "<rect x=\"0\" y=\"2\" width=\"7\" height=\"98\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"93\" y=\"39\" width=\"7\" height=\"61\" rx=\"0\" fill=\"#6e5139\"/><rect x=\"4\" y=\"43\" width=\"92\" height=\"29\" rx=\"4\" fill=\"#ede7d9\"/><rect x=\"4\" y=\"69\" width=\"92\" height=\"12\" rx=\"0\" fill=\"#9a754c\"/><rect x=\"11\" y=\"35\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#e4decf\"/><path d=\"M32,38 L58,32 L70,50 L92,39 V70 H28Z\" fill=\"#59756f\" />"
+      },
+      "sprite_viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": "floor",
+      "w": 400.0,
+      "h": 110.0,
+      "at": [
+        240.0,
+        510.0
+      ],
+      "cx": 440.00000000000006,
+      "top": 510.0,
+      "bottom": 620.0,
+      "anchors": {
+        "support": [
+          440.00000000000006,
+          620.0
+        ],
+        "top": [
+          440.00000000000006,
+          510.0
+        ],
+        "center": [
+          440.00000000000006,
+          565.0
+        ],
+        "floor": [
+          440.00000000000006,
+          620.0
+        ]
+      }
+    }
+  },
+  "screens": {
+    "weather": {
+      "kind": "text",
+      "text": "+22°C"
+    },
+    "offline": {
+      "kind": "text",
+      "text": "Нет сети"
+    }
+  },
+  "transitions": []
+}

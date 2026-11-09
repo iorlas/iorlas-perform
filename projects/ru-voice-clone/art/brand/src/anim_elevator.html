@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}svg{display:block}</style><div id=c></div><script src="anim_common.js"></script>
+<script>
+// floors top->bottom: 3 СЕНЬОР, 2 МИДЛ, 1 ДЖУН. Lamp goes 1 -> 3, 2 never lights.
+var FL=[['3','СЕНЬОР'],['2','МИДЛ'],['1','ДЖУН']],RY=[50,164,278],RX=340,RW=600,RH=100;
+function row(i,lit,x,y,sc,numOp,rot){
+  var fill=lit?P.apr:P.tealD, tc=lit?P.ink:P.creamD;
+  return '<g transform="rotate('+rot+' '+(x+RW/2)+' '+(y+RH/2)+') translate('+(x+RW/2)+','+(y+RH/2)+') scale('+sc+') translate('+(-(x+RW/2))+','+(-(y+RH/2))+')">'
+    +RR(x,y,RW,RH,28,fill,P.ink,10,12)
+    +(numOp>0.01?'<g opacity="'+numOp+'">'+RR(x+14,y+14,72,72,18,P.ink)+T(FL[i][0],x+50,y+66,56,P.cream)+'</g>':'')
+    +T(FL[i][1],x+RW/2+(numOp>0.01?38*numOp:0),y+72,66,tc)+'</g>'}
+function frame(t){
+  var b='';
+  var lit3=t>=1.2, lit1=t<1.2;
+  var k=ease((t-1.75)/0.3);                       // slide-out / settle
+  var shake=(t>0.6&&t<1.2)?2.2*Math.sin(t*90):0;
+  var jolt=(t>1.25&&t<1.5)?4*Math.sin((t-1.25)*26)*Math.exp(-(t-1.25)*8):0;   // МИДЛ flinches: it was skipped
+  var numOp=1-ease((t-1.7)/0.2);
+  // ДЖУН (index 2) and МИДЛ (index 1) leave sideways
+  b+=row(2,lit1,RX+lerp(0,-900,ei(k)),RY[2]+shake,1,numOp,0);
+  b+=row(1,false,RX+lerp(0,900,ei(k)),RY[1]+shake,1,numOp,jolt);
+  var y3=lerp(RY[0],300,eo((t-1.75)/0.35));
+  var s3=1+0.5*eo((t-1.75)/0.35);
+  var bounce=(t>1.2&&t<1.5)?-7*Math.sin((t-1.2)/0.3*Math.PI):0;
+  b+=row(0,lit3,RX,y3+bounce+(t<1.2?shake:0),s3,numOp,0);
+  // ВАДИК plate
+  b+=RR(150,430,980,230,56,P.cream,P.ink)+T('ВАДИК',640,595,160,P.ink);
+  return SVG(P.teal,b)}
+window.frame=frame;window.__ok=1;
+</script>

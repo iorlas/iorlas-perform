@@ -1,0 +1,36 @@
+{
+  "primary_workflow": "Blender Cycles / Metal",
+  "source_entry": "../scene/scene.yaml",
+  "godot_runtime_required": false,
+  "native_project": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene.blend",
+  "native_project_sha256": "cbffebdd3f852b6e86c4d3ec7e62115f02e5069f4a1a29fac23fd52b56294265",
+  "source_manifest_sha256": "b8a11dc9799afd9c99bfec48c19092f8669e330347c26b49d30d0c8c49e9c54b",
+  "render_config_sha256": "9b58829e37b23597182c5671584262bd9ced032ea8a2f1d32c6ae712a843bff9",
+  "native_checks": {
+    "native_animation": "passed",
+    "frame_rate": 30,
+    "frames": 360,
+    "camera_markers": 5,
+    "contact_error_m": 2.9802322387695312e-08,
+    "open_handle_travel_m": 1.0382833212436429,
+    "source_pixel_art": "native image sequence",
+    "frame_handlers_required": false,
+    "native_ray_portal": true,
+    "cached_portal_images_required": false,
+    "saved_quad_view_regions": 4,
+    "engine": "CYCLES",
+    "blend": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene.blend"
+  },
+  "encoded_checks": "renders/verification.json",
+  "browser_checks": "renders/browser-check.json",
+  "authoring_tests": 15,
+  "placement_tests": 10,
+  "quad_view_observed_in_graphical_app": true,
+  "art_review": {
+    "by": "session",
+    "owner_approved": false,
+    "evidence": "renders/preview.png",
+    "notes": "Inspected exterior, manifestation, connected hand contact and native Cycles portal reveal. Native four-view layout observed/saved in the actual Blender window."
+  },
+  "scope": "The current twelve-second proof is migrated. Existing complete films are unchanged. Actor remains animated SVG artwork."
+}

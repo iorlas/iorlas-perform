@@ -8,7 +8,7 @@ const booted = {};
 function boot(scene) {
   booted[scene] = booted[scene] || (async () => {
     const shots = await (await fetch(staticFile(`scenes/${scene}/shots.json`))).json();
-    window.__SHOTS = shots; window.__MOUTH = {};
+    window.__SHOTS = shots; window.__WORLD = shots.world; window.__MOUTH = {};
     for (const a of shots.actors) if (a.mouth) window.__MOUTH[a.id] = await (await fetch(staticFile(`scenes/${scene}/${a.mouth}`))).json();
     await loadScript(staticFile("prelude.js"));
     for (const a of shots.actors) { const [id, v] = a.rig.split("@"); window.HF.SNAP = window.HF.SNAP || {}; if (window.HF.SNAP[id]) continue; await loadScript(staticFile(`rigs/${id}/${v}/${a.art}`)); for (const x of a.also || []) await loadScript(staticFile(`rigs/${id}/${v}/${x}`)); const H = window.HF; H.SNAP[id] = { draw: H.RIGS && H.RIGS[id], expr: H.EXPR_F && H.EXPR_F[id], poses: H.POSES_F }; } // the women rigs share one module: each register is snapshotted right after its own script, so a later script cannot replace it

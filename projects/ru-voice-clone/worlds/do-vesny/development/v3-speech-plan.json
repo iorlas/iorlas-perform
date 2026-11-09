@@ -1,0 +1,392 @@
+{
+  "scenes": [
+    {
+      "title": "Июль",
+      "start": 0,
+      "end": 24
+    },
+    {
+      "title": "Дом остывает",
+      "start": 24,
+      "end": 50
+    },
+    {
+      "title": "Зеркало",
+      "start": 50,
+      "end": 78
+    },
+    {
+      "title": "Ночь",
+      "start": 78,
+      "end": 108
+    },
+    {
+      "title": "Тепло за стеной",
+      "start": 108,
+      "end": 138
+    },
+    {
+      "title": "Порог",
+      "start": 138,
+      "end": 162
+    },
+    {
+      "title": "До утра",
+      "start": 162,
+      "end": 180
+    }
+  ],
+  "speech": [
+    {
+      "id": "line_01",
+      "scene": "Июль",
+      "start": 0.5,
+      "slot_end": 8.82,
+      "voice": "narrator",
+      "text": "Мир готовился к потеплению. В Петербурге ждали жаркого июля. Снег пошёл после обеда.",
+      "delivery": "low, restrained"
+    },
+    {
+      "id": "line_02",
+      "scene": "Июль",
+      "start": 9,
+      "slot_end": 12.82,
+      "voice": "nika",
+      "text": "Мам, лёд... Он с нашей стороны.",
+      "delivery": "uneasy"
+    },
+    {
+      "id": "line_03",
+      "scene": "Июль",
+      "start": 13,
+      "slot_end": 15.82,
+      "voice": "lena",
+      "text": "Отойди от окна.",
+      "delivery": "quiet, firm"
+    },
+    {
+      "id": "line_04",
+      "scene": "Июль",
+      "start": 16,
+      "slot_end": 19.82,
+      "voice": "anton",
+      "text": "Прогноз всё ещё плюс двадцать четыре.",
+      "delivery": "disbelieving"
+    },
+    {
+      "id": "line_05",
+      "scene": "Июль",
+      "start": 20,
+      "slot_end": 23.82,
+      "voice": "lena",
+      "text": "Антон, потрогай батарею.",
+      "delivery": "tense"
+    },
+    {
+      "id": "line_06",
+      "scene": "Дом остывает",
+      "start": 24.4,
+      "slot_end": 29.82,
+      "voice": "narrator",
+      "text": "К вечеру мороз пришёл во все города. В их квартире погас свет.",
+      "delivery": "low, restrained"
+    },
+    {
+      "id": "line_07",
+      "scene": "Дом остывает",
+      "start": 30,
+      "slot_end": 32.22,
+      "voice": "nika",
+      "text": "А ботинки где?",
+      "delivery": "worried"
+    },
+    {
+      "id": "line_08",
+      "scene": "Дом остывает",
+      "start": 32.4,
+      "slot_end": 37.02,
+      "voice": "lena",
+      "text": "На даче. Мы же на три дня приехали.",
+      "delivery": "quiet, tense"
+    },
+    {
+      "id": "line_09",
+      "scene": "Дом остывает",
+      "start": 37.2,
+      "slot_end": 41.82,
+      "voice": "anton",
+      "text": "В машине печка. Я спущусь, прогрею салон.",
+      "delivery": "trying to reassure"
+    },
+    {
+      "id": "line_10",
+      "scene": "Дом остывает",
+      "start": 42,
+      "slot_end": 45.82,
+      "voice": "lena",
+      "text": "Один не ходи. Пойдём вместе.",
+      "delivery": "firm"
+    },
+    {
+      "id": "line_11",
+      "scene": "Дом остывает",
+      "start": 46,
+      "slot_end": 49.82,
+      "voice": "anton",
+      "text": "Телефон не работает. Даже экстренный вызов.",
+      "delivery": "strained"
+    },
+    {
+      "id": "line_12",
+      "scene": "Зеркало",
+      "start": 50.5,
+      "slot_end": 53.82,
+      "voice": "anton",
+      "text": "Назад. Ступени во льду.",
+      "delivery": "urgent"
+    },
+    {
+      "id": "line_13",
+      "scene": "Зеркало",
+      "start": 54,
+      "slot_end": 56.82,
+      "voice": "lena",
+      "text": "Ника, ко мне.",
+      "delivery": "firm"
+    },
+    {
+      "id": "line_14",
+      "scene": "Зеркало",
+      "start": 57,
+      "slot_end": 60.32,
+      "voice": "nika",
+      "text": "Папа... Ты уже повернулся.",
+      "delivery": "frightened"
+    },
+    {
+      "id": "line_15",
+      "scene": "Зеркало",
+      "start": 60.5,
+      "slot_end": 62.32,
+      "voice": "anton",
+      "text": "Что?",
+      "delivery": "quiet, confused"
+    },
+    {
+      "id": "line_16",
+      "scene": "Зеркало",
+      "start": 62.5,
+      "slot_end": 67.82,
+      "voice": "nika",
+      "text": "В зеркале. Раньше тебя.",
+      "delivery": "insistent"
+    },
+    {
+      "id": "line_17",
+      "scene": "Зеркало",
+      "start": 68,
+      "slot_end": 71.82,
+      "voice": "lena",
+      "text": "От двери отойдите. Оба.",
+      "delivery": "quiet, urgent"
+    },
+    {
+      "id": "line_18",
+      "scene": "Зеркало",
+      "start": 72,
+      "slot_end": 77.82,
+      "voice": "narrator",
+      "text": "В тот раз Антон решил, что им показалось.",
+      "delivery": "low, restrained"
+    },
+    {
+      "id": "line_19",
+      "scene": "Ночь",
+      "start": 78.4,
+      "slot_end": 84.82,
+      "voice": "narrator",
+      "text": "К ночи они перестали искать выход. Лена всё время говорила с Никой.",
+      "delivery": "low, restrained"
+    },
+    {
+      "id": "line_20",
+      "scene": "Ночь",
+      "start": 85,
+      "slot_end": 89.32,
+      "voice": "lena",
+      "text": "Ника, на меня смотри. Пальцы чувствуешь?",
+      "delivery": "quiet, urgent"
+    },
+    {
+      "id": "line_21",
+      "scene": "Ночь",
+      "start": 89.5,
+      "slot_end": 92.32,
+      "voice": "nika",
+      "text": "Мам, пальцы не чувствую.",
+      "delivery": "quiet, frightened"
+    },
+    {
+      "id": "line_22",
+      "scene": "Ночь",
+      "start": 92.5,
+      "slot_end": 95.82,
+      "voice": "anton",
+      "text": "Я ещё раз проверю батарею.",
+      "delivery": "strained"
+    },
+    {
+      "id": "line_23",
+      "scene": "Ночь",
+      "start": 96,
+      "slot_end": 99.82,
+      "voice": "lena",
+      "text": "Сядь к нам.",
+      "delivery": "quiet, firm"
+    },
+    {
+      "id": "line_24",
+      "scene": "Ночь",
+      "start": 100,
+      "slot_end": 107.82,
+      "voice": "nika",
+      "text": "Пап... Это опять ты.",
+      "delivery": "frightened"
+    },
+    {
+      "id": "line_25",
+      "scene": "Тепло за стеной",
+      "start": 108.3,
+      "slot_end": 115.82,
+      "voice": "narrator",
+      "text": "В зеркале он уже стоял. Настоящий Антон ещё не поднялся с пола.",
+      "delivery": "low, restrained"
+    },
+    {
+      "id": "line_26",
+      "scene": "Тепло за стеной",
+      "start": 116,
+      "slot_end": 119.82,
+      "voice": "anton",
+      "text": "Лена. Здесь тепло.",
+      "delivery": "quiet, shaken"
+    },
+    {
+      "id": "line_27",
+      "scene": "Тепло за стеной",
+      "start": 120,
+      "slot_end": 123.82,
+      "voice": "lena",
+      "text": "Там же наружная стена.",
+      "delivery": "disbelieving"
+    },
+    {
+      "id": "line_28",
+      "scene": "Тепло за стеной",
+      "start": 124,
+      "slot_end": 126.82,
+      "voice": "anton",
+      "text": "Я знаю.",
+      "delivery": "quiet"
+    },
+    {
+      "id": "line_29",
+      "scene": "Тепло за стеной",
+      "start": 127,
+      "slot_end": 130.82,
+      "voice": "nika",
+      "text": "Там люди... Мам, видишь?",
+      "delivery": "quiet, surprised"
+    },
+    {
+      "id": "line_30",
+      "scene": "Тепло за стеной",
+      "start": 131,
+      "slot_end": 137.82,
+      "voice": "lena",
+      "text": "Я вижу.",
+      "delivery": "quiet, shaken"
+    },
+    {
+      "id": "line_31",
+      "scene": "Порог",
+      "start": 138.4,
+      "slot_end": 141.82,
+      "voice": "lena",
+      "text": "А если назад нельзя?",
+      "delivery": "quiet, worried"
+    },
+    {
+      "id": "line_32",
+      "scene": "Порог",
+      "start": 142,
+      "slot_end": 146.82,
+      "voice": "anton",
+      "text": "Здесь мы до утра не доживём.",
+      "delivery": "low, strained"
+    },
+    {
+      "id": "line_33",
+      "scene": "Порог",
+      "start": 147,
+      "slot_end": 149.82,
+      "voice": "nika",
+      "text": "Только не отпускайте.",
+      "delivery": "frightened"
+    },
+    {
+      "id": "line_34",
+      "scene": "Порог",
+      "start": 150,
+      "slot_end": 152.82,
+      "voice": "lena",
+      "text": "Не отпустим.",
+      "delivery": "firm, tender"
+    },
+    {
+      "id": "line_35",
+      "scene": "Порог",
+      "start": 153,
+      "slot_end": 158.32,
+      "voice": "anton",
+      "text": "Держу. Переступай.",
+      "delivery": "quiet, encouraging"
+    },
+    {
+      "id": "line_36",
+      "scene": "Порог",
+      "start": 158.5,
+      "slot_end": 161.82,
+      "voice": "lena",
+      "text": "Ну-ка... Пальцы чувствуешь?",
+      "delivery": "soft, caring"
+    },
+    {
+      "id": "line_37",
+      "scene": "До утра",
+      "start": 163.5,
+      "slot_end": 168.82,
+      "voice": "nika",
+      "text": "Да. Мам, тёплые.",
+      "delivery": "relieved, quiet"
+    },
+    {
+      "id": "line_38",
+      "scene": "До утра",
+      "start": 169,
+      "slot_end": 171.82,
+      "voice": "lena",
+      "text": "Я рядом.",
+      "delivery": "soft, tender"
+    },
+    {
+      "id": "line_39",
+      "scene": "До утра",
+      "start": 172,
+      "slot_end": 179.82,
+      "voice": "narrator",
+      "text": "До утра они дожили. Кто оставил им эту комнату, так никто и не узнал.",
+      "delivery": "low, restrained"
+    }
+  ]
+}

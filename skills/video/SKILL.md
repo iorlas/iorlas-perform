@@ -1,9 +1,12 @@
 ---
 name: video
-description: Turn a rendered audio scene (wav + timeline.json) into a video of animated flat cut-paper puppets: frozen hash-locked rigs, per-scenario design sheet, camera from what each line is about, Remotion render per scene with a cache, concat and mux. Use for "make a video", "animate this scenario", "render the video", "design sheet", "shots.json", "scene looks wrong", "add a character to the video", or when a video render has a defect. Drawing sets, rigs and props is the video-art skill; Shorts format is the shorts skill; a new world is world-bootstrap; the audio is perform.
+description: >-
+  Turn a rendered audio scene (wav + timeline.json) into a video of animated flat cut-paper puppets: frozen hash-locked rigs, per-scenario design sheet, camera from what each line is about, Remotion render per scene with a cache, concat and mux. Use for "make a video", "animate this scenario", "render the video", "design sheet", "shots.json", "scene looks wrong", "add a character to the video", or when a video render has a defect. Drawing sets, rigs and props is the video-art skill; Shorts format is the shorts skill; a new world is world-bootstrap; audio performance is perform; cinematic development starts with film.
 ---
 
 # video
+
+For cinematic films, begin with `../film/SKILL.md`, then use the film branch in `process.md`. The audio-first diagram below describes the existing adapter, not a requirement to write every film as narrated audio. Silent scenes use `film-timeline/1`; see `../../docs/FILM-TIMELINE.md`.
 
 Scenario `.md` -> audio (perform) -> video. Two languages meet at one file, `shots.json`.
 Everything below is the **contract**; the code that implements it is in `scripts/video*.py` and `video/engine/` (on main since 0.6.0; see `docs/MAP.md`). Where a rule says "spec", it is

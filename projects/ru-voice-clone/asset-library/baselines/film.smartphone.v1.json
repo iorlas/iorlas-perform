@@ -1,0 +1,55 @@
+{
+  "id": "film.smartphone.v1",
+  "kind": "phone",
+  "name": "Dark slab smartphone with camera cluster",
+  "aliases": [
+    "phone",
+    "dark slab smartphone with camera cluster",
+    "smartphone"
+  ],
+  "features": [
+    "smartphone",
+    "camera-cluster"
+  ],
+  "appearance": {
+    "description": "Dark slab smartphone with camera cluster",
+    "analogy": "A contemporary black smartphone with a thick protective case, lying flat on the tabletop",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    0.1991422474384308,
+    0.039678531206037704,
+    0.35346342623233795
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_010-e24cde236bab-pbr.glb",
+  "glb_sha256": "22b362d97654bda386fb41c7edac3aaeaac556112624db3536280cbd4cbd05e8",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 3,
+      "columns": 5,
+      "page": "pages/047.png",
+      "row": 0,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_010.fbx",
+    "source_asset": "ithappy.Interior_Realistic.prop_010",
+    "source_sha256": "e24cde236babb505e68d3bf21eb89cc5cc1e091644c87b3bd201f4f29627f125",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

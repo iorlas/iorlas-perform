@@ -1,0 +1,49 @@
+{
+  "id": "film.sectional-radiator.v1",
+  "kind": "radiator",
+  "name": "Nine-section enamelled cast-iron radiator",
+  "aliases": [
+    "radiator",
+    "nine-section enamelled cast-iron radiator",
+    "sectional-radiator"
+  ],
+  "features": [
+    "nine-sections",
+    "valve"
+  ],
+  "appearance": {
+    "description": "Nine-section enamelled cast-iron radiator",
+    "analogy": "An old cast-iron apartment radiator, paired rounded tubes, manifolds and a visible shut-off valve",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    1.5009999871253967,
+    0.7010000310838223,
+    0.17399999499320984
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/sectional-radiator-v1-pbr.glb",
+  "glb_sha256": "1807ae3c42d060a852226b01311cb429e7cbb3385fe0027e14e744b1d8e3f4e7",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {},
+    "notes": "Nine paired rounded cast-iron sections, two manifolds and an accessible valve; original authored baseline, not a NAS asset",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "Project-authored geometry",
+    "source": "asset-library/tools/adapt_room.py",
+    "source_asset": "project-authored",
+    "source_sha256": null,
+    "license": "project-owned",
+    "license_url": null
+  },
+  "planar_axes": []
+}

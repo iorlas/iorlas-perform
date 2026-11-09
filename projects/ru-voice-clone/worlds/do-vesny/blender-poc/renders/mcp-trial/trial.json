@@ -1,0 +1,841 @@
+{
+  "started_utc": "2026-11-09T14:00:47.300192+00:00",
+  "upstream_revision": "dbbf836ad4b1025f14a2b3b504c43903f39e0b04",
+  "original_sha256": "cbffebdd3f852b6e86c4d3ec7e62115f02e5069f4a1a29fac23fd52b56294265",
+  "copy": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+  "calls": [
+    {
+      "tool": "get_blendfile_summary_datablocks",
+      "seconds": 0.025,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "datablock_counts": {
+              "actions": 56,
+              "all_ids": 615,
+              "cameras": 5,
+              "collections": 1,
+              "images": 16,
+              "libraries": 2,
+              "lights": 6,
+              "materials": 140,
+              "meshes": 158,
+              "node_groups": 1,
+              "objects": 205,
+              "scenes": 1,
+              "screens": 11,
+              "window_managers": 1,
+              "workspaces": 11,
+              "worlds": 1
+            },
+            "render_engine": "CYCLES",
+            "scene_name": "FILM \u2014 impossible exterior",
+            "workspaces": [
+              "Animation",
+              "Compositing",
+              "Geometry Nodes",
+              "Layout",
+              "Modeling",
+              "Rendering",
+              "Scripting",
+              "Sculpting",
+              "Shading",
+              "Texture Paint",
+              "UV Editing"
+            ],
+            "active_workspace": "Layout"
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_blendfile_summary_missing_files",
+      "seconds": 0.102,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "missing_files": [],
+            "total_checked": 3
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_json",
+      "seconds": 0.203,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "window_width": 1600,
+            "window_height": 958,
+            "screen_name": "Layout",
+            "workspace": "Layout",
+            "scene": "FILM \u2014 impossible exterior",
+            "areas": [
+              {
+                "type": "PROPERTIES",
+                "x": 2633,
+                "y": 47,
+                "width": 563,
+                "height": 1477,
+                "space": {
+                  "type": "PROPERTIES",
+                  "context": "OBJECT"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 2633,
+                    "y": 1472,
+                    "width": 563,
+                    "height": 52
+                  },
+                  {
+                    "type": "NAVIGATION_BAR",
+                    "x": 2633,
+                    "y": 47,
+                    "width": 59,
+                    "height": 1425
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 2692,
+                    "y": 47,
+                    "width": 504,
+                    "height": 1425
+                  }
+                ]
+              },
+              {
+                "type": "OUTLINER",
+                "x": 2633,
+                "y": 1531,
+                "width": 563,
+                "height": 332,
+                "space": {
+                  "type": "OUTLINER",
+                  "display_mode": "VIEW_LAYER"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 2633,
+                    "y": 1811,
+                    "width": 563,
+                    "height": 52
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 2633,
+                    "y": 1531,
+                    "width": 563,
+                    "height": 280
+                  }
+                ]
+              },
+              {
+                "type": "DOPESHEET_EDITOR",
+                "x": 4,
+                "y": 47,
+                "width": 2622,
+                "height": 129,
+                "space": {
+                  "type": "DOPESHEET_EDITOR"
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 4,
+                    "y": 124,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "FOOTER",
+                    "x": 4,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "CHANNELS",
+                    "x": 4,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "UI",
+                    "x": 2625,
+                    "y": 47,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 47,
+                    "width": 2622,
+                    "height": 77
+                  }
+                ]
+              },
+              {
+                "type": "VIEW_3D",
+                "x": 4,
+                "y": 183,
+                "width": 2622,
+                "height": 1680,
+                "space": {
+                  "type": "VIEW_3D",
+                  "view_perspective": "CAMERA",
+                  "view_location": [
+                    0.6436678171157837,
+                    -0.1339259147644043,
+                    1.2581998109817505
+                  ],
+                  "shading_type": "SOLID",
+                  "show_overlays": false
+                },
+                "regions": [
+                  {
+                    "type": "HEADER",
+                    "x": 4,
+                    "y": 1811,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "TOOL_HEADER",
+                    "x": 4,
+                    "y": 1759,
+                    "width": 2622,
+                    "height": 52
+                  },
+                  {
+                    "type": "ASSET_SHELF",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "ASSET_SHELF_HEADER",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "TOOLS",
+                    "x": 4,
+                    "y": 183,
+                    "width": 113,
+                    "height": 1576
+                  },
+                  {
+                    "type": "UI",
+                    "x": 2625,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "HUD",
+                    "x": 117,
+                    "y": 183,
+                    "width": 1,
+                    "height": 1
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 183,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 4,
+                    "y": 1023,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 1315,
+                    "y": 183,
+                    "width": 1311,
+                    "height": 840
+                  },
+                  {
+                    "type": "WINDOW",
+                    "x": 1315,
+                    "y": 1023,
+                    "width": 1311,
+                    "height": 840
+                  }
+                ]
+              }
+            ],
+            "active_object": {
+              "name": "Snowflake 23",
+              "type": "MESH",
+              "mode": "OBJECT",
+              "location": [
+                -1.941499948501587,
+                2.4800000190734863,
+                1.8450000286102295
+              ]
+            },
+            "selected_objects": [],
+            "message": null
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.115,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "snapshot": {
+              "energy": 160.0,
+              "color": [
+                0.5906188488006592,
+                0.7230551242828369,
+                0.7991027235984802
+              ],
+              "frame": 274,
+              "preview_samples": 8,
+              "device": "GPU"
+            },
+            "views": [
+              {
+                "index": 0,
+                "perspective": "ORTHO",
+                "locked": false
+              },
+              {
+                "index": 1,
+                "perspective": "PERSP",
+                "locked": false
+              },
+              {
+                "index": 2,
+                "perspective": "PERSP",
+                "locked": false
+              },
+              {
+                "index": 3,
+                "perspective": "CAMERA",
+                "locked": false
+              }
+            ],
+            "frame": 274,
+            "engine": "CYCLES",
+            "version": "5.2.2 LTS",
+            "objects": 205,
+            "metal_devices": [
+              "Apple M3 Max (GPU - 30 cores)"
+            ],
+            "image_paths": [
+              "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/anton/0001.png"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 10.173,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-before.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 2.534,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-before.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 0.975,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-before.png"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.111,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "energy": 480.0,
+            "color": [
+              1.0,
+              0.44999998807907104,
+              0.11999999731779099
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.991,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-edited.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.053,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-edited.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.0,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-edited.png"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.081,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "energy": 160.0,
+            "color": [
+              0.5906188488006592,
+              0.7230551242828369,
+              0.7991027235984802
+            ],
+            "frame": 274
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 5.567,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-restored.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.087,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-restored.png"
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.091,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-rendered-restored.png"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.233,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "frame": 172,
+            "camera": "SHOT contact",
+            "quad_regions": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.057,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "frame": 274,
+            "camera": "SHOT warm_hold",
+            "quad_regions": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.112,
+      "is_error": false,
+      "content": [
+        {
+          "status": "error",
+          "message": "Traceback (most recent call last):\n  File \"/Users/iorlas/Library/Caches/ru-film-tools/blender-lab-mcp/dbbf836ad4b1025f14a2b3b504c43903f39e0b04/addon/blender_mcp_addon/mcp_to_blender_server.py\", line 252, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\nRuntimeError: intentional_lab_trial_failure\n"
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.078,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "frame": 274,
+            "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend"
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.438,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "saved": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend"
+          },
+          "stdout": "Info: Saved as \"scene-mcp-trial.blend\"\n"
+        }
+      ]
+    },
+    {
+      "tool": "get_blendfile_summary_path_info",
+      "seconds": 0.109,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "filepath": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+            "is_saved": true,
+            "is_dirty": false,
+            "age_seconds": 15.4,
+            "file_size_bytes": 6482925,
+            "backups": [
+              {
+                "path": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend1",
+                "age_seconds": 3572.0,
+                "size_bytes": 6501193
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tools": [
+    "execute_blender_code",
+    "execute_blender_code_for_cli",
+    "get_blendfile_summary_datablocks",
+    "get_blendfile_summary_datablocks_for_cli",
+    "get_blendfile_summary_missing_files",
+    "get_blendfile_summary_missing_files_for_cli",
+    "get_blendfile_summary_of_linked_libraries",
+    "get_blendfile_summary_of_linked_libraries_for_cli",
+    "get_blendfile_summary_path_info",
+    "get_blendfile_summary_path_info_for_cli",
+    "get_blendfile_summary_usage_guess",
+    "get_blendfile_summary_usage_guess_for_cli",
+    "get_object_detail_summary",
+    "get_objects_summary",
+    "get_python_api_docs",
+    "get_screenshot_of_area_as_image",
+    "get_screenshot_of_window_as_image",
+    "get_screenshot_of_window_as_json",
+    "jump_to_tab_by_name",
+    "jump_to_tab_by_space_type",
+    "jump_to_view3d_object_by_name",
+    "jump_to_view3d_object_data_by_name",
+    "render_thumbnail_to_path",
+    "render_viewport_to_path",
+    "search_api_docs",
+    "search_manual_docs"
+  ],
+  "configuration": {
+    "snapshot": {
+      "energy": 160.0,
+      "color": [
+        0.5906188488006592,
+        0.7230551242828369,
+        0.7991027235984802
+      ],
+      "frame": 274,
+      "preview_samples": 8,
+      "device": "GPU"
+    },
+    "views": [
+      {
+        "index": 0,
+        "perspective": "ORTHO",
+        "locked": false
+      },
+      {
+        "index": 1,
+        "perspective": "PERSP",
+        "locked": false
+      },
+      {
+        "index": 2,
+        "perspective": "PERSP",
+        "locked": false
+      },
+      {
+        "index": 3,
+        "perspective": "CAMERA",
+        "locked": false
+      }
+    ],
+    "frame": 274,
+    "engine": "CYCLES",
+    "version": "5.2.2 LTS",
+    "objects": 205,
+    "metal_devices": [
+      "Apple M3 Max (GPU - 30 cores)"
+    ],
+    "image_paths": [
+      "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/anton/0001.png"
+    ]
+  },
+  "before_settle": [
+    {
+      "after_seconds": 15.65,
+      "stddev": [
+        0.42,
+        9.01,
+        0.3,
+        0.0
+      ],
+      "mean_absolute_change": null
+    },
+    {
+      "after_seconds": 23.25,
+      "stddev": [
+        49.49,
+        45.23,
+        55.92,
+        41.15
+      ],
+      "mean_absolute_change": [
+        58.255,
+        53.606,
+        54.294,
+        53.302
+      ]
+    },
+    {
+      "after_seconds": 29.26,
+      "stddev": [
+        49.49,
+        45.23,
+        55.92,
+        41.15
+      ],
+      "mean_absolute_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "live_edit": {
+    "energy": 480.0,
+    "color": [
+      1.0,
+      0.44999998807907104,
+      0.11999999731779099
+    ]
+  },
+  "edited_settle": [
+    {
+      "after_seconds": 7.55,
+      "stddev": [
+        49.45,
+        45.29,
+        55.92,
+        41.13
+      ],
+      "mean_absolute_change": null
+    },
+    {
+      "after_seconds": 13.64,
+      "stddev": [
+        54.55,
+        46.28,
+        57.97,
+        44.14
+      ],
+      "mean_absolute_change": [
+        18.522,
+        9.385,
+        16.371,
+        11.612
+      ]
+    },
+    {
+      "after_seconds": 19.67,
+      "stddev": [
+        54.55,
+        46.28,
+        57.97,
+        44.14
+      ],
+      "mean_absolute_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "restored": {
+    "energy": 160.0,
+    "color": [
+      0.5906188488006592,
+      0.7230551242828369,
+      0.7991027235984802
+    ],
+    "frame": 274
+  },
+  "restored_settle": [
+    {
+      "after_seconds": 12.29,
+      "stddev": [
+        54.55,
+        44.17,
+        55.33,
+        39.04
+      ],
+      "mean_absolute_change": null
+    },
+    {
+      "after_seconds": 18.4,
+      "stddev": [
+        49.45,
+        45.29,
+        55.92,
+        41.13
+      ],
+      "mean_absolute_change": [
+        18.522,
+        6.588,
+        6.531,
+        5.495
+      ]
+    },
+    {
+      "after_seconds": 24.52,
+      "stddev": [
+        49.45,
+        45.29,
+        55.92,
+        41.13
+      ],
+      "mean_absolute_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "frame_172": {
+    "frame": 172,
+    "camera": "SHOT contact",
+    "quad_regions": 4
+  },
+  "frame_274": {
+    "frame": 274,
+    "camera": "SHOT warm_hold",
+    "quad_regions": 4
+  },
+  "controlled_error_observed": true,
+  "recovered": {
+    "frame": 274,
+    "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend"
+  },
+  "reconnected": {
+    "status": "ok",
+    "filepath": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+    "is_saved": true,
+    "is_dirty": false,
+    "age_seconds": 15.4,
+    "file_size_bytes": 6482925,
+    "backups": [
+      {
+        "path": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend1",
+        "age_seconds": 3572.0,
+        "size_bytes": 6501193
+      }
+    ]
+  },
+  "original_unchanged": true,
+  "status": "passed",
+  "finished_utc": "2026-11-09T14:02:18.569127+00:00"
+}

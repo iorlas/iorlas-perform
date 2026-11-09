@@ -1,0 +1,89 @@
+schema: scene-objects/1
+scene: do-vesny-godot-room
+# Coordinates: metres, bottom-centre pivots; +X east/right, -Z north/back.
+# Each row is an object brief. Small parts (handles, dial, hinges) live in its baseline.
+objects:
+  - id: floor
+    baseline: paper.floor.v1
+    description: Muted blue-green painted timber floor, narrow visible plank joints and slight wear.
+    analogy: Painted floorboards in an older Saint Petersburg apartment.
+    placement: {relation: world, offset_m: [0, 0, 0]}
+  - id: north_wall
+    baseline: paper.wall.v1
+    description: Pale desaturated plaster wall with a dark skirting board, behind the furniture.
+    analogy: A plain north-facing apartment wall, not a freestanding decorative panel.
+    placement: {relation: world, offset_m: [0, 0, -2.25]}
+  - id: west_wall
+    baseline: paper.wall.v1
+    description: The same plaster finish on the left wall, enclosing the room corner.
+    analogy: The west wall of the same apartment, meeting the back wall at ninety degrees.
+    placement: {relation: world, offset_m: [-4.05, 0, 0], yaw_deg: 90}
+  - id: window
+    baseline: paper.window.v1
+    description: Four blue panes in an old pale timber frame with a broad projecting sill, left of the cupboard.
+    analogy: A double timber apartment window in winter; cross-shaped mullions and a thick sill.
+    must_have: [four-panes, sill]
+    placement: {parent: north_wall, relation: relative, offset_m: [-1.55, 1.21, 0.12]}
+  - id: radiator
+    baseline: paper.radiator.v1
+    description: Nine cream cast-iron radiator sections, directly below the window with a small gap to the sill.
+    analogy: An old sectional central-heating radiator, not a modern flat panel.
+    placement: {parent: north_wall, relation: against, offset_m: [-1.55, 0.31, 0.30]}
+  - id: writing_table
+    baseline: ithappy.kitchen_table_003
+    description: Sturdy rectangular timber table on four wooden legs, repurposed as a writing table left of the window and clear of the walking path.
+    analogy: 'ITHappy Interior Realistic kitchen_table_003 from the NAS shortlist: a simple solid-wood rectangular domestic table.'
+    must_have: [four-legs, rectangular-top]
+    variant: {scale: 0.85}
+    selection_reason: Visually checked in the NAS furniture contact sheet; four legs and rectangular wood top match this scene brief. Uniform 85 percent scale preserves its proportions.
+    placement: {relation: world, offset_m: [-2.78, 0, -0.75]}
+  - id: table_phone
+    baseline: paper.rotary-phone.v1
+    description: Cream rotary desk telephone with a black circular dial, horizontal handset and short coiled cord, on the rear-right corner of the desk.
+    analogy: A cream VEF TA-68-type domestic landline, used as a visual analogy rather than an exact branded replica.
+    must_have: [rotary-dial, handset, coiled-cord, desk-phone]
+    variant: {colors: {303c3e: b6b19c}}
+    placement: {parent: writing_table, relation: on, surface: top, slot: rear_right, edge_margin_m: 0.06}
+  - id: table_mug
+    baseline: paper.mug.v1
+    description: Small plain cream ceramic tumbler near the front-left corner of the desk, away from the phone.
+    analogy: An unmarked handleless ceramic drinking cup.
+    placement: {parent: writing_table, relation: on, slot: front_left, edge_margin_m: 0.06}
+  - id: table_book
+    baseline: paper.book.v1
+    description: Closed dark green clothbound notebook at the front-right of the desk, in front of the phone.
+    analogy: A small hardback pocket notebook with no visible branding.
+    placement: {parent: writing_table, relation: on, slot: front_right, edge_margin_m: 0.04}
+  - id: chair
+    baseline: paper.chair.v1
+    description: Straight-backed timber chair pulled out in front of the desk, leaving the central walking path clear.
+    analogy: An ordinary solid-back kitchen chair, not an armchair or office swivel chair.
+    must_have: [four-legs, backrest]
+    placement: {parent: writing_table, relation: relative, offset_m: [-0.18, 0, 0.87]}
+  - id: cupboard
+    baseline: paper.cupboard.v1
+    description: Narrow olive timber pantry cupboard with a panelled door, two shelves, left-side vertical handle and a paper warning near the top. Door swings out on its right hinge.
+    analogy: A freestanding single-door domestic pantry cupboard, not a gateway cut through the wall.
+    must_have: [right-hinge, left-handle, two-shelves]
+    placement: {relation: world, offset_m: [0.85, 0, 0.05]}
+  - id: preserving_jar
+    baseline: paper.jar.v1
+    description: Short pale preserving jar with a darker screw lid, sitting on the left of the cupboard's lower shelf.
+    analogy: An unlabelled domestic screw-top preserving jar.
+    placement: {parent: cupboard, relation: on, surface: lower_shelf, slot: center, offset_m: [-0.22, 0, 0]}
+  - id: food_carton
+    baseline: paper.carton.v1
+    description: Small folded kraft-paper food carton, on the right of the cupboard's lower shelf beside the jar.
+    analogy: A simple unbranded dry-food carton, with no invented package text.
+    placement: {parent: cupboard, relation: on, surface: lower_shelf, slot: center, offset_m: [0.22, 0, 0]}
+  - id: sofa
+    baseline: ithappy.sofa_003
+    description: Original upholstered sofa from the licensed interior pack, set against the back wall to the right of the cupboard.
+    analogy: ITHappy Interior Realistic sofa_003, retained as an existing furniture design for visual review.
+    placement: {parent: north_wall, relation: against, offset_m: [2.7, 0, 1.05]}
+    selection_reason: Existing owned room-catalog candidate with measured dimensions; inspect this render before approving it for reuse.
+  - id: side_table
+    baseline: ithappy.coffee_table_017
+    description: Small round-to-oval grey-top side table on splayed wooden legs in front of the sofa, beyond the character's walking path.
+    analogy: ITHappy Interior Realistic coffee_table_017; keep its proportions rather than stretch it into a different desk.
+    placement: {parent: sofa, relation: relative, offset_m: [0, 0, 1.50]}

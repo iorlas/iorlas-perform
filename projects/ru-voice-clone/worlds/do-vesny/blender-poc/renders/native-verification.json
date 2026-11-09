@@ -1,0 +1,15 @@
+{
+  "native_animation": "passed",
+  "frame_rate": 30,
+  "frames": 360,
+  "camera_markers": 5,
+  "contact_error_m": 2.9802322387695312e-08,
+  "open_handle_travel_m": 1.0382833212436429,
+  "source_pixel_art": "native image sequence",
+  "frame_handlers_required": false,
+  "native_ray_portal": true,
+  "cached_portal_images_required": false,
+  "saved_quad_view_regions": 4,
+  "engine": "CYCLES",
+  "blend": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene.blend"
+}

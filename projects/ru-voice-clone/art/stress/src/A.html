@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+var Z=HF.RIG.zinaida;
+function room(o){ /* o: k, fx, fy, a (dim), expr, yaw, uid, drop, tilt */
+  var w='';
+  w+='<rect x="-400" y="-300" width="1500" height="900" fill="#d9cdb2"/>';           /* wall */
+  w+=prect(14,22,100,124,8,'#a9c9d6','#8aa9b8',6)+'<rect x="60" y="22" width="8" height="124" fill="#d9cdb2"/><rect x="14" y="78" width="100" height="8" fill="#d9cdb2"/>'; /* window, day */
+  w+=prect(430,12,92,40,8,PAPER,PAPER_SH,4)+tx(476,43,28,'14:40',{fill:'#b4503f'});   /* wall clock card */
+  w+='<g transform="translate(312,-9) scale(.85)">'+Z.draw({uid:'z'+o.uid,pose:'q',state:'error',screen_text:'Удалить tests?',t:.3})+'</g>';
+  w+=vadik(150,238,.85,{yaw:o.yaw,expr:o.expr,uid:'v'+o.uid,tilt:o.tilt||0});
+  if(o.a>0){
+    var cone='<polygon points="447,100 447,184 215,252 96,252 96,100 215,96" fill="#000"/><rect x="448" y="70" width="130" height="130" fill="#000"/>';
+    w+='<defs><mask id="m'+o.uid+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="1500" height="900"><rect x="-400" y="-300" width="1500" height="900" fill="#fff"/>'+cone+'</mask></defs>';
+    w+='<rect x="-400" y="-300" width="1500" height="900" fill="#0e1430" opacity="'+o.a+'" mask="url(#m'+o.uid+')"/>';
+    w+='<polygon points="447,100 447,184 215,252 96,252 96,100 215,96" fill="#bfeaf0" opacity="0.16"/>';
+  }
+  if(o.drop)w+=o.drop;
+  return '<g transform="translate('+(320-o.k*o.fx)+','+(135-o.k*o.fy)+') scale('+o.k+')">'+w+'</g>';
+}
+var drop='<g transform="translate(206,186) scale(1.1)"><path d="M0,-14 C8,-2 10,3 10,7 C10,13 5,17 0,17 C-5,17 -10,13 -10,7 C-10,3 -8,-2 0,-14Z" transform="translate(2,3)" fill="#7fb0c4"/><path d="M0,-14 C8,-2 10,3 10,7 C10,13 5,17 0,17 C-5,17 -10,13 -10,7 C-10,3 -8,-2 0,-14Z" fill="#bfe3ef"/></g>';
+var fr=[
+ {inner:room({uid:1,k:1.18,fx:285,fy:135,a:0,expr:'neutral_anxious',yaw:.45}),cap:['Нейросеть · 14:40, демо в 15:00','Разрешите удалить папку с тестами?']},
+ {inner:room({uid:2,k:1.5,fx:270,fy:165,a:.62,expr:'panic',yaw:.45}),cap:['Вадик · шёпотом, свет гаснет','Да! Нет!']},
+ {inner:room({uid:3,k:2.7,fx:160,fy:170,a:.74,expr:'panic',yaw:.45,drop:drop}),cap:['Вадик · плотный план, экран на лице','Подожди…']},
+ {inner:room({uid:4,k:3.1,fx:165,fy:160,a:.8,expr:'wince',yaw:.45}),cap:['Вадик · зажмурился','Да.']}
+];
+show(sheet('A · «Вырезка»: стресс только постановкой — свет гаснет, наезд, экран на лице',fr));
+</script></body></html>

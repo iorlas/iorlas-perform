@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+var CUR="M0,0 L0,36 L9,28 L15,42 L23,39 L17,25 L29,25 Z";
+function cursor(x,y,o){o=o||{};var k=o.k||1.35;var a=o.a==null?1:o.a;
+  return '<g transform="translate('+x+','+y+') scale('+k+')" opacity="'+a+'">'+(o.ghost?'':'<path d="'+CUR+'" transform="translate(3,4)" fill="#6b6046" opacity=".55"/>')+'<path d="'+CUR+'" fill="'+INK+'"/></g>'}
+function folder(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +ppath('M0,14 Q0,4 10,4 L40,4 Q46,4 50,10 L56,18 L100,18 Q110,18 110,28 L110,84 Q110,94 100,94 L10,94 Q0,94 0,84 Z','#e9c36f','#c49a48',5,6)
+ +'<rect x="14" y="40" width="82" height="34" rx="6" fill="'+PAPER+'"/>'+tx(55,66,25,'tests',{fill:INK})+'</g>'}
+function dlg(o){ /* o: lift 'da'|'net'|null */
+  var w='<rect width="640" height="344" fill="#6f98a3"/>';
+  w+=prect(22,18,432,254,16,PAPER,'#4a727d',9);
+  w+='<path d="M22,34 Q22,18 38,18 L438,18 Q454,18 454,34 L454,58 L22,58 Z" fill="#e6b96b"/>'+tx(238,45,22,'Нейросеть · вопрос',{fill:INK});
+  w+=folder(44,84,1.0);
+  w+=tx(300,112,26,'Удалить папку',{fill:INK})+tx(300,160,50,'tests?',{fill:'#c95b49'})+tx(300,190,17,'Отменить нельзя',{fill:'#8b7f62'});
+  [['da',58,'Да','#e48f7f','#b9675a'],['net',256,'Нет','#93c7a0','#6ea17c']].forEach(function(b){
+    var lift=o.lift===b[0], x=b[1]-(lift?5:0), y=212-(lift?5:0), wd=164+(lift?10:0), ht=48+(lift?6:0);
+    w+=prect(x,y,wd,ht,12,b[3],b[4],lift?10:4)+tx(x+wd/2,y+ht/2+10,30,b[2],{fill:INK});
+  });
+  return w;
+}
+function cut(expr,gx,uid){
+  return prect(478,26,148,198,18,PAPER,'#4a727d',8)+'<rect x="488" y="36" width="128" height="178" rx="10" fill="#bcd0cf"/>'
+   +'<svg x="488" y="36" width="128" height="178" viewBox="-85 -192 170 236" overflow="hidden">'+vadik(0,0,1,{yaw:0,expr:expr,uid:uid,gx:gx,gy:0.2}).replace(/<g transform="[^"]*">/,'<g>')+'</svg>'
+   +prect(478,236,148,34,10,PAPER,'#4a727d',5)+tx(552,261,20,'демо в 15:00',{fill:'#c95b49'});
+}
+function fr(o){return dlg(o)+(o.under||'')+o.cur+cut(o.expr,o.gx,o.uid)}
+var fs=[
+ {inner:fr({lift:null,cur:cursor(380,150),expr:'neutral_anxious',gx:-.5,uid:'b1'}),cap:['Нейросеть · курсор появляется','Разрешите удалить папку с тестами?']},
+ {inner:fr({lift:'da',under:cursor(300,168,{ghost:1,a:.2})+cursor(220,196,{ghost:1,a:.3}),cur:cursor(176,228),expr:'panic',gx:-.8,uid:'b2'}),cap:['Вадик · курсор тянется к «Да»','Да!']},
+ {inner:fr({lift:'net',under:cursor(176,228,{ghost:1,a:.15})+cursor(230,236,{ghost:1,a:.22})+cursor(300,238,{ghost:1,a:.3}),cur:cursor(366,230),expr:'panic',gx:.8,uid:'b3'}),cap:['Вадик · отскок к «Нет»','Нет!']},
+ {inner:fr({lift:null,under:cursor(190,230,{ghost:1,a:.18})+cursor(214,232,{ghost:1,a:.3})+cursor(274,232,{ghost:1,a:.3})+cursor(298,230,{ghost:1,a:.18}),cur:cursor(244,226),expr:'wince',gx:0,uid:'b4'}),cap:['Вадик · курсор дрожит посередине','Подожди… Да.']}
+];
+show(sheet('B · курсор — актёр: бумажный диалог на весь экран, лицо Вадика врезкой',fs));
+</script></body></html>

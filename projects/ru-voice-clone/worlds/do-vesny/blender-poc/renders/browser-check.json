@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "native": {
+    "duration": 12,
+    "width": 1280,
+    "height": 720,
+    "time": 9.1,
+    "src": "http://127.0.0.1:55658/do-vesny/blender-poc/renders/blender-proof.mp4?v=blender-1"
+  },
+  "timestamp_preserved": true,
+  "errors": []
+}

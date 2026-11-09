@@ -1,0 +1,69 @@
+{
+  "north-wall-v1": {
+    "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/north-wall-v1-pbr.glb",
+    "glb_sha256": "16b613425b2c1c3ab3f7c5145be6761482b8457d68130d094a95522e89ae977b",
+    "source_asset": "ithappy.Interior_Realistic.wall_003",
+    "adaptation": "Dimensioned room panel from the owned wall mesh; real Boolean window aperture",
+    "dimensions_m": [
+      8.0,
+      3.20000002618627,
+      0.1599992737174034
+    ],
+    "planar_axes": [],
+    "material_policy": "diffuse-nonmetal-v1"
+  },
+  "west-wall-v1": {
+    "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/west-wall-v1-pbr.glb",
+    "glb_sha256": "6f1d1cc139de1572b89caea9d22bd5509d16ce3d223e2beed46e4740c12de557",
+    "source_asset": "ithappy.Interior_Realistic.wall_003",
+    "adaptation": "Dimensioned side-wall panel from the owned wall mesh",
+    "dimensions_m": [
+      4.5,
+      3.20000002618627,
+      0.1599992737174034
+    ],
+    "planar_axes": [],
+    "material_policy": "diffuse-nonmetal-v1"
+  },
+  "timber-floor-v1": {
+    "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/timber-floor-v1-pbr.glb",
+    "glb_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+    "source_asset": "ithappy.Interior_Realistic.floor_002",
+    "adaptation": "Four original 4m timber tiles joined and trimmed to 8\u00d76m; UV scale retained, not stretched",
+    "dimensions_m": [
+      8.0,
+      1.6659553239151137e-06,
+      6.0
+    ],
+    "planar_axes": [
+      "y"
+    ],
+    "material_policy": "diffuse-nonmetal-v1"
+  },
+  "cross-window-v1": {
+    "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/cross-window-v1-pbr.glb",
+    "glb_sha256": "915232d50d1d6251072b692a0ce852105d79c702113df076c6ed3a7ffe3b7e08",
+    "source_asset": "ithappy.Interior_Realistic.window_002",
+    "adaptation": "Uniform scale 0.78; glass made translucent for the real wall aperture",
+    "dimensions_m": [
+      1.2276824712753296,
+      1.4659866094589233,
+      0.33344437181949615
+    ],
+    "planar_axes": [],
+    "material_policy": "diffuse-nonmetal-v1"
+  },
+  "sectional-radiator-v1": {
+    "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/sectional-radiator-v1-pbr.glb",
+    "glb_sha256": "1807ae3c42d060a852226b01311cb429e7cbb3385fe0027e14e744b1d8e3f4e7",
+    "source_asset": "project-authored",
+    "adaptation": "Nine paired rounded cast-iron sections, two manifolds and an accessible valve; original authored baseline, not a NAS asset",
+    "dimensions_m": [
+      1.5009999871253967,
+      0.7010000310838223,
+      0.17399999499320984
+    ],
+    "planar_axes": [],
+    "material_policy": "diffuse-nonmetal-v1"
+  }
+}

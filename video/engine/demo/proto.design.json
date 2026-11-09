@@ -1,0 +1,80 @@
+{
+  "schema": "scene-design/2",
+  "stage": {
+    "H": 500,
+    "floor": 620
+  },
+  "cast": {
+    "kristina": {
+      "rig": "proto@0.1.0",
+      "char": {
+        "look": "kristina",
+        "body": "adult_f"
+      },
+      "expr": "neutral",
+      "pose": "stand"
+    },
+    "friend": {
+      "rig": "proto@0.1.0",
+      "char": {
+        "look": "friend",
+        "body": "adult_f",
+        "height": 0.95
+      },
+      "expr": "neutral",
+      "pose": "stand"
+    }
+  },
+  "sets": {
+    "proto_stage": {
+      "objects": [],
+      "characters": {
+        "kristina": {
+          "x": 0.8,
+          "scale": 1.25
+        },
+        "friend": {
+          "x": 1.75,
+          "scale": 1.25
+        }
+      }
+    }
+  },
+  "scenes": {
+    "Proto looks": {
+      "set": "proto_stage",
+      "shots": [
+        {
+          "id": "proto.1",
+          "beats": [
+            1,
+            2
+          ],
+          "frame": "wide",
+          "view": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "cast": [
+            "kristina",
+            "friend"
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "beat": 2,
+          "actor": "kristina",
+          "expr": "smile"
+        },
+        {
+          "beat": 2,
+          "actor": "friend",
+          "expr": "smile"
+        }
+      ]
+    }
+  }
+}

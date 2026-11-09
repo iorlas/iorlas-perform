@@ -1,0 +1,221 @@
+{
+  "assets": [
+    {
+      "id": "film.exterior-floor.v1",
+      "kind": "floor",
+      "name": "L-shaped apartment timber floor",
+      "aliases": [
+        "l-shaped apartment timber floor",
+        "timber",
+        "planks",
+        "exterior-cutout"
+      ],
+      "features": [
+        "timber",
+        "planks",
+        "exterior-cutout"
+      ],
+      "appearance": {
+        "description": "L-shaped apartment timber floor",
+        "analogy": "An apartment floor ending at an exterior corner: no floor occupies the street behind the mysterious door",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        8.0,
+        1.6659553239151137e-06,
+        5.25
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.exterior-floor.v1.glb",
+      "glb_sha256": "dfa83c77ac42c0ade4250bf2c71dc6958b49d3d4725883f6f9a1717e53c5a773",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [
+        "y"
+      ],
+      "review_status": "candidate",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.floor_002",
+        "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "architecture": {
+        "world_origin_m": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      }
+    },
+    {
+      "id": "film.exterior-window-wall.v1",
+      "kind": "environment",
+      "name": "Short exterior wall with existing window aperture",
+      "aliases": [
+        "short exterior wall with existing window aperture",
+        "plaster",
+        "window-aperture",
+        "exterior-corner"
+      ],
+      "features": [
+        "plaster",
+        "window-aperture",
+        "exterior-corner"
+      ],
+      "appearance": {
+        "description": "Short exterior wall with existing window aperture",
+        "analogy": "A window wall ending at the apartment exterior corner; street continues beyond it",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        4.200000286102295,
+        3.1999998092651367,
+        0.15999921411275864
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.exterior-window-wall.v1.glb",
+      "glb_sha256": "713b33807ff71436188c17c420c90c650ff29a43a3af78427acf8a73ea43225f",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "candidate",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.wall_003",
+        "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "architecture": {
+        "world_origin_m": [
+          -1.8999998569488525,
+          0.0,
+          -3.3527612686157227e-08
+        ]
+      }
+    },
+    {
+      "id": "film.pocket-shell.v1",
+      "kind": "environment",
+      "name": "Warm room shell in a separate render space",
+      "aliases": [
+        "warm room shell in a separate render space",
+        "timber",
+        "plaster",
+        "separate-space"
+      ],
+      "features": [
+        "timber",
+        "plaster",
+        "separate-space"
+      ],
+      "appearance": {
+        "description": "Warm room shell in a separate render space",
+        "analogy": "A floor, three plaster walls and ceiling; this geometry exists only in the portal destination World3D",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        4.039999961853027,
+        3.259999990463257,
+        2.549999952316284
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.pocket-shell.v1.glb",
+      "glb_sha256": "988a419187253016cc15d94160fed7e5b8ea1d84e4a74abc84b23ea52271537c",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "candidate",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.floor_002",
+        "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "architecture": {
+        "world_origin_m": [
+          2.0999999046325684,
+          0.0,
+          -1.0149999856948853
+        ]
+      }
+    },
+    {
+      "id": "film.winter-street.v1",
+      "kind": "environment",
+      "name": "Snowy pavement and opposite apartment facades",
+      "aliases": [
+        "snowy pavement and opposite apartment facades",
+        "snow",
+        "pavement",
+        "road",
+        "opposite-facades"
+      ],
+      "features": [
+        "snow",
+        "pavement",
+        "road",
+        "opposite-facades"
+      ],
+      "appearance": {
+        "description": "Snowy pavement and opposite apartment facades",
+        "analogy": "Snow-covered ground directly behind the exterior wall, a kerb/asphalt lane and repeated windows on the opposite street",
+        "materials": "Authored snow, paving, asphalt and facade materials",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        35.80000019073486,
+        6.339999616146088,
+        15.75
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.winter-street.v1.glb",
+      "glb_sha256": "7a5064b8247893a21af09d08fa0b1cf63c311c32eb3c3e437e387449fe346440",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "candidate",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09"
+      },
+      "provenance": {
+        "author": "Project-authored geometry",
+        "source": "asset-library/tools/build_impossible_set.py",
+        "license": "project-owned"
+      },
+      "architecture": {
+        "world_origin_m": [
+          -2.0999999046325684,
+          -0.4399999976158142,
+          -7.625
+        ]
+      }
+    }
+  ]
+}

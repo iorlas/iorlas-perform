@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#3b3768}svg{display:block}</style><div id=c></div>
+<script>
+var P={ink:'#231f3a',indigo:'#3b3768',roseD:'#a85a73',apr:'#f0a874',cream:'#f6e7cc',creamD:'#cdb592'};
+var F="font-family:'Arial Black','Arial Rounded MT Bold',Arial;font-weight:900";
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function lerp(a,b,w){return a+(b-a)*w}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function eo(x){x=clamp(x,0,1);return 1-Math.pow(1-x,3)}
+var T_SLAP=0.55,T_PEEK=1.4,T_UP=1.65,T_PRESS=1.95;
+function T(t,x,y,s,f){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+f+'" text-anchor="middle" style="'+F+'">'+t+'</text>'}
+function frame(t){
+  // plate: impact kick on slap, small kick on press
+  var u=t-T_SLAP, dy=0, rk=0;
+  if(u>0){dy+=11*Math.exp(-u*14)*Math.cos(u*30);rk+=1.2*Math.exp(-u*10)*Math.cos(u*24)}
+  var v=t-T_PRESS; if(v>0){dy+=4*Math.exp(-v*16)*Math.cos(v*34)}
+  var pr=-3+rk;
+  // strip
+  var show=t>=T_SLAP, sc=1, sd=14, sdy=16, rot=1.5;
+  if(show){
+    var a=(t-T_SLAP)/0.11;                 // flight 0..1
+    if(a<1){sc=lerp(1.45,1,a*a);sd=lerp(40,14,a);sdy=lerp(46,16,a);rot=lerp(9,1.5,a)}
+    else{var b=t-T_SLAP-0.11;sc=1-0.035*Math.exp(-b*18)*Math.cos(b*40)}
+  }
+  // corner peel (bottom-left): c px folded
+  var c=0;
+  if(t>T_PEEK&&t<T_UP)c=64*eo((t-T_PEEK)/0.22);
+  else if(t>=T_UP&&t<T_PRESS)c=64;
+  else if(t>=T_PRESS&&t<T_PRESS+0.07)c=64*(1-ease((t-T_PRESS)/0.07));
+  var SX=640+30,SY=250,SW=540,SH=150;        // strip rect (plate-local space, before plate rotation)
+  var x0=SX-SW/2,y0=SY-SH/2,x1=SX+SW/2,y1=SY+SH/2;
+  var poly='M'+(x0+60)+' '+y0+' H'+(x1-60)+' Q'+x1+' '+y0+' '+x1+' '+(y0+60)+' V'+(y1-60)+' Q'+x1+' '+y1+' '+(x1-60)+' '+y1+' H'+(x0+(c>0?c:60))+
+   (c>0?' L'+x0+' '+(y1-c)+' V'+(y0+60):' Q'+x0+' '+y1+' '+x0+' '+(y1-60)+' V'+(y0+60))+' Q'+x0+' '+y0+' '+(x0+60)+' '+y0+' Z';
+  var strip='';
+  if(show){
+    var fold=c>0?'<path d="M'+x0+' '+(y1-c)+' L'+(x0+c)+' '+y1+' L'+(x0+c)+' '+(y1-c)+' Z" fill="'+P.creamD+'" stroke="'+P.creamD+'" stroke-width="6" stroke-linejoin="round"/>':'';
+    var foldSh=c>0?'<path d="M'+x0+' '+(y1-c)+' L'+(x0+c)+' '+y1+' L'+(x0+c)+' '+(y1-c)+' Z" fill="'+P.ink+'" stroke="'+P.ink+'" stroke-width="6" stroke-linejoin="round" transform="translate(10,12)"/>':'';
+    strip='<g transform="rotate('+rot+' '+SX+' '+SY+') translate('+SX+','+SY+') scale('+sc+') translate('+(-SX)+','+(-SY)+')">'
+     +'<path d="'+poly+'" fill="'+P.ink+'" transform="translate('+sd+','+sdy+')"/>'+foldSh
+     +'<path d="'+poly+'" fill="'+P.apr+'"/>'+fold+T('СЕНЬОР',SX,SY+36,104,P.ink)+'</g>';
+  }
+  var plate='<g transform="translate(0,'+dy+') rotate('+pr+' 640 360)">'
+   +'<rect x="164" y="176" width="980" height="380" rx="60" fill="'+P.ink+'"/><rect x="150" y="160" width="980" height="380" rx="60" fill="'+P.cream+'"/>'
+   +T('ДЖУНИОР',640,SY+36,110,P.roseD)+strip+T('ВАДИК',640,490,170,P.ink)+'</g>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="'+P.indigo+'"/>'+plate+'</svg>';
+}
+window.frame=frame;window.__ok=1;
+</script>

@@ -3,6 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveWorld } from "./world.mjs";
 import { verifyRig, sceneCacheKey, sha } from "./rig_lock.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -27,12 +28,17 @@ export function stageRigs(publicDir, facts, rigsRoot = RIGS_ROOT) {
 
 /** Fill kind/art on each actor from its rig manifest. */
 export function enrichActors(shots, facts) {
+  shots.world=resolveWorld(shots.world);
   for (const a of shots.actors) {
     const f = facts.find((x) => `${x.id}@${x.version}` === a.rig);
     if (!f) throw new Error(`actor ${a.id}: rig ${a.rig} not verified`);
     if (!a.kind) a.kind = f.manifest.body_type === "object" ? "object" : "character";
+    if(f.id==="proto")a.world=resolveWorld(a.world||shots.world);
     a.art = f.manifest.module.file;
     a.also = f.manifest.module.also || []; // extra files loaded after the module, in order (proto looks)
+  }
+  for(const shot of shots.shots||[])for(const c of [...(shot.cast||[]),...(shot.inset?.cast||[])]){
+    if(typeof c==='object'&&c.world)c.world=resolveWorld(c.world)
   }
   return shots;
 }

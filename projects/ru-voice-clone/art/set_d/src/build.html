@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script src="rigs.js"></script><script src="lib.js"></script>
+<script>
+/* Set D: server room (former storeroom). One object list, two light variants (night / day). */
+var MODE='night',OBJS={},ORDER=[],Z=0;
+var SZ=1.1,X0=710,Y0=650-478*1.1;            /* Zinaida rig: local (0,478)=floor -> scene (870,650) */
+var VX=390,VY=222,VS=.7;            /* Vadik rig: neck base; feet at VY+612*VS = 650 */
+var FLOOR_Y=650,JUNCTION=540;
+var PAL={night:{wall:'#2d3350',wallS:'#262b46',dado:'#292e49',rail:'#23283f',base:'#222740',floor:'#1f2339',floorS:'#171b2e',shadow:'#141829',pane:'#121830',paneB:'#1a2140'},
+         day:{wall:'#d3d6cb',wallS:'#c5c9bd',dado:'#c4c8bc',rail:'#b3b8ab',base:'#aeb3a7',floor:'#bcc0bf',floorS:'#a3a8a9',shadow:'#8e9496',pane:'#dfe5e8',paneB:'#cdd5d9'}};
+function P(){return PAL[MODE]}
+function night(){return MODE=='night'}
+function reg(id,layer,bbox,desc,fn,o){o=o||{};var full='setD_server_'+id;
+  var svg=fn();if(!OBJS[full]){OBJS[full]={id:full,layer:layer,z:Z++,bbox:bbox,desc:desc,lit:!!o.lit,svg:{}};for(var k in o)if(k!='lit')OBJS[full][k]=o[k];ORDER.push(full)}
+  OBJS[full].svg[MODE]=svg}
+var CAST_HTML='';
+function wrapLit(svg,lit){return lit?'':svg}
+function G(layer){var s='',lit='';ORDER.forEach(function(id){var o=OBJS[id];if(o.layer!=layer)return;var v=o.svg[MODE];if(v==null||v==='')return;
+  if(o.lit)lit+=v;else s+=(o.filtered===false?v:'<g'+(night()?' filter="url(#'+(o.layer=='cast'?'castF':'nightF')+')"':'')+'>'+v+'</g>')});return s+lit}
+function genObjs(){
+var p=P();
+/* ---------- bg: room shell ---------- */
+reg('wall','bg',[0,0,1280,540],'back wall, flat colour + one top band',function(){return '<rect width="1280" height="540" fill="'+p.wall+'"/><rect width="1280" height="22" fill="'+p.wallS+'"/>'},{filtered:false});
+reg('dado','bg',[0,372,1280,156],'oil-paint lower wall band + rail (storeroom)',function(){return '<rect y="380" width="1280" height="148" fill="'+p.dado+'"/><rect y="372" width="1280" height="8" fill="'+p.rail+'"/>'},{filtered:false});
+reg('baseboard','bg',[0,528,1280,12],'baseboard = wall/floor junction y540',function(){return '<rect y="528" width="1280" height="12" fill="'+p.base+'"/>'},{filtered:false});
+reg('floor','bg',[0,540,1280,180],'one flat floor plane; every foot line sits between y540 and y720; cast feet y650',function(){return '<rect y="540" width="1280" height="180" fill="'+p.floor+'"/>'},{filtered:false});
+/* window «запасной выход» */
+reg('window','bg',[548,30,124,172],'narrow storeroom window = the «запасной выход», sill at 0.85 H; night: dark courtyard + 3 lit squares, day: grey sky + pale block',function(){
+  var fr=night()?'#b9bcae':'#e8e8de',fs=night()?'#9a9c90':'#bfc2b4',s='';
+  s+=prect(560,34,100,132,3,fr,fs,4);
+  s+='<rect x="569" y="43" width="82" height="114" fill="'+p.pane+'"/>';
+  if(night())s+='<rect x="575" y="116" width="22" height="41" fill="'+p.paneB+'"/><rect x="619" y="100" width="26" height="57" fill="'+p.paneB+'"/><rect x="582" y="128" width="6" height="7" fill="#d9b86a"/><rect x="628" y="112" width="6" height="7" fill="#d9b86a"/><rect x="632" y="128" width="6" height="7" fill="#d9b86a"/>';
+  else s+='<rect x="575" y="116" width="36" height="41" fill="'+p.paneB+'"/><rect x="616" y="102" width="30" height="55" fill="'+p.paneB+'"/>';
+  s+='<rect x="607" y="43" width="6" height="114" fill="'+fr+'"/><rect x="569" y="97" width="82" height="6" fill="'+fr+'"/>';
+  s+=prect(550,164,120,10,2,night()?'#c6c8ba':'#f0efe6',night()?'#9a9c90':'#c3c6b8',3);
+  return s});
+reg('window_plate','bg',[566,180,88,13],'small label-maker plate under the window «ЗАПАСНОЙ ВЫХОД» (tone-on-tone, quiet)',function(){return '<rect x="568" y="182" width="84" height="11" fill="'+(night()?'#a7aa9e':'#bdc1b4')+'"/>'+tx(610,190.5,6.4,'ЗАПАСНОЙ ВЫХОД',night()?'#8a8d82':'#979c8e',{w:700})},{quiet_text:'ЗАПАСНОЙ ВЫХОД'});
+reg('window_light','bg',[430,540,300,110],'one flat translucent light patch on the floor under the window (night: cold, day: grey)',function(){
+  return '<path d="M520 546 H700 L655 646 H455Z" fill="'+(night()?'#e9b86a':'#ffffff')+'" fill-opacity="'+(night()?'.11':'.28')+'"/>'},{filtered:false});
+/* wall objects */
+reg('cleaning_sheet','bg',[100,50,64,86],'old cleaning rota sheet, quiet, tone-on-tone',function(){
+  var s=prect(190,150,60,80,2,'#e7e4d2','#bdbaa6',3);s+='<rect x="212" y="146" width="16" height="7" fill="#c8c4ae"/>'+tx(220,166,6,'ГРАФИК УБОРКИ','#a4a08b',{w:800});
+  for(var i=0;i<5;i++)s+='<rect x="196" y="'+(176+i*10)+'" width="48" height="6" fill="'+(i%2?'#dddac6':'#d3d0ba')+'"/>';
+  return '<g transform="translate(-90,-100)">'+s+'</g>'},{quiet_text:'ГРАФИК УБОРКИ + Пн-Пт'});
+reg('fire_extinguisher','bg',[180,280,70,170],'wall-hung fire extinguisher on a bracket: red body, dark head + hose, small label «ОП-4»',function(){
+  var s='<rect x="256" y="370" width="48" height="9" fill="#4a4f5e"/>';
+  s+=ppath('M296 336 Q312 344 308 380','none','none');
+  s+='<path d="M292 336 Q312 340 310 384" stroke="#2c303c" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="302" y="380" width="12" height="9" rx="2" fill="#2c303c"/>';
+  s+=prect(262,340,36,84,10,'#b5483a','#8f362b',4);
+  s+=prect(272,326,18,16,3,'#2c303c',null)+'<rect x="262" y="328" width="34" height="6" rx="2" fill="#3b4254"/>';
+  s+='<rect x="266" y="370" width="28" height="30" fill="#f1ead2"/>'+tx(280,383,8,'ОП-4','#a63e30',{w:800})+'<rect x="268" y="388" width="24" height="8" fill="#d8cfae"/>';
+  s+='<rect x="256" y="378" width="48" height="7" fill="#4a4f5e"/>';
+  return '<g transform="translate(215,440) scale(1.4) translate(-280,-424)">'+s+'</g>'},{story:'огнетушитель ОП-4'});
+reg('wall_socket','bg',[1236,498,24,24],'wall socket for the heater cord',function(){return prect(1236,498,22,24,3,'#e9e6d6','#b9b6a2',2)+'<rect x="1242" y="504" width="10" height="5" fill="#3b4254"/><rect x="1242" y="512" width="10" height="5" fill="#3b4254"/>'});
+/* shelf with the party leftovers */
+reg('shelf','bg',[1034,86,222,132],'wall shelf: two boards + brackets (holds the prize tin, bottle, pie)',function(){
+  var w='#8a7650',ws='#6e5c3e',s='';
+  [270,372].forEach(function(y){s+=prect(1036,y,214,10,2,w,ws,3)+'<path d="M1056 '+(y+10)+' h22 l-22 26z M1210 '+(y+10)+' h22 l0 26z" fill="'+ws+'"/>'});
+  return '<g transform="translate(0,-176)">'+s+'</g>'});
+reg('tin_tushonka','bg',[1066,44,60,52],'THE PRIZE: tin of тушёнка with a red label «ТУШЁНКА» (story text, sharp), on the top board',function(){
+  var s=prect(1070,226,52,44,5,'#c9cfd2','#9aa3a8',3)+prect(1066,222,60,8,2,'#9aa3a8',null)+'<rect x="1070" y="236" width="52" height="24" fill="#b5483a"/>';
+  s+=tx(1096,252,9.2,'ТУШЁНКА','#f6ecd2',{w:800});s+='<path d="M1086 232 h20 l-3 4 h-14z" fill="#e0b24a"/>';
+  return '<g transform="translate(0,-176)">'+s+'</g>'},{story_text:'ТУШЁНКА',prop:'prize'});
+reg('bottle_empty','bg',[1070,128,30,68],'empty bottle from the party (green glass, label, no cap) on the lower board',function(){
+  var s0=prect(1072,332,26,40,4,'#6a8f5a','#4f7040',3)+prect(1080,310,10,24,3,'#6a8f5a','#4f7040',2)+'<rect x="1078" y="306" width="14" height="5" fill="#4f7040"/><rect x="1074" y="346" width="22" height="14" fill="#efe6c8"/>';return '<g transform="translate(0,-178)">'+s0+'</g>'},{prop:'party bottle'});
+reg('pie_half','bg',[1118,148,112,50],'half-eaten pie on a paper plate: crust dome, the left half bitten away: big cut face with red filling + cream layer, crumbs',function(){
+  var s='<path d="M1116 372 H1228 L1222 361 H1122Z" fill="#f4f0e2"/>';
+  s+=ppath('M1170 362 V346 Q1182 332 1200 332 Q1216 334 1222 348 V362Z','#d9a066','#b8844c',3,4);
+  s+='<path d="M1130 362 V350 L1170 340 V362Z" fill="#c24a3a"/><path d="M1130 350 L1170 340 V348 L1130 358Z" fill="#f1d9a8"/><path d="M1130 358 L1170 348 V353 L1130 363Z" fill="#8f2f26"/>';
+  s+='<rect x="1124" y="358" width="5" height="4" fill="#d9a066"/><rect x="1132" y="364" width="4" height="3" fill="#d9a066"/>';
+  return '<g transform="translate(0,-178)">'+s+'</g>'},{prop:'pie'});
+/* floor stuff: bucket + mop, heater */
+reg('bucket_mop','mid',[26,150,170,470],'mop in a mustard bucket leaning on the wall: bucket on the floor (base y610), mop stick resting on the wall',function(){
+  var s='<path d="M64 604 H146 L152 614 H58Z" fill="'+p.shadow+'" fill-opacity=".55"/>';
+  var st='<path d="M92 510 L52 160" stroke="#8b6f4a" stroke-width="12" transform="translate(4,4)"/><path d="M92 510 L52 160" stroke="#b79569" stroke-width="12"/>';
+  s+=ppath('M82 540 Q112 520 124 546 L134 574 Q108 586 78 572Z','#d6d3c6','#aeab9d',3,4);
+  s+=ppath('M70 560 H146 L138 612 H78Z','#ebb64e','#c99a38',4,4)+'<rect x="66" y="552" width="84" height="10" rx="3" fill="#c99a38"/><rect x="82" y="578" width="52" height="12" fill="#f3d27e"/>';
+  s+='<path d="M72 556 Q108 512 144 556" stroke="#6b717a" stroke-width="4" fill="none"/>';
+  return st+'<g transform="translate(108,612) scale(1.85) translate(-108,-612)">'+s+'</g>'},{prop:'bucket+mop'});
+reg('heater','mid',[990,510,230,150],'space heater on the floor: box + two fat slots + feet; night: slots glow amber (own overlay)',function(){
+  var s='<path d="M1068 640 H1190 L1200 654 H1058Z" fill="'+p.shadow+'" fill-opacity=".55"/>';
+  s+=prect(1074,566,106,64,8,'#cbd0cf','#9ea6a8',4)+'<rect x="1086" y="578" width="62" height="14" rx="4" fill="#5a6270"/><rect x="1086" y="598" width="62" height="14" rx="4" fill="#5a6270"/><rect x="1156" y="580" width="16" height="16" rx="3" fill="#b5483a"/><rect x="1084" y="630" width="22" height="8" fill="#4a4f5e"/><rect x="1148" y="630" width="22" height="8" fill="#4a4f5e"/>';
+  return '<g transform="translate(1125,644) scale(1.36) translate(-1128,-640)">'+s+'</g>'},{prop:'heater'});
+reg('cord_heater','bg',[1190,520,70,108],'heater cord up the wall to the socket',function(){return '<path d="M1196 617 Q1250 622 1250 570 L1249 526" stroke="#20222a" stroke-width="5" fill="none"/>'});
+reg('cord_wall_to_desk','bg',[316,506,122,100],'Зинаида power cord: continues the rig cable (ends x694,y615) to a socket at the left baseboard',function(){
+  return '<path d="M434 596 C400 600 340 592 330 548 L329 534" stroke="#20222a" stroke-width="5" fill="none"/><rect x="318" y="508" width="22" height="26" rx="3" fill="'+(night()?'#b9bcae':'#e9e6d6')+'"/><rect x="324" y="514" width="10" height="5" fill="#3b4254"/><rect x="324" y="522" width="10" height="5" fill="#3b4254"/>'});
+/* ---------- mid: Зинаида rig + her desk props ---------- */
+reg('zinaida_rig','mid',[700,360,330,300],'Зинаида 1.0.0 frozen rig: desk + CRT + tower + keyboard + power strip + cord, front view, state off (screen is an overlay), led off (own LED overlay), scale .7',function(){
+  return '<g transform="translate('+X0+','+Y0+') scale('+SZ+')">'+HF.RIG.zinaida.draw({uid:'zd'+MODE,pose:'front',state:'off',led:'off',t:.3})+'</g>'},{slot:'zinaida'});
+function L(inner){return '<g transform="translate('+X0+','+Y0+') scale('+SZ+')">'+inner+'</g>'}
+reg('tower_label_inv','mid',[900,578,60,16],'label-maker tape on the tower «ИНВ. 0417» (cassette-era Dymo strip, dark tape cream letters)',function(){
+  return L('<rect x="48" y="373" width="70" height="20" fill="#2b2b36" transform="translate(2,2.5)" opacity=".5"/><rect x="48" y="373" width="70" height="20" fill="#2b2b36"/>'+tx(83,388,12,'ИНВ. 0417','#efe6c8',{w:800}))},{story_text:'ИНВ. 0417'});
+reg('party_hat','mid',[920,350,34,46],'paper corporate-party hat on the CRT: cone, mustard band, square pom (no circle)',function(){
+  return L('<g transform="translate(16,0) rotate(-10 132 112)"><path d="M112 112 L152 112 L132 60Z" fill="#c78986" transform="translate(3,4)"/><path d="M112 112 L152 112 L132 60Z" fill="#e0a9a6"/><path d="M118 98 L146 98 L152 112 L112 112Z" fill="#ebb64e"/><rect x="128" y="52" width="9" height="9" fill="#fbf6e6"/></g>')},{story:'шапка с корпоратива'});
+reg('desk_lamp','mid',[750,330,70,130],'desk lamp (clear object): dark base plate, two-segment teal arm with a square joint, mustard trapezoid shade with a bright underside; night ON, day off',function(){
+  var s='<rect x="-170" y="244" width="40" height="9" rx="2" fill="#1f3a40"/><rect x="-160" y="238" width="20" height="8" fill="#2f6b73"/>';
+  s+='<path d="M-152 240 L-146 240 L-136 190 L-142 190Z" fill="#235057"/><rect x="-146" y="184" width="14" height="14" fill="#1f3a40"/>';
+  s+='<path d="M-140 192 L-134 186 L-114 160 L-120 156Z" fill="#2f6b73"/>';
+  s+='<path d="M-138 142 L-90 154 L-102 186 L-142 174Z" fill="#c99a38" transform="translate(3,4)"/><path d="M-138 142 L-90 154 L-102 186 L-142 174Z" fill="#ebb64e"/>';
+  s+='<path d="M-142 174 L-102 186 L-104 191 L-143 179Z" fill="'+(night()?'#fff0b8':'#d8d6c4')+'"/>';
+  return L(s)},{prop:'desk lamp'});
+reg('thermos','mid',[792,458,16,34],'thermos on the desk (dark green, steel cap)',function(){
+  return L('<rect x="-122" y="214" width="22" height="36" rx="4" fill="#3e5a48" transform="translate(2,2)"/><rect x="-122" y="214" width="22" height="36" rx="4" fill="#4f7060"/><rect x="-124" y="208" width="26" height="9" rx="2" fill="#aab8c0"/>')},{prop:'thermos'});
+reg('mug_ring','mid',[880,236,40,40],'cream mug with a brown ring stain, seated on the CRT top surface with a flat shadow (the tower is under the desk)',function(){
+  return L('<rect x="78" y="110" width="34" height="5" rx="2" fill="#7a6a4a" fill-opacity=".55"/><rect x="80" y="86" width="26" height="25" rx="4" fill="#bfa27a" transform="translate(3,2)"/><rect x="80" y="86" width="26" height="25" rx="4" fill="#efe6c8"/><path d="M106 92 H113 Q117 92 117 97 V102 Q117 107 113 107 H106" stroke="#efe6c8" stroke-width="5" fill="none"/><rect x="84" y="90" width="18" height="8" fill="#7a5a2e"/>')},{prop:'mug'});
+reg('tower_ports','mid',[766,498,40,10],'row of 3 tiny port slots on the tower front, tone-on-tone, left of the LED',function(){
+  return L('<rect x="48" y="355" width="11" height="5" rx="1.5" fill="#a8996a"/><rect x="62" y="355" width="11" height="5" rx="1.5" fill="#a8996a"/><rect x="76" y="355" width="11" height="5" rx="1.5" fill="#a8996a"/>')},{});
+reg('cable_bundle','mid',[820,540,130,100],'neat cable bundle with two cream ties from the tower back to the cable box',function(){
+  return L('<path d="M122 436 C160 436 190 450 214 470" stroke="#14161c" stroke-width="9" fill="none" transform="translate(2,3)" opacity=".5"/><path d="M122 436 C160 436 190 450 214 470" stroke="#20222a" stroke-width="9" fill="none"/><rect x="146" y="434" width="6" height="12" fill="#efe6c8" transform="rotate(8 149 440)"/><rect x="184" y="445" width="6" height="12" fill="#efe6c8" transform="rotate(30 187 451)"/>')},{prop:'cable bundle'});
+reg('cable_box','mid',[950,590,84,64],'cardboard box of cables on the floor, flaps open, cable loops and a plug sticking out, tone-on-tone label «КАБЕЛИ»',function(){
+  var s='<path d="M952 652 H1030 L1036 660 H946Z" fill="'+p.shadow+'" fill-opacity=".5"/>';
+  s+=ppath('M956 606 H1030 L1026 652 H960Z','#b98f5e','#98724a',4,4)+'<path d="M956 606 L944 594 H968 L978 606Z" fill="#a47a4c"/><path d="M1030 606 L1044 596 H1018 L1008 606Z" fill="#a47a4c"/>';
+  s+='<path d="M966 606 Q972 584 986 596 Q992 604 984 606" stroke="#20222a" stroke-width="5" fill="none"/><path d="M1000 606 Q1010 580 1022 592" stroke="#3b4254" stroke-width="5" fill="none"/><rect x="1006" y="584" width="9" height="12" fill="#e9e6d6"/>';
+  s+='<rect x="968" y="622" width="50" height="14" fill="#d9c49a"/>'+tx(993,632.5,7,'КАБЕЛИ','#9b8660',{w:800});
+  return s},{quiet_text:'КАБЕЛИ'});
+reg('no_smoking_sign','bg',[470,84,52,64],'faded «Не курить» wall sign: pale square, faded red bar + cigarette block, tiny tone-on-tone text',function(){
+  var s=prect(472,86,46,46,3,'#e4e0cf','#bdb9a5',3)+'<rect x="480" y="104" width="30" height="8" fill="#cfc9b4"/><rect x="480" y="104" width="9" height="8" fill="#cfb08e"/><path d="M482 96 L510 120 L506 124 L478 100Z" fill="#c98e84"/>';
+  s+='<rect x="474" y="136" width="42" height="9" fill="#ddd9c6"/>'+tx(495,143.5,5.6,'НЕ КУРИТЬ','#aca893',{w:700});
+  return s},{quiet_text:'НЕ КУРИТЬ (faded)'});
+/* ---------- cast ---------- */
+reg('vadik_shadow','mid',[360,640,130,26],'flat contact shadow under Вадик',function(){return '<path transform="translate('+(VX-420)+',0)" d="M372 642 H476 L490 662 H358Z" fill="'+p.shadow+'" fill-opacity=".6"/>'},{filtered:false});
+reg('vadik_slot','cast',[380,100,80,560],'Вадик slot: vadik@1.2.0 stand_still, expr side_glance (looks right toward the LED), scale .7, neck base (420,222), feet y650',function(){
+  var st={ch:'vadik_cut',uid:'vd'+MODE,pose:JSON.parse(JSON.stringify(HF.POSES.stand_still)),expr:JSON.parse(JSON.stringify(HF.EXPR.side_glance)),mouth:0,gaze:{x:0,y:0,cam:0},key:1,stand:true,t:.6,shake:{x:0,y:0,r:0}};
+  return '<g transform="translate('+VX+','+VY+') scale('+VS+')">'+HF.drawActor(st)+'</g>'},{slot:'vadik',cast:true});
+/* ---------- light overlays (never filtered) ---------- */
+function L2(i){return '<g transform="translate('+X0+','+Y0+') scale('+SZ+')">'+i+'</g>'}
+reg('light_crt_glow_wall','bg',[740,170,220,260],'cool CRT glow on the wall behind the monitor (night only)',function(){
+  return night()?L2('<rect x="40" y="64" width="176" height="176" rx="18" fill="#7fd0d6" fill-opacity=".07"/>'):''},{filtered:false});
+reg('light_lamp_wall','bg',[540,180,200,170],'warm lamp spill on the wall behind the desk (night only)',function(){
+  return night()?L2(''):''},{filtered:false});
+reg('light_lamp_cone','light',[520,300,260,150],'desk-lamp: soft rounded-trapezoid pool on the desk top (night only, low opacity, one tone)',function(){
+  if(!night())return '';
+  return L2('<path d="M-162 230 Q-162 224 -152 224 H14 Q24 224 27 232 L38 262 Q40 268 32 268 H-168 Q-178 268 -174 260Z" fill="#f3c46a" fill-opacity=".27"/>')},{lit:true});
+reg('light_crt_desk','light',[760,350,160,40],'cool CRT patch on the desk in front of the monitor (night only)',function(){
+  return night()?L2('<path d="M66 228 H196 L212 268 H50Z" fill="#7fd0d6" fill-opacity=".14"/>'):''},{lit:true});
+reg('light_led_tower','light',[760,480,120,170],'amber LED on the tower: one small rounded lens (1/6 of the tower width) + one soft flat glow; dead (grey) by day',function(){
+  if(!night())return L2('<rect x="100" y="354" width="14" height="8" rx="3" fill="#8a8a76"/>');
+  return L2('<rect x="90" y="347" width="34" height="22" rx="9" fill="#f3b04a" fill-opacity=".16"/><rect x="100" y="354" width="14" height="8" rx="3" fill="#ffc468"/>')},{lit:true,story:'amber LED = Зинаида alive'});
+reg('light_led_floor','bg',[700,540,300,110],'amber LED spill: wall glow behind the tower + floor patch (night only)',function(){
+  return night()?L2('<path d="M44 300 Q44 286 58 286 H122 Q136 286 136 300 L148 440 H32Z" fill="#f3b04a" fill-opacity=".10"/>')+'<path d="M786 650 H900 L930 666 H760Z" fill="#f3b04a" fill-opacity=".13"/>':''},{filtered:false});
+reg('light_heater','light',[990,510,230,160],'heater: glowing slots (night only) + warm floor patch',function(){
+  if(!night())return '';
+  return '<g transform="translate(1125,644) scale(1.36) translate(-1128,-640)"><rect x="1086" y="578" width="62" height="14" rx="4" fill="#f08a3a"/><rect x="1086" y="598" width="62" height="14" rx="4" fill="#f08a3a"/><path d="M1060 646 H1010 L1022 666 H1072Z" fill="#f08a3a" fill-opacity=".16"/></g>'},{lit:true});
+reg('light_rim_vadik','light',[360,100,130,560],'warm rim light on Вадика, lamp side (desk lamp): amber silhouette edge, night only',function(){
+  if(!night())return '';
+  var st={ch:'vadik_cut',uid:'vr',pose:JSON.parse(JSON.stringify(HF.POSES.stand_still)),expr:JSON.parse(JSON.stringify(HF.EXPR.side_glance)),mouth:0,gaze:{x:0,y:0,cam:0},key:1,stand:true,t:.6,shake:{x:0,y:0,r:0}};
+  return '<defs><clipPath id="rimclip"><rect x="'+(VX+22)+'" y="0" width="200" height="440"/></clipPath></defs><g clip-path="url(#rimclip)"><g filter="url(#rimF)"><g transform="translate('+VX+','+VY+') scale('+VS+')">'+HF.drawActor(st)+'</g></g></g>'},{lit:true,cast_light:true});
+reg('overlay_crt_chat','overlay',[795,264,100,92],'CRT screen = the AI chat (neyroset chat_window, lines being typed), clipped to the glass; day: dead glass',function(){
+  var gx=77,gy=127,gw=90,gh=84;
+  if(!night())return L2('<path d="M84 134 L110 134 L90 160Z" fill="#2c3a44" fill-opacity=".5"/>');
+  var CH=[{from:'user',text:'Правило раз. Врать — только про опыт.'},{from:'ai',text:'Записала. Правило раз.',expr:'cheerful'},{from:'user',text:'Правило два. Мама звонит — бери трубку.'}];
+  return L2('<defs><clipPath id="glassclip"><rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" rx="5"/></clipPath></defs><g clip-path="url(#glassclip)"><g transform="translate('+gx+','+gy+') scale('+(gw/520)+','+(gh/440)+')">'+NEY.draw({mode:'chat_window',uid:'chat',chat_lines:CH,typing:true,expr:'typing'},.35)+'</g></g>')},{lit:true,story_text:'AI chat: «Правило раз. Врать — только про опыт.» / «Записала. Правило раз.» / typing…',overlay:true});
+}
+function sceneSVG(){
+ return '<g id="scene">'+G('bg')+G('mid')+G('cast')+G('light')+G('overlay')+'</g>'}
+function defsSVG(){return NEY.defs()+'<filter id="castF" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="matrix" values=".40 0 0 0 0  0 .46 0 0 0  0 0 .74 0 0  0 0 0 1 0"/></filter><filter id="rimF" x="-10%" y="-5%" width="120%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .96  0 0 0 0 .72  0 0 0 0 .29  0 0 0 1 0" result="a"/><feOffset in="a" dx="-3" dy="0" result="b"/><feComposite in="a" in2="b" operator="out" result="r"/><feComponentTransfer in="r"><feFuncA type="linear" slope=".55"/></feComponentTransfer></filter><filter id="nightF" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="matrix" values=".5 0 0 0 0  0 .58 0 0 0  0 0 .88 0 0  0 0 0 1 0"/></filter>'}
+function build(mode,withCast){MODE=mode;genObjs();
+ var skip=withCast?'':'vadik_slot';var svg;
+ var saved=OBJS['setD_server_vadik_slot'];var sv=null;if(!withCast){sv=saved.svg[mode];saved.svg[mode]=''; OBJS['setD_server_vadik_shadow'].svg[mode]=''}
+ svg=sceneSVG();
+ if(!withCast){saved.svg[mode]=sv;genObjs()} /* restore */
+ return svg}
+var m=location.hash.slice(1)||'night';
+var out='';
+if(m=='night'||m=='day'||m=='day_empty'){
+ var mode=m=='night'?'night':'day',cast=m=='night';
+ MODE=mode;genObjs();
+ if(!cast){OBJS['setD_server_vadik_slot'].svg[mode]='';OBJS['setD_server_vadik_shadow'].svg[mode]=''}
+ out='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><defs>'+defsSVG()+'</defs>'+sceneSVG()+'</svg>';
+}else if(m=='frames'){
+ var tiles=[['night','Общий · субъект: Вадик + серверная · 2.1 (ночь)','0 0 1280 720',1],
+  ['night','Средний · Вадик слева, смотрит вправо · 2.2','255 70 360 202.5',1],
+  ['night','Крупный · экран ЭЛТ: чат, печатает · 2.4','718 205 270 151.9',1],
+  ['night','Крупный · янтарный LED, тёмная комната · 2.1','734 480 144 81',1],
+  ['day','Общий · день: серый свет, LED мёртв, экран тёмный','0 0 1280 720',0],
+  ['day','Крупный · тот же ЭЛТ, день','718 205 270 151.9',0]];
+ var W=1280,H=1262,fw=622,fh=394,g=12,o='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="'+W+'" height="'+H+'" fill="#1f2638"/>';
+ var defs='<defs>'+defsSVG();
+ MODE='night';genObjs();var sN=sceneSVG().replace('id="scene"','id="sceneN"');
+ MODE='day';genObjs();OBJS['setD_server_vadik_slot'].svg.day='';OBJS['setD_server_vadik_shadow'].svg.day='';var sD=sceneSVG().replace('id="scene"','id="sceneD"');
+ defs+=sN+sD+'</defs>';o+=defs;
+ tiles.forEach(function(f,i){var x=12+(i%2)*(fw+g),y=34+Math.floor(i/2)*(fh+g),ih=350;
+  o+='<g><clipPath id="fcl'+i+'"><rect x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" rx="10"/></clipPath><g clip-path="url(#fcl'+i+')"><svg x="'+x+'" y="'+y+'" width="'+fw+'" height="'+ih+'" viewBox="'+f[2]+'"><use href="#'+(f[0]=='night'?'sceneN':'sceneD')+'"/></svg></g>'
+   +'<rect x="'+x+'" y="'+(y+ih)+'" width="'+fw+'" height="44" fill="#f3ead6"/>'+tx(x+14,y+ih+28,18,(i+1)+' · '+f[1],'#2c3040',{a:'start'})+'</g>'});
+ o+='<text x="20" y="24" font-size="19" font-family="'+F+'" font-weight="700" fill="#efe7d2">Set D · Серверная (бывшая кладовка) · кадры</text></svg>';out=o;
+}
+document.body.style.margin=0;document.body.innerHTML=out;
+window.__objs=OBJS;window.__ok=1;
+</script></body></html>

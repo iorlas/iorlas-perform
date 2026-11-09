@@ -1,0 +1,1239 @@
+{
+  "schema": "object-baselines/1",
+  "assets": [
+    {
+      "id": "film.timber-floor.v1",
+      "kind": "floor",
+      "name": "Aged dark timber plank floor",
+      "aliases": [
+        "floor",
+        "aged dark timber plank floor",
+        "timber-floor"
+      ],
+      "features": [
+        "timber",
+        "planks"
+      ],
+      "appearance": {
+        "description": "Aged dark timber plank floor",
+        "analogy": "Real timber plank texture at its source scale, tiled and trimmed to an 8\u00d76m room",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        8.0,
+        1.6659553239151137e-06,
+        6.0
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/timber-floor-v1-pbr.glb",
+      "glb_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 2,
+          "columns": 5,
+          "page": "pages/035.png",
+          "row": 3,
+          "rows": 4
+        },
+        "notes": "Four original 4m timber tiles joined and trimmed to 8\u00d76m; UV scale retained, not stretched",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.floor_002",
+        "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": [
+        "y"
+      ]
+    },
+    {
+      "id": "film.north-wall.v1",
+      "kind": "wall",
+      "name": "Plaster wall with real window opening",
+      "aliases": [
+        "wall",
+        "plaster wall with real window opening",
+        "north-wall"
+      ],
+      "features": [
+        "plaster",
+        "window-aperture"
+      ],
+      "appearance": {
+        "description": "Plaster wall with real window opening",
+        "analogy": "A full-thickness apartment wall with a correctly sized aperture, not a window pasted over a solid wall",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        8.0,
+        3.20000002618627,
+        0.1599992737174034
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/north-wall-v1-pbr.glb",
+      "glb_sha256": "16b613425b2c1c3ab3f7c5145be6761482b8457d68130d094a95522e89ae977b",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 1,
+          "columns": 5,
+          "page": "pages/054.png",
+          "row": 3,
+          "rows": 4
+        },
+        "notes": "Dimensioned room panel from the owned wall mesh; real Boolean window aperture",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.wall_003",
+        "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.west-wall.v1",
+      "kind": "wall",
+      "name": "Plain side plaster wall",
+      "aliases": [
+        "wall",
+        "plain side plaster wall",
+        "west-wall"
+      ],
+      "features": [
+        "plaster"
+      ],
+      "appearance": {
+        "description": "Plain side plaster wall",
+        "analogy": "A full-thickness west wall matched to the room height",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        4.5,
+        3.20000002618627,
+        0.1599992737174034
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/west-wall-v1-pbr.glb",
+      "glb_sha256": "6f1d1cc139de1572b89caea9d22bd5509d16ce3d223e2beed46e4740c12de557",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 1,
+          "columns": 5,
+          "page": "pages/054.png",
+          "row": 3,
+          "rows": 4
+        },
+        "notes": "Dimensioned side-wall panel from the owned wall mesh",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.wall_003",
+        "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.cross-window.v1",
+      "kind": "window",
+      "name": "White cross-mullioned apartment window",
+      "aliases": [
+        "window",
+        "white cross-mullioned apartment window",
+        "cross-window"
+      ],
+      "features": [
+        "four-panes",
+        "sill"
+      ],
+      "appearance": {
+        "description": "White cross-mullioned apartment window",
+        "analogy": "A white domestic four-pane window with real translucent glass and a projecting sill",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        1.2276824712753296,
+        1.4659866094589233,
+        0.33344437181949615
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/cross-window-v1-pbr.glb",
+      "glb_sha256": "915232d50d1d6251072b692a0ce852105d79c702113df076c6ed3a7ffe3b7e08",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 3,
+          "columns": 5,
+          "page": "pages/064.png",
+          "row": 0,
+          "rows": 4
+        },
+        "notes": "Uniform scale 0.78; glass made translucent for the real wall aperture",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/window/window_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.window_002",
+        "source_sha256": "80dc94d3c348264bbfd10ddf8f7b4c7722b272d92db6a482e8f3e00c6b58dd77",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.sectional-radiator.v1",
+      "kind": "radiator",
+      "name": "Nine-section enamelled cast-iron radiator",
+      "aliases": [
+        "radiator",
+        "nine-section enamelled cast-iron radiator",
+        "sectional-radiator"
+      ],
+      "features": [
+        "nine-sections",
+        "valve"
+      ],
+      "appearance": {
+        "description": "Nine-section enamelled cast-iron radiator",
+        "analogy": "An old cast-iron apartment radiator, paired rounded tubes, manifolds and a visible shut-off valve",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        1.5009999871253967,
+        0.7010000310838223,
+        0.17399999499320984
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/sectional-radiator-v1-pbr.glb",
+      "glb_sha256": "1807ae3c42d060a852226b01311cb429e7cbb3385fe0027e14e744b1d8e3f4e7",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {},
+        "notes": "Nine paired rounded cast-iron sections, two manifolds and an accessible valve; original authored baseline, not a NAS asset",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "Project-authored geometry",
+        "source": "asset-library/tools/adapt_room.py",
+        "source_asset": "project-authored",
+        "source_sha256": null,
+        "license": "project-owned",
+        "license_url": null
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.wood-table.v1",
+      "kind": "table",
+      "name": "Solid four-legged timber writing table",
+      "aliases": [
+        "table",
+        "solid four-legged timber writing table",
+        "wood-table"
+      ],
+      "features": [
+        "four-legs",
+        "rectangular-top"
+      ],
+      "appearance": {
+        "description": "Solid four-legged timber writing table",
+        "analogy": "The selected plain rectangular wooden kitchen table, repurposed as a writing table",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        2.044076442718506,
+        0.9171701287851022,
+        1.228991448879242
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/kitchen_table_003-cc16657f527d-pbr.glb",
+      "glb_sha256": "231b0b1248f45e77cb00de6c14bbfd80ac81af149e3c0088a7c13899c0960989",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 0,
+          "columns": 5,
+          "page": "pages/042.png",
+          "row": 2,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.kitchen_table_003",
+        "source_sha256": "cc16657f527d6ac2bf08fc0e612aee2dd15e5e49c53847754fe4d10d3ecfcb00",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": [],
+      "surfaces": {
+        "top": {
+          "origin_m": [
+            0,
+            0.9171701287851022,
+            0
+          ],
+          "size_m": [
+            1.9940764427185058,
+            1.178991448879242
+          ]
+        }
+      },
+      "clearance_under_m": 0.7571701287851021
+    },
+    {
+      "id": "film.smartphone.v1",
+      "kind": "phone",
+      "name": "Dark slab smartphone with camera cluster",
+      "aliases": [
+        "phone",
+        "dark slab smartphone with camera cluster",
+        "smartphone"
+      ],
+      "features": [
+        "smartphone",
+        "camera-cluster"
+      ],
+      "appearance": {
+        "description": "Dark slab smartphone with camera cluster",
+        "analogy": "A contemporary black smartphone with a thick protective case, lying flat on the tabletop",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.1991422474384308,
+        0.039678531206037704,
+        0.35346342623233795
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_010-e24cde236bab-pbr.glb",
+      "glb_sha256": "22b362d97654bda386fb41c7edac3aaeaac556112624db3536280cbd4cbd05e8",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 3,
+          "columns": 5,
+          "page": "pages/047.png",
+          "row": 0,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_010.fbx",
+        "source_asset": "ithappy.Interior_Realistic.prop_010",
+        "source_sha256": "e24cde236babb505e68d3bf21eb89cc5cc1e091644c87b3bd201f4f29627f125",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.ceramic-mug.v1",
+      "kind": "mug",
+      "name": "Plain grey handled ceramic mug",
+      "aliases": [
+        "mug",
+        "plain grey handled ceramic mug",
+        "ceramic-mug"
+      ],
+      "features": [
+        "handle",
+        "open-rim"
+      ],
+      "appearance": {
+        "description": "Plain grey handled ceramic mug",
+        "analogy": "An unmarked large ceramic mug with a round opening and a proper handle",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.20596939325332642,
+        0.16038286044299177,
+        0.16341817378997803
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_021-1087b301c038-pbr.glb",
+      "glb_sha256": "4ac6869fb3672c310d84eec3f1e1a90b7326cd71bb6f905faf77f6892ab2f4b4",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 4,
+          "columns": 5,
+          "page": "pages/047.png",
+          "row": 2,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_021.fbx",
+        "source_asset": "ithappy.Interior_Realistic.prop_021",
+        "source_sha256": "1087b301c038858771d2a1f82674c76e8b0f1370d9be6cae09f63b1f51d34fda",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.clothbound-book.v1",
+      "kind": "book",
+      "name": "Closed brown clothbound hardback",
+      "aliases": [
+        "book",
+        "closed brown clothbound hardback",
+        "clothbound-book"
+      ],
+      "features": [
+        "closed",
+        "page-block"
+      ],
+      "appearance": {
+        "description": "Closed brown clothbound hardback",
+        "analogy": "A single closed hardback with visible page block and dark brown cover",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.3009597063064575,
+        0.07494865252530047,
+        0.4171837270259857
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_040-7a56403a8bb7-pbr.glb",
+      "glb_sha256": "37a3f02f5b5f8ab131e675eb883b7670e870592dc2d02bd28842a3e6dbf4538b",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 3,
+          "columns": 5,
+          "page": "pages/048.png",
+          "row": 2,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_040.fbx",
+        "source_asset": "ithappy.Interior_Realistic.prop_040",
+        "source_sha256": "7a56403a8bb724f90daafb8df0c5a3afb327c0fdebcf9c9bda935799bf1dc04b",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.timber-chair.v1",
+      "kind": "chair",
+      "name": "Timber ladder-back kitchen chair",
+      "aliases": [
+        "chair",
+        "timber ladder-back kitchen chair",
+        "timber-chair"
+      ],
+      "features": [
+        "four-legs",
+        "backrest"
+      ],
+      "appearance": {
+        "description": "Timber ladder-back kitchen chair",
+        "analogy": "A straight four-legged wooden chair with slatted back and seat, not a stool or swivel chair",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.6429764330387115,
+        1.2464038874562888,
+        0.6077522933483124
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/chair_028-deee85a1bc44-pbr.glb",
+      "glb_sha256": "91914ee5cb0eed172d81d9a5c724899e92ca8ff86f081e7211432513a173b0ac",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 4,
+          "columns": 5,
+          "page": "pages/023.png",
+          "row": 2,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/chair/chair_028.fbx",
+        "source_asset": "ithappy.Interior_Realistic.chair_028",
+        "source_sha256": "deee85a1bc44f4fa5a8eb6e0e866ccf929b041b32244a56111269d1dc74f8a3e",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.pantry.v1",
+      "kind": "cupboard",
+      "name": "Articulated single-door wooden pantry",
+      "aliases": [
+        "cupboard",
+        "articulated single-door wooden pantry",
+        "pantry"
+      ],
+      "features": [
+        "right-hinge",
+        "left-handle",
+        "two-shelves"
+      ],
+      "appearance": {
+        "description": "Articulated single-door wooden pantry",
+        "analogy": "A narrow dark timber pantry with an original left handle and right hinge, two original lower drawers and two added upper shelves",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.5491204038262367,
+        2.1018802285543643,
+        0.5952466875314713
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/pantry-door-v1-pbr.glb",
+      "glb_sha256": "49d4d38a11e3884a167e4f417aca37cee6eabe6907fbcc714f27fdb49c71c74c",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 2,
+          "columns": 5,
+          "page": "pages/026.png",
+          "row": 2,
+          "rows": 4
+        },
+        "notes": "Original single door and handle articulated on their right hinge; original two lower drawers retained; solid source front hollowed into a framed compartment; two interior timber shelves added; uniform scale 0.75",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/cupboard/cupboard_006.fbx",
+        "source_asset": "ithappy.Interior_Realistic.cupboard_006",
+        "source_sha256": "a4e68696263b003848fcda203f2a7d471aa8d3ddac41f55f9c83c40487ca25b7",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": [],
+      "surfaces": {
+        "lower_shelf": {
+          "origin_m": [
+            0,
+            0.7582631707540712,
+            -0.0225
+          ],
+          "size_m": [
+            0.5025,
+            0.4875
+          ]
+        },
+        "upper_shelf": {
+          "origin_m": [
+            0,
+            1.3957631707540714,
+            -0.0225
+          ],
+          "size_m": [
+            0.5025,
+            0.4875
+          ]
+        }
+      },
+      "anchors": {
+        "handle_closed_m": [
+          -0.2146410159766674,
+          1.1421341657987796,
+          0.29300203174352646
+        ]
+      },
+      "hinge_node": "DoorHinge",
+      "grip_node": "GripTarget",
+      "interior_m": [
+        0.49,
+        1.5,
+        0.48
+      ],
+      "recipe": [
+        {
+          "shape": "svg",
+          "name": "label",
+          "parent": "door",
+          "position_m": [
+            -0.35,
+            2.15,
+            0.045
+          ],
+          "file": "res://assets/door-label.svg",
+          "pixel_size": 0.0008
+        }
+      ]
+    },
+    {
+      "id": "film.lidded-jar.v1",
+      "kind": "jar",
+      "name": "Small preserving jar with timber lid",
+      "aliases": [
+        "jar",
+        "small preserving jar with timber lid",
+        "lidded-jar"
+      ],
+      "features": [
+        "cylindrical",
+        "lid"
+      ],
+      "appearance": {
+        "description": "Small preserving jar with timber lid",
+        "analogy": "A small pale cylindrical storage jar with a separate flat wooden lid",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.10499599575996399,
+        0.14155916351719,
+        0.10499626398086548
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/prop_034-dbb89da58038-pbr.glb",
+      "glb_sha256": "1714dec6f16f9ae526e550d967a9645aa97d64569da9d2c707bd2758b07751d8",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 2,
+          "columns": 5,
+          "page": "pages/048.png",
+          "row": 1,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/prop/prop_034.fbx",
+        "source_asset": "ithappy.Interior_Realistic.prop_034",
+        "source_sha256": "dbb89da5803894ad9b326c0ba0d42b2c6a3c7e7a36d4b5df795bb76c423b1e4f",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.dairy-carton.v1",
+      "kind": "carton",
+      "name": "Blue-and-white capped dairy carton",
+      "aliases": [
+        "carton",
+        "blue-and-white capped dairy carton",
+        "dairy-carton"
+      ],
+      "features": [
+        "paper",
+        "carton",
+        "cap"
+      ],
+      "appearance": {
+        "description": "Blue-and-white capped dairy carton",
+        "analogy": "An unbranded gable-top dairy carton with a screw cap; a concrete household food package",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.07572604715824127,
+        0.10516148467020692,
+        0.07017697021365166
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Casual_Food/kefir_002-471f85cd816b-pbr.glb",
+      "glb_sha256": "9faa5c1af5a4ff6a8a12f0f591a709ea54b683a506634edbe45547941d4df9f0",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 0,
+          "columns": 5,
+          "page": "pages/011.png",
+          "row": 0,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Casual_Food/Meshes/Milk_Product/kefir_002.fbx",
+        "source_asset": "ithappy.Casual_Food.kefir_002",
+        "source_sha256": "471f85cd816ba6ed1be6beaadcdd5a3269bdee2e86580d88e702e5d49a100f9a",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.upholstered-sofa.v1",
+      "kind": "sofa",
+      "name": "Brown upholstered sofa",
+      "aliases": [
+        "sofa",
+        "brown upholstered sofa",
+        "upholstered-sofa"
+      ],
+      "features": [
+        "upholstered"
+      ],
+      "appearance": {
+        "description": "Brown upholstered sofa",
+        "analogy": "A low brown sofa with shaped arms and individual upholstered cushions",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        2.2993847131729126,
+        1.0765192144497746,
+        1.357238531112671
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/sofa_003-a67ff0742b1e-pbr.glb",
+      "glb_sha256": "3762e03c7a70ad5609c4bd4832542fef5358fa0a1850cbf5c61a1748409a49f6",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 3,
+          "columns": 5,
+          "page": "pages/052.png",
+          "row": 1,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/sofa/sofa_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.sofa_003",
+        "source_sha256": "a67ff0742b1e7674071cab3335c17e79337084a25a021e91716292be8530f5fd",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": []
+    },
+    {
+      "id": "film.round-side-table.v1",
+      "kind": "side-table",
+      "name": "Round pale-grey table on splayed painted legs",
+      "aliases": [
+        "side-table",
+        "round pale-grey table on splayed painted legs",
+        "round-side-table"
+      ],
+      "features": [
+        "round-top"
+      ],
+      "appearance": {
+        "description": "Round pale-grey table on splayed painted legs",
+        "analogy": "A small round-to-oval pale-grey tabletop on light painted splayed legs",
+        "materials": "Original textured source materials; declared architectural adaptations only",
+        "condition": "Lived-in domestic room, no branding added"
+      },
+      "dimensions_m": [
+        0.7050806879997253,
+        0.7536459577343706,
+        0.66250941157341
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/coffee_table_017-67e255cf1b0b-pbr.glb",
+      "glb_sha256": "b981d9729ad5142e4be4ecc8acd6e991323913363367e3d0dd7afd3f610b6cd2",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "authority": "User requested selection and reusable baselines, 2026-11-09",
+        "owner_approved": false,
+        "evidence": {
+          "column": 4,
+          "columns": 5,
+          "page": "pages/026.png",
+          "row": 0,
+          "rows": 4
+        },
+        "notes": "Inspected rendered source preview against the scene brief",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/coffee_table/coffee_table_017.fbx",
+        "source_asset": "ithappy.Interior_Realistic.coffee_table_017",
+        "source_sha256": "67e255cf1b0b69e2cfc6380bed8b994339a622d9ab3f2c050f594182fdc40021",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+      },
+      "planar_axes": [],
+      "surfaces": {
+        "top": {
+          "origin_m": [
+            0,
+            0.7536459577343706,
+            0
+          ],
+          "size_m": [
+            0.4583024471998215,
+            0.43063111752271654
+          ]
+        }
+      }
+    },
+    {
+      "id": "film.room-doorway.v1",
+      "kind": "doorway",
+      "name": "Panelled apartment doorway in an L partition",
+      "aliases": [
+        "door",
+        "interior door",
+        "partition",
+        "adjoining room"
+      ],
+      "features": [
+        "right-hinge",
+        "left-handle",
+        "full-height-door",
+        "real-aperture",
+        "room-return-wall"
+      ],
+      "appearance": {
+        "description": "Full-height sage panelled door in a thick lime-plaster L partition, ivory architraves, aged brass lever and skirting.",
+        "analogy": "A traditional apartment doorway leading into a furnished adjoining room, rather than a freestanding cabinet.",
+        "materials": "Lime plaster, painted timber, aged brass",
+        "condition": "Maintained older apartment; softened edges"
+      },
+      "dimensions_m": [
+        4.04250019043684,
+        3.200000047683716,
+        2.812499910593033
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/room-doorway-v1.glb",
+      "glb_sha256": "6fa714be4c1700dcc4d801cdcab7cb20630d14b517439ca6242b0752d64313e2",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested a door in a wall and credible room depth, 2026-11-09",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+        "notes": "Inspected closed/open release frames and shared-clock four-view layout. Full-height framed aperture, L partition joined to north wall, adjoining furnished room, continuous floor and exact retained hand contact. Earlier pantry design preserved."
+      },
+      "provenance": {
+        "author": "Project-authored geometry",
+        "source": "asset-library/tools/build_doorway.py",
+        "license": "project-owned"
+      },
+      "anchors": {
+        "handle_closed_m": [
+          -1.6087500955164433,
+          1.1421341658,
+          1.3937499684095382
+        ]
+      },
+      "hinge_node": "DoorHinge",
+      "grip_node": "GripTarget",
+      "architecture": {
+        "room_origin_m": [
+          2.0287500955164433,
+          0.0,
+          -0.9237499684095383
+        ],
+        "opening_world_m": {
+          "x": [
+            0.25,
+            1.29
+          ],
+          "y": [
+            0,
+            2.32
+          ],
+          "z": 0.28
+        },
+        "adjoining_room_bounds_m": [
+          [
+            0.2,
+            0,
+            -2.17
+          ],
+          [
+            4,
+            3.2,
+            0.2
+          ]
+        ],
+        "ceiling": "Open cutaway for inspection; exterior walls retain physical shadows"
+      }
+    },
+    {
+      "id": "film.exterior-floor.v1",
+      "kind": "floor",
+      "name": "L-shaped apartment timber floor",
+      "aliases": [
+        "l-shaped apartment timber floor",
+        "timber",
+        "planks",
+        "exterior-cutout"
+      ],
+      "features": [
+        "timber",
+        "planks",
+        "exterior-cutout"
+      ],
+      "appearance": {
+        "description": "L-shaped apartment timber floor",
+        "analogy": "An apartment floor ending at an exterior corner: no floor occupies the street behind the mysterious door",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        8.0,
+        1.6659553239151137e-06,
+        5.25
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.exterior-floor.v1.glb",
+      "glb_sha256": "dfa83c77ac42c0ade4250bf2c71dc6958b49d3d4725883f6f9a1717e53c5a773",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [
+        "y"
+      ],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+        "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.floor_002",
+        "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+        "derivation": {
+          "tool": "asset-library/tools/build_impossible_set.py",
+          "baseline": "film.timber-floor.v1",
+          "geometry_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+          "additional_geometry": "Project-authored architectural shell where present"
+        }
+      },
+      "architecture": {
+        "world_origin_m": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      }
+    },
+    {
+      "id": "film.exterior-window-wall.v1",
+      "kind": "environment",
+      "name": "Short exterior wall with existing window aperture",
+      "aliases": [
+        "short exterior wall with existing window aperture",
+        "plaster",
+        "window-aperture",
+        "exterior-corner"
+      ],
+      "features": [
+        "plaster",
+        "window-aperture",
+        "exterior-corner"
+      ],
+      "appearance": {
+        "description": "Short exterior wall with existing window aperture",
+        "analogy": "A window wall ending at the apartment exterior corner; street continues beyond it",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        4.200000286102295,
+        3.1999998092651367,
+        0.15999921411275864
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.exterior-window-wall.v1.glb",
+      "glb_sha256": "713b33807ff71436188c17c420c90c650ff29a43a3af78427acf8a73ea43225f",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+        "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/wall/wall_003.fbx",
+        "source_asset": "ithappy.Interior_Realistic.wall_003",
+        "source_sha256": "8a0d02ad0c6dd51f3a9a40e3de6c1dbe2e3c17b8184f5b4166504a53d781451d",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+        "derivation": {
+          "tool": "asset-library/tools/build_impossible_set.py",
+          "baseline": "film.north-wall.v1",
+          "geometry_sha256": "16b613425b2c1c3ab3f7c5145be6761482b8457d68130d094a95522e89ae977b",
+          "additional_geometry": "Project-authored architectural shell where present"
+        }
+      },
+      "architecture": {
+        "world_origin_m": [
+          -1.8999998569488525,
+          0.0,
+          -3.3527612686157227e-08
+        ]
+      }
+    },
+    {
+      "id": "film.pocket-shell.v1",
+      "kind": "environment",
+      "name": "Warm room shell in a separate render space",
+      "aliases": [
+        "warm room shell in a separate render space",
+        "timber",
+        "plaster",
+        "separate-space"
+      ],
+      "features": [
+        "timber",
+        "plaster",
+        "separate-space"
+      ],
+      "appearance": {
+        "description": "Warm room shell in a separate render space",
+        "analogy": "A floor, three plaster walls and ceiling; this geometry exists only in the portal destination World3D",
+        "materials": "Source timber/plaster with authored architectural geometry",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        4.039999961853027,
+        3.259999990463257,
+        2.549999952316284
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.pocket-shell.v1.glb",
+      "glb_sha256": "988a419187253016cc15d94160fed7e5b8ea1d84e4a74abc84b23ea52271537c",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+        "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+      },
+      "provenance": {
+        "author": "ITHappy Studios",
+        "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/floor/floor_002.fbx",
+        "source_asset": "ithappy.Interior_Realistic.floor_002",
+        "source_sha256": "fcb481e2b3026525be7c3fc0a753ff0b1aa93c6f1e202c277f026deefa0f34cb",
+        "license": "ITHappy One-Time Purchase",
+        "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/",
+        "derivation": {
+          "tool": "asset-library/tools/build_impossible_set.py",
+          "baseline": "film.timber-floor.v1",
+          "geometry_sha256": "bfba2d63eabed2935bd271539c6ecc0f70d474b7476d3f30732aff0e517137d3",
+          "additional_geometry": "Project-authored architectural shell where present"
+        }
+      },
+      "architecture": {
+        "world_origin_m": [
+          2.0999999046325684,
+          0.0,
+          -1.0149999856948853
+        ]
+      }
+    },
+    {
+      "id": "film.winter-street.v1",
+      "kind": "environment",
+      "name": "Snowy pavement and opposite apartment facades",
+      "aliases": [
+        "snowy pavement and opposite apartment facades",
+        "snow",
+        "pavement",
+        "road",
+        "opposite-facades"
+      ],
+      "features": [
+        "snow",
+        "pavement",
+        "road",
+        "opposite-facades"
+      ],
+      "appearance": {
+        "description": "Snowy pavement and opposite apartment facades",
+        "analogy": "Snow-covered ground directly behind the exterior wall, a kerb/asphalt lane and repeated windows on the opposite street",
+        "materials": "Authored snow, paving, asphalt and facade materials",
+        "condition": "Winter apartment/street"
+      },
+      "dimensions_m": [
+        35.80000019073486,
+        6.339999616146088,
+        15.75
+      ],
+      "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/film.winter-street.v1.glb",
+      "glb_sha256": "7a5064b8247893a21af09d08fa0b1cf63c311c32eb3c3e437e387449fe346440",
+      "pivot": "bottom_center",
+      "front": "+Z",
+      "color_slots": [],
+      "planar_axes": [],
+      "review_status": "reusable",
+      "review": {
+        "by": "session",
+        "owner_approved": false,
+        "authority": "User requested street behind the exterior wall and impossible room, 2026-11-09",
+        "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/preview.png",
+        "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png",
+        "notes": "Inspected native Metal/Forward+ exterior and open portal views. Apartment floor stops at exterior walls; snowy street occupies the ordinary room footprint. Pocket shell/furniture render in an independent World3D. Original versions preserved."
+      },
+      "provenance": {
+        "author": "Project-authored geometry",
+        "source": "asset-library/tools/build_impossible_set.py",
+        "license": "project-owned"
+      },
+      "architecture": {
+        "world_origin_m": [
+          -2.0999999046325684,
+          -0.4399999976158142,
+          -7.625
+        ]
+      }
+    }
+  ]
+}

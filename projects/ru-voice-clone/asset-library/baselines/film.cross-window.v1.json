@@ -1,0 +1,55 @@
+{
+  "id": "film.cross-window.v1",
+  "kind": "window",
+  "name": "White cross-mullioned apartment window",
+  "aliases": [
+    "window",
+    "white cross-mullioned apartment window",
+    "cross-window"
+  ],
+  "features": [
+    "four-panes",
+    "sill"
+  ],
+  "appearance": {
+    "description": "White cross-mullioned apartment window",
+    "analogy": "A white domestic four-pane window with real translucent glass and a projecting sill",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    1.2276824712753296,
+    1.4659866094589233,
+    0.33344437181949615
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/cross-window-v1-pbr.glb",
+  "glb_sha256": "915232d50d1d6251072b692a0ce852105d79c702113df076c6ed3a7ffe3b7e08",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 3,
+      "columns": 5,
+      "page": "pages/064.png",
+      "row": 0,
+      "rows": 4
+    },
+    "notes": "Uniform scale 0.78; glass made translucent for the real wall aperture",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/window/window_002.fbx",
+    "source_asset": "ithappy.Interior_Realistic.window_002",
+    "source_sha256": "80dc94d3c348264bbfd10ddf8f7b4c7722b272d92db6a482e8f3e00c6b58dd77",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": []
+}

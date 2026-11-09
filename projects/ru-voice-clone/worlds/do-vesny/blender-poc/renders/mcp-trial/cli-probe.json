@@ -1,0 +1,14 @@
+{
+  "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+  "frame": 274,
+  "camera": "SHOT warm_hold",
+  "engine": "CYCLES",
+  "samples": 8,
+  "resolution": [
+    640,
+    360
+  ],
+  "seconds": 2.192,
+  "output": "worlds/do-vesny/blender-poc/renders/mcp-trial/cli-probe.png",
+  "saved_blend": false
+}

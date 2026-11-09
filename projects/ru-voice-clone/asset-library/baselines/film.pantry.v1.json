@@ -1,0 +1,108 @@
+{
+  "id": "film.pantry.v1",
+  "kind": "cupboard",
+  "name": "Articulated single-door wooden pantry",
+  "aliases": [
+    "cupboard",
+    "articulated single-door wooden pantry",
+    "pantry"
+  ],
+  "features": [
+    "right-hinge",
+    "left-handle",
+    "two-shelves"
+  ],
+  "appearance": {
+    "description": "Articulated single-door wooden pantry",
+    "analogy": "A narrow dark timber pantry with an original left handle and right hinge, two original lower drawers and two added upper shelves",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    0.5491204038262367,
+    2.1018802285543643,
+    0.5952466875314713
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/curated/pantry-door-v1-pbr.glb",
+  "glb_sha256": "49d4d38a11e3884a167e4f417aca37cee6eabe6907fbcc714f27fdb49c71c74c",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 2,
+      "columns": 5,
+      "page": "pages/026.png",
+      "row": 2,
+      "rows": 4
+    },
+    "notes": "Original single door and handle articulated on their right hinge; original two lower drawers retained; solid source front hollowed into a framed compartment; two interior timber shelves added; uniform scale 0.75",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/cupboard/cupboard_006.fbx",
+    "source_asset": "ithappy.Interior_Realistic.cupboard_006",
+    "source_sha256": "a4e68696263b003848fcda203f2a7d471aa8d3ddac41f55f9c83c40487ca25b7",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": [],
+  "surfaces": {
+    "lower_shelf": {
+      "origin_m": [
+        0,
+        0.7582631707540712,
+        -0.0225
+      ],
+      "size_m": [
+        0.5025,
+        0.4875
+      ]
+    },
+    "upper_shelf": {
+      "origin_m": [
+        0,
+        1.3957631707540714,
+        -0.0225
+      ],
+      "size_m": [
+        0.5025,
+        0.4875
+      ]
+    }
+  },
+  "anchors": {
+    "handle_closed_m": [
+      -0.2146410159766674,
+      1.1421341657987796,
+      0.29300203174352646
+    ]
+  },
+  "hinge_node": "DoorHinge",
+  "grip_node": "GripTarget",
+  "interior_m": [
+    0.49,
+    1.5,
+    0.48
+  ],
+  "recipe": [
+    {
+      "shape": "svg",
+      "name": "label",
+      "parent": "door",
+      "position_m": [
+        -0.35,
+        2.15,
+        0.045
+      ],
+      "file": "res://assets/door-label.svg",
+      "pixel_size": 0.0008
+    }
+  ]
+}

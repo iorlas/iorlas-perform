@@ -1,0 +1,69 @@
+{
+  "id": "film.wood-table.v1",
+  "kind": "table",
+  "name": "Solid four-legged timber writing table",
+  "aliases": [
+    "table",
+    "solid four-legged timber writing table",
+    "wood-table"
+  ],
+  "features": [
+    "four-legs",
+    "rectangular-top"
+  ],
+  "appearance": {
+    "description": "Solid four-legged timber writing table",
+    "analogy": "The selected plain rectangular wooden kitchen table, repurposed as a writing table",
+    "materials": "Original textured source materials; declared architectural adaptations only",
+    "condition": "Lived-in domestic room, no branding added"
+  },
+  "dimensions_m": [
+    2.044076442718506,
+    0.9171701287851022,
+    1.228991448879242
+  ],
+  "private_glb": "/Users/iorlas/Library/Caches/ru-film-assets/v1/Interior_Realistic/kitchen_table_003-cc16657f527d-pbr.glb",
+  "glb_sha256": "231b0b1248f45e77cb00de6c14bbfd80ac81af149e3c0088a7c13899c0960989",
+  "pivot": "bottom_center",
+  "front": "+Z",
+  "color_slots": [],
+  "review_status": "reusable",
+  "review": {
+    "by": "session",
+    "authority": "User requested selection and reusable baselines, 2026-11-09",
+    "owner_approved": false,
+    "evidence": {
+      "column": 0,
+      "columns": 5,
+      "page": "pages/042.png",
+      "row": 2,
+      "rows": 4
+    },
+    "notes": "Inspected rendered source preview against the scene brief",
+    "final_scene_evidence": "worlds/do-vesny/godot-poc/renders/cinematic-review.png",
+    "simultaneous_geometry_evidence": "worlds/do-vesny/godot-poc/renders/workspace-review.png"
+  },
+  "provenance": {
+    "author": "ITHappy Studios",
+    "source": "/Volumes/nas/local/workspaces/lifesim-assets/raw/ithappy/Interior_Realistic/Meshes/kitchen_table/kitchen_table_003.fbx",
+    "source_asset": "ithappy.Interior_Realistic.kitchen_table_003",
+    "source_sha256": "cc16657f527d6ac2bf08fc0e612aee2dd15e5e49c53847754fe4d10d3ecfcb00",
+    "license": "ITHappy One-Time Purchase",
+    "license_url": "https://ithappystudios.com/one-time-purchase-licence-agreement/"
+  },
+  "planar_axes": [],
+  "surfaces": {
+    "top": {
+      "origin_m": [
+        0,
+        0.9171701287851022,
+        0
+      ],
+      "size_m": [
+        1.9940764427185058,
+        1.178991448879242
+      ]
+    }
+  },
+  "clearance_under_m": 0.7571701287851021
+}

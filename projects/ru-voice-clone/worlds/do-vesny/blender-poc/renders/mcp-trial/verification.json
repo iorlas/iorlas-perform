@@ -1,0 +1,3905 @@
+{
+  "upstream_revision": "dbbf836ad4b1025f14a2b3b504c43903f39e0b04",
+  "calls": [
+    {
+      "tool": "get_objects_summary",
+      "seconds": 0.193,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "scene_name": "FILM \u2014 impossible exterior",
+            "active_workspace": "Layout",
+            "active_object": "Snowflake 23",
+            "object_mode": "OBJECT",
+            "camera_object": "SHOT warm_hold",
+            "collections": [
+              {
+                "name": "Scene Collection",
+                "exclude": false,
+                "hide_viewport": false,
+                "objects": [
+                  {
+                    "name": "AdjoiningSkirting",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.010",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Anton \u2014 animated SVG cutout",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Anton \u2014 animated SVG cutout",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "BrassLever",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.024",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Broad interior bounce",
+                    "type": "LIGHT",
+                    "parent": null,
+                    "data_name": "Broad interior bounce",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.001",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.001",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.002",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.004",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.003",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.005",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.004",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.008",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.005",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.009",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.006",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.012",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.007",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.013",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.008",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.016",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.009",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.017",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.010",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.020",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.011",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.021",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.012",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.024",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.013",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.025",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.014",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.028",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.015",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.029",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.016",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.032",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cast iron upright.017",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.033",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "DoorHinge",
+                    "type": "EMPTY",
+                    "parent": "doorway geometry",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "DoorTrimHead",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.007",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "DoorTrimLeft",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.005",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "DoorTrimRight",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.006",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.032",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.001",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.033",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.002",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.034",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.003",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.035",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.004",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.036",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.005",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.037",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.006",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.038",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.007",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.039",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.008",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.040",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.009",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.041",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.010",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.042",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.011",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.043",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.012",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.044",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.013",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.045",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.014",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.046",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.015",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.047",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.016",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.048",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.017",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.049",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.018",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.050",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.019",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.051",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.020",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.052",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.021",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.053",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.022",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.054",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.023",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.055",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.024",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.056",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.025",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.057",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.026",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.058",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.027",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.059",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.028",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.060",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.029",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.061",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.030",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.062",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.031",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.063",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.032",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.064",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.033",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.065",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.034",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.066",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FacadeWindow.035",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.067",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "FullHeightDoor",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.011",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "GripTarget",
+                    "type": "EMPTY",
+                    "parent": "DoorHinge",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "HandleBackplate",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.022",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Impossible aperture",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Impossible aperture",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "InsetPanel",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.012",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "InsetPanel.001",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.017",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "LeverStem",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.023",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "MainRoomSkirting",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.009",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Manifold",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.036",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Manifold.001",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.037",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "OppositeFacade",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.068",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "OppositeFacade.001",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.069",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "OppositeFacade.002",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.070",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.013",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.001",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.014",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.002",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.015",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.003",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.016",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.004",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.018",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.005",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.019",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.006",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.020",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PanelBeading.007",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.021",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PartitionLeftJamb",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.001",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PartitionLintel",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.003",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "PartitionRightPier",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.002",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Pavement",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.071",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "RightHinge",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.025",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "RightHinge.001",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.026",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "RightHinge.002",
+                    "type": "MESH",
+                    "parent": "DoorHinge",
+                    "data_name": "Cube.027",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Road",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.072",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "RoomReturnWall",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.004",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.002",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.001",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.003",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.002",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.006",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.003",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.007",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.004",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.010",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.005",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.011",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.006",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.014",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.007",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.015",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.008",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.018",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.009",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.019",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.010",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.022",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.011",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.023",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.012",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.026",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.013",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.027",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.014",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.030",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.015",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.031",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.016",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.034",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Rounded section header.017",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.035",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SHOT contact",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "contact",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SHOT establish",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "establish",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SHOT follow",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "follow",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SHOT opening",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "opening",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SHOT warm_hold",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "warm_hold",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "SnowKerb",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.073",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 00",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.076",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 01",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.077",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 02",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.078",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 03",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.079",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 04",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.080",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 05",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.081",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 06",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.082",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 07",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.083",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 08",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.084",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 09",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.085",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 10",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.086",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 11",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.087",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 12",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.088",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 13",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.089",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 14",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.090",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 15",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.091",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 16",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.092",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 17",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.093",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 18",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.094",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 19",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.095",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 20",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.096",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 21",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.097",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 22",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.098",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Snowflake 23",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube.099",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "StreetBehindImpossibleDoor",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.074",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "StreetNorth",
+                    "type": "MESH",
+                    "parent": "street_set geometry",
+                    "data_name": "Cube.075",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Threshold",
+                    "type": "MESH",
+                    "parent": "doorway geometry",
+                    "data_name": "Cube.008",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Unbroken exterior plaster",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Valve body",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.038",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Valve spindle",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.039",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Valve wheel",
+                    "type": "MESH",
+                    "parent": "radiator geometry",
+                    "data_name": "Cylinder.040",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Warm reveal spill",
+                    "type": "LIGHT",
+                    "parent": null,
+                    "data_name": "Warm reveal spill",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Window bounce",
+                    "type": "LIGHT",
+                    "parent": null,
+                    "data_name": "Window bounce",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Winter sun",
+                    "type": "LIGHT",
+                    "parent": null,
+                    "data_name": "Winter sun",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "chair",
+                    "type": "EMPTY",
+                    "parent": "writing_table",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "chair geometry",
+                    "type": "EMPTY",
+                    "parent": "chair",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "chair_028",
+                    "type": "MESH",
+                    "parent": "chair geometry",
+                    "data_name": "chair_028",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "doorway",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "doorway geometry",
+                    "type": "EMPTY",
+                    "parent": "doorway",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "floor",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "floor geometry",
+                    "type": "EMPTY",
+                    "parent": "floor",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "floor_002.001",
+                    "type": "MESH",
+                    "parent": "floor geometry",
+                    "data_name": "floor_002.001",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "floor_002.002",
+                    "type": "MESH",
+                    "parent": "floor geometry",
+                    "data_name": "floor_002.002",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "kitchen_table_003",
+                    "type": "MESH",
+                    "parent": "writing_table geometry",
+                    "data_name": "kitchen_table_003",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "north_wall",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "north_wall geometry",
+                    "type": "EMPTY",
+                    "parent": "north_wall",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "prop_010",
+                    "type": "MESH",
+                    "parent": "table_phone geometry",
+                    "data_name": "prop_010",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "prop_021",
+                    "type": "MESH",
+                    "parent": "table_mug geometry",
+                    "data_name": "prop_021",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "prop_040",
+                    "type": "MESH",
+                    "parent": "table_book geometry",
+                    "data_name": "prop_040",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "radiator",
+                    "type": "EMPTY",
+                    "parent": "north_wall",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "radiator geometry",
+                    "type": "EMPTY",
+                    "parent": "radiator",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "street_set",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "street_set geometry",
+                    "type": "EMPTY",
+                    "parent": "street_set",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_book",
+                    "type": "EMPTY",
+                    "parent": "writing_table",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_book geometry",
+                    "type": "EMPTY",
+                    "parent": "table_book",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_mug",
+                    "type": "EMPTY",
+                    "parent": "writing_table",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_mug geometry",
+                    "type": "EMPTY",
+                    "parent": "table_mug",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_phone",
+                    "type": "EMPTY",
+                    "parent": "writing_table",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "table_phone geometry",
+                    "type": "EMPTY",
+                    "parent": "table_phone",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "wall_003",
+                    "type": "MESH",
+                    "parent": "north_wall geometry",
+                    "data_name": "wall_003",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "wall_003.001",
+                    "type": "MESH",
+                    "parent": "west_wall geometry",
+                    "data_name": "wall_003.001",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "west_wall",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "west_wall geometry",
+                    "type": "EMPTY",
+                    "parent": "west_wall",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "window",
+                    "type": "EMPTY",
+                    "parent": "north_wall",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "window geometry",
+                    "type": "EMPTY",
+                    "parent": "window",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "window_002",
+                    "type": "MESH",
+                    "parent": "window geometry",
+                    "data_name": "window_002",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "writing_table",
+                    "type": "EMPTY",
+                    "parent": null,
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "writing_table geometry",
+                    "type": "EMPTY",
+                    "parent": "writing_table",
+                    "data_name": null,
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "PORTAL DESTINATION \u2014 isolated offstage",
+                    "exclude": false,
+                    "hide_viewport": false,
+                    "objects": [
+                      {
+                        "name": "Interior bounce",
+                        "type": "LIGHT",
+                        "parent": null,
+                        "data_name": "Interior bounce",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "PocketBackWall",
+                        "type": "MESH",
+                        "parent": "pocket_shell geometry",
+                        "data_name": "Cube.028",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "PocketCeiling",
+                        "type": "MESH",
+                        "parent": "pocket_shell geometry",
+                        "data_name": "Cube.029",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "PocketEastWall",
+                        "type": "MESH",
+                        "parent": "pocket_shell geometry",
+                        "data_name": "Cube.030",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "PocketSideWall",
+                        "type": "MESH",
+                        "parent": "pocket_shell geometry",
+                        "data_name": "Cube.031",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "Warm room lamp",
+                        "type": "LIGHT",
+                        "parent": null,
+                        "data_name": "Warm room lamp",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "coffee_table_017",
+                        "type": "MESH",
+                        "parent": "side_table geometry",
+                        "data_name": "coffee_table_017",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "floor_002.003",
+                        "type": "MESH",
+                        "parent": "pocket_shell geometry",
+                        "data_name": "floor_002.003",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "food_carton",
+                        "type": "EMPTY",
+                        "parent": "side_table",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "food_carton geometry",
+                        "type": "EMPTY",
+                        "parent": "food_carton",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "kefir_002",
+                        "type": "MESH",
+                        "parent": "food_carton geometry",
+                        "data_name": "kefir_002",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "pocket_shell",
+                        "type": "EMPTY",
+                        "parent": null,
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "pocket_shell geometry",
+                        "type": "EMPTY",
+                        "parent": "pocket_shell",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "preserving_jar",
+                        "type": "EMPTY",
+                        "parent": "side_table",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "preserving_jar geometry",
+                        "type": "EMPTY",
+                        "parent": "preserving_jar",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "prop_034",
+                        "type": "MESH",
+                        "parent": "preserving_jar geometry",
+                        "data_name": "prop_034",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "side_table",
+                        "type": "EMPTY",
+                        "parent": "sofa",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "side_table geometry",
+                        "type": "EMPTY",
+                        "parent": "side_table",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "sofa",
+                        "type": "EMPTY",
+                        "parent": null,
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "sofa geometry",
+                        "type": "EMPTY",
+                        "parent": "sofa",
+                        "data_name": null,
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      },
+                      {
+                        "name": "sofa_003",
+                        "type": "MESH",
+                        "parent": "sofa geometry",
+                        "data_name": "sofa_003",
+                        "selected": false,
+                        "visible": true,
+                        "hide_viewport": false
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_blendfile_summary_missing_files",
+      "seconds": 0.086,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "status": "ok",
+            "missing_files": [],
+            "total_checked": 3
+          }
+        }
+      ]
+    },
+    {
+      "tool": "execute_blender_code",
+      "seconds": 0.148,
+      "is_error": false,
+      "content": [
+        {
+          "status": "ok",
+          "result": {
+            "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+            "frame": 274,
+            "camera": "SHOT warm_hold",
+            "quad_regions": 4,
+            "energy": 160.0,
+            "color": [
+              0.5906188488006592,
+              0.7230551242828369,
+              0.7991027235984802
+            ],
+            "key_object_dimensions_m": {
+              "writing_table": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Anton \u2014 animated SVG cutout": [
+                1.343999981880188,
+                0.0,
+                1.9320000410079956
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 0.913,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/iorlas-perform/.claude/worktrees/world-scale/projects/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-final.png"
+        }
+      ],
+      "redraw_seconds": 0.085
+    },
+    {
+      "tool": "get_screenshot_of_window_as_image",
+      "seconds": 1.167,
+      "is_error": false,
+      "content": [
+        {
+          "type": "image",
+          "path": "/Users/iorlas/Workspaces/iorlas-perform/.claude/worktrees/world-scale/projects/ru-voice-clone/worlds/do-vesny/blender-poc/renders/mcp-trial/quad-final.png"
+        }
+      ],
+      "redraw_seconds": 0.192
+    }
+  ],
+  "cli_probe": {
+    "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+    "frame": 274,
+    "camera": "SHOT warm_hold",
+    "engine": "CYCLES",
+    "samples": 8,
+    "resolution": [
+      640,
+      360
+    ],
+    "seconds": 2.192,
+    "output": "worlds/do-vesny/blender-poc/renders/mcp-trial/cli-probe.png",
+    "saved_blend": false
+  },
+  "hierarchy": {
+    "status": "ok",
+    "scene_name": "FILM \u2014 impossible exterior",
+    "active_workspace": "Layout",
+    "active_object": "Snowflake 23",
+    "object_mode": "OBJECT",
+    "camera_object": "SHOT warm_hold",
+    "collections": [
+      {
+        "name": "Scene Collection",
+        "exclude": false,
+        "hide_viewport": false,
+        "objects": [
+          {
+            "name": "AdjoiningSkirting",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.010",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Anton \u2014 animated SVG cutout",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Anton \u2014 animated SVG cutout",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "BrassLever",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.024",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Broad interior bounce",
+            "type": "LIGHT",
+            "parent": null,
+            "data_name": "Broad interior bounce",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.001",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.001",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.002",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.004",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.003",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.005",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.004",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.008",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.005",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.009",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.006",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.012",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.007",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.013",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.008",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.016",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.009",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.017",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.010",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.020",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.011",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.021",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.012",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.024",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.013",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.025",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.014",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.028",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.015",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.029",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.016",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.032",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Cast iron upright.017",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.033",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "DoorHinge",
+            "type": "EMPTY",
+            "parent": "doorway geometry",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "DoorTrimHead",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.007",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "DoorTrimLeft",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.005",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "DoorTrimRight",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.006",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.032",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.001",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.033",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.002",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.034",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.003",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.035",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.004",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.036",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.005",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.037",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.006",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.038",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.007",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.039",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.008",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.040",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.009",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.041",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.010",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.042",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.011",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.043",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.012",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.044",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.013",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.045",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.014",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.046",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.015",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.047",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.016",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.048",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.017",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.049",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.018",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.050",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.019",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.051",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.020",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.052",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.021",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.053",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.022",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.054",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.023",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.055",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.024",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.056",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.025",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.057",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.026",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.058",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.027",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.059",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.028",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.060",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.029",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.061",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.030",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.062",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.031",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.063",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.032",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.064",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.033",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.065",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.034",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.066",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FacadeWindow.035",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.067",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "FullHeightDoor",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.011",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "GripTarget",
+            "type": "EMPTY",
+            "parent": "DoorHinge",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "HandleBackplate",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.022",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Impossible aperture",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Impossible aperture",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "InsetPanel",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.012",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "InsetPanel.001",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.017",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "LeverStem",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.023",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "MainRoomSkirting",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.009",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Manifold",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.036",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Manifold.001",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.037",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "OppositeFacade",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.068",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "OppositeFacade.001",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.069",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "OppositeFacade.002",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.070",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.013",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.001",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.014",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.002",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.015",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.003",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.016",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.004",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.018",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.005",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.019",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.006",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.020",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PanelBeading.007",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.021",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PartitionLeftJamb",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.001",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PartitionLintel",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.003",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "PartitionRightPier",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.002",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Pavement",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.071",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "RightHinge",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.025",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "RightHinge.001",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.026",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "RightHinge.002",
+            "type": "MESH",
+            "parent": "DoorHinge",
+            "data_name": "Cube.027",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Road",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.072",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "RoomReturnWall",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.004",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.002",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.001",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.003",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.002",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.006",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.003",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.007",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.004",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.010",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.005",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.011",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.006",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.014",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.007",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.015",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.008",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.018",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.009",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.019",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.010",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.022",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.011",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.023",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.012",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.026",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.013",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.027",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.014",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.030",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.015",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.031",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.016",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.034",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Rounded section header.017",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.035",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SHOT contact",
+            "type": "CAMERA",
+            "parent": null,
+            "data_name": "contact",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SHOT establish",
+            "type": "CAMERA",
+            "parent": null,
+            "data_name": "establish",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SHOT follow",
+            "type": "CAMERA",
+            "parent": null,
+            "data_name": "follow",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SHOT opening",
+            "type": "CAMERA",
+            "parent": null,
+            "data_name": "opening",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SHOT warm_hold",
+            "type": "CAMERA",
+            "parent": null,
+            "data_name": "warm_hold",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "SnowKerb",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.073",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 00",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.076",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 01",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.077",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 02",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.078",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 03",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.079",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 04",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.080",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 05",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.081",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 06",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.082",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 07",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.083",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 08",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.084",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 09",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.085",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 10",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.086",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 11",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.087",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 12",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.088",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 13",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.089",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 14",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.090",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 15",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.091",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 16",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.092",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 17",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.093",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 18",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.094",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 19",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.095",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 20",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.096",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 21",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.097",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 22",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.098",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Snowflake 23",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube.099",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "StreetBehindImpossibleDoor",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.074",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "StreetNorth",
+            "type": "MESH",
+            "parent": "street_set geometry",
+            "data_name": "Cube.075",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Threshold",
+            "type": "MESH",
+            "parent": "doorway geometry",
+            "data_name": "Cube.008",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Unbroken exterior plaster",
+            "type": "MESH",
+            "parent": null,
+            "data_name": "Cube",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Valve body",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.038",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Valve spindle",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.039",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Valve wheel",
+            "type": "MESH",
+            "parent": "radiator geometry",
+            "data_name": "Cylinder.040",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Warm reveal spill",
+            "type": "LIGHT",
+            "parent": null,
+            "data_name": "Warm reveal spill",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Window bounce",
+            "type": "LIGHT",
+            "parent": null,
+            "data_name": "Window bounce",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "Winter sun",
+            "type": "LIGHT",
+            "parent": null,
+            "data_name": "Winter sun",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "chair",
+            "type": "EMPTY",
+            "parent": "writing_table",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "chair geometry",
+            "type": "EMPTY",
+            "parent": "chair",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "chair_028",
+            "type": "MESH",
+            "parent": "chair geometry",
+            "data_name": "chair_028",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "doorway",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "doorway geometry",
+            "type": "EMPTY",
+            "parent": "doorway",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "floor",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "floor geometry",
+            "type": "EMPTY",
+            "parent": "floor",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "floor_002.001",
+            "type": "MESH",
+            "parent": "floor geometry",
+            "data_name": "floor_002.001",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "floor_002.002",
+            "type": "MESH",
+            "parent": "floor geometry",
+            "data_name": "floor_002.002",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "kitchen_table_003",
+            "type": "MESH",
+            "parent": "writing_table geometry",
+            "data_name": "kitchen_table_003",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "north_wall",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "north_wall geometry",
+            "type": "EMPTY",
+            "parent": "north_wall",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "prop_010",
+            "type": "MESH",
+            "parent": "table_phone geometry",
+            "data_name": "prop_010",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "prop_021",
+            "type": "MESH",
+            "parent": "table_mug geometry",
+            "data_name": "prop_021",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "prop_040",
+            "type": "MESH",
+            "parent": "table_book geometry",
+            "data_name": "prop_040",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "radiator",
+            "type": "EMPTY",
+            "parent": "north_wall",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "radiator geometry",
+            "type": "EMPTY",
+            "parent": "radiator",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "street_set",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "street_set geometry",
+            "type": "EMPTY",
+            "parent": "street_set",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_book",
+            "type": "EMPTY",
+            "parent": "writing_table",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_book geometry",
+            "type": "EMPTY",
+            "parent": "table_book",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_mug",
+            "type": "EMPTY",
+            "parent": "writing_table",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_mug geometry",
+            "type": "EMPTY",
+            "parent": "table_mug",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_phone",
+            "type": "EMPTY",
+            "parent": "writing_table",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "table_phone geometry",
+            "type": "EMPTY",
+            "parent": "table_phone",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "wall_003",
+            "type": "MESH",
+            "parent": "north_wall geometry",
+            "data_name": "wall_003",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "wall_003.001",
+            "type": "MESH",
+            "parent": "west_wall geometry",
+            "data_name": "wall_003.001",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "west_wall",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "west_wall geometry",
+            "type": "EMPTY",
+            "parent": "west_wall",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "window",
+            "type": "EMPTY",
+            "parent": "north_wall",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "window geometry",
+            "type": "EMPTY",
+            "parent": "window",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "window_002",
+            "type": "MESH",
+            "parent": "window geometry",
+            "data_name": "window_002",
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "writing_table",
+            "type": "EMPTY",
+            "parent": null,
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          },
+          {
+            "name": "writing_table geometry",
+            "type": "EMPTY",
+            "parent": "writing_table",
+            "data_name": null,
+            "selected": false,
+            "visible": true,
+            "hide_viewport": false
+          }
+        ],
+        "children": [
+          {
+            "name": "PORTAL DESTINATION \u2014 isolated offstage",
+            "exclude": false,
+            "hide_viewport": false,
+            "objects": [
+              {
+                "name": "Interior bounce",
+                "type": "LIGHT",
+                "parent": null,
+                "data_name": "Interior bounce",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "PocketBackWall",
+                "type": "MESH",
+                "parent": "pocket_shell geometry",
+                "data_name": "Cube.028",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "PocketCeiling",
+                "type": "MESH",
+                "parent": "pocket_shell geometry",
+                "data_name": "Cube.029",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "PocketEastWall",
+                "type": "MESH",
+                "parent": "pocket_shell geometry",
+                "data_name": "Cube.030",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "PocketSideWall",
+                "type": "MESH",
+                "parent": "pocket_shell geometry",
+                "data_name": "Cube.031",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "Warm room lamp",
+                "type": "LIGHT",
+                "parent": null,
+                "data_name": "Warm room lamp",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "coffee_table_017",
+                "type": "MESH",
+                "parent": "side_table geometry",
+                "data_name": "coffee_table_017",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "floor_002.003",
+                "type": "MESH",
+                "parent": "pocket_shell geometry",
+                "data_name": "floor_002.003",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "food_carton",
+                "type": "EMPTY",
+                "parent": "side_table",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "food_carton geometry",
+                "type": "EMPTY",
+                "parent": "food_carton",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "kefir_002",
+                "type": "MESH",
+                "parent": "food_carton geometry",
+                "data_name": "kefir_002",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "pocket_shell",
+                "type": "EMPTY",
+                "parent": null,
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "pocket_shell geometry",
+                "type": "EMPTY",
+                "parent": "pocket_shell",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "preserving_jar",
+                "type": "EMPTY",
+                "parent": "side_table",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "preserving_jar geometry",
+                "type": "EMPTY",
+                "parent": "preserving_jar",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "prop_034",
+                "type": "MESH",
+                "parent": "preserving_jar geometry",
+                "data_name": "prop_034",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "side_table",
+                "type": "EMPTY",
+                "parent": "sofa",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "side_table geometry",
+                "type": "EMPTY",
+                "parent": "side_table",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "sofa",
+                "type": "EMPTY",
+                "parent": null,
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "sofa geometry",
+                "type": "EMPTY",
+                "parent": "sofa",
+                "data_name": null,
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "sofa_003",
+                "type": "MESH",
+                "parent": "sofa geometry",
+                "data_name": "sofa_003",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "missing_dependencies": {
+    "status": "ok",
+    "missing_files": [],
+    "total_checked": 3
+  },
+  "final_live_state": {
+    "file": "/Users/iorlas/Library/Caches/ru-film-assets/blender/do-vesny/scene-mcp-trial.blend",
+    "frame": 274,
+    "camera": "SHOT warm_hold",
+    "quad_regions": 4,
+    "energy": 160.0,
+    "color": [
+      0.5906188488006592,
+      0.7230551242828369,
+      0.7991027235984802
+    ],
+    "key_object_dimensions_m": {
+      "writing_table": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Anton \u2014 animated SVG cutout": [
+        1.343999981880188,
+        0.0,
+        1.9320000410079956
+      ]
+    }
+  },
+  "final_capture_settle": [
+    {
+      "after_seconds": 5.95,
+      "stddev": [
+        42.56,
+        45.29,
+        33.8,
+        42.27
+      ],
+      "mean_absolute_change": null
+    },
+    {
+      "after_seconds": 12.15,
+      "stddev": [
+        42.56,
+        45.29,
+        33.8,
+        42.27
+      ],
+      "mean_absolute_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "original_sha256": "cbffebdd3f852b6e86c4d3ec7e62115f02e5069f4a1a29fac23fd52b56294265",
+  "original_unchanged": true,
+  "status": "passed"
+}
