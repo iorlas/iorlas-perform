@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
-# dependencies = ["mlx-audio>=0.6.2", "mlx-whisper", "soundfile", "pyloudnorm", "scipy"]
+# dependencies = ["mlx-audio>=0.6.2", "mlx-whisper", "soundfile", "pyloudnorm", "scipy", "voicebox @ git+https://github.com/yoselabs/voicebox@v0.2.0"]
 # ///
 """Render a multi-voice scene: one line per speaker turn, each in its own voice.
 
@@ -88,6 +88,7 @@ import engines
 import heard
 import master
 import profiles
+import remote
 import scenario
 import sfx
 import voices
@@ -112,6 +113,12 @@ COUNTS = dict.fromkeys(("cached", "rendered", "heard"), 0)  # turns from the tak
 RETRIES = [0, 0]  # onset and speech retries this run
 
 
+class RemoteModel:
+    """Stands in for the model when the takes come from a server: only the sample rate is asked of it."""
+
+    sample_rate = 44100
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("src")
@@ -131,6 +138,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--loudness", type=float, default=master.DEFAULT_LUFS, help="episode loudness, LUFS (0: keep as mixed)")
     p.add_argument("--no-intro", action="store_true", help="skip the profile's episodes/00-intro.md")
     p.add_argument("--video", action="store_true", help="also render a video next to the wav (video.py: Node + Remotion); audio output is unchanged")
+    p.add_argument(
+        "--remote",
+        nargs="?",
+        const="",
+        metavar="URL",
+        help="render the raw takes on a voicebox server (URL, or $VOICEBOX; token in $VOICEBOX_TOKEN) instead of loading the model here",
+    )
     p.add_argument("--fresh-intro", action="store_true", help="render the intro again instead of reusing its cached takes")
     return p.parse_args()
 
@@ -184,7 +198,7 @@ def speak_turn(
         index_take(args.takes, path.stem, item, len(cached) / sr)
         return level_hushed(cached, sr, item)
     COUNTS["rendered"] += 1
-    audio = said_right(model, item, ref, args)
+    audio = raw_take(item, args) if args.remote is not None else said_right(model, item, ref, args)
     if args.speed != 1.0 or semitones_of(levels, item.voice):
         audio = atempo(audio, sr, args.speed, semitones_of(levels, item.voice))
     audio = trim(audio, sr)
@@ -200,6 +214,32 @@ def speak_turn(
     sf.write(path, audio, sr)
     index_take(args.takes, path.stem, item, len(audio) / sr)
     return level_hushed(audio, sr, item)
+
+
+def raw_key_of(item: Turn, args: argparse.Namespace) -> str:
+    return remote.raw_key(item.voice, args.ref_hashes[item.voice], item.text, check_speech=args.check_speech, free_seed=args.free_seed)
+
+
+def raw_take(item: Turn, args: argparse.Namespace) -> np.ndarray:
+    """The take the voicebox server rendered for this line (fetched before the render starts)."""
+    return sf.read(args.takes / "raw" / f"{raw_key_of(item, args)}.wav", dtype="float32")[0]
+
+
+def fetch_remote(scenarios: list[Scenario], voice_wavs: dict[str, Path], args: argparse.Namespace, levels: dict[str, dict[str, Any]]) -> None:
+    """One job to the server for every turn that has neither a finished take nor a raw one."""
+    wanted: dict[str, tuple[str, str]] = {}
+    for sc in scenarios:
+        for item in sc.turns:
+            if args.fresh or not (args.takes / f"{take_key(item, args, levels)}.wav").exists():
+                wanted[raw_key_of(item, args)] = (item.voice, item.text)
+    server = remote.client(args.remote or None)
+    log(f"remote: {len(wanted)} lines to check, the server renders those not cached")
+
+    def show(event: dict[str, Any]) -> None:
+        if event["kind"] in {"turn", "onset_retry", "heard", "speech_retry", "attempt_failed"}:
+            log(f"remote {event['kind']}: " + " ".join(f"{k}={v}" for k, v in event.items() if k not in {"t", "kind"})[:140])
+
+    remote.fetch(wanted, voice_wavs, args.takes / "raw", server, check_speech=args.check_speech, free_seed=args.free_seed, on_event=show)
 
 
 _INDEXED: dict[Path, set[str]] = {}
@@ -537,7 +577,9 @@ def main() -> None:
     from mlx_audio.utils import load_audio
 
     t0 = time.time()
-    model = engines.load_engine(args.engine)
+    if args.remote is not None and args.engine != "drama3":
+        sys.exit("[perform] --remote renders with Drama 3 only")
+    model = RemoteModel() if args.remote is not None else engines.load_engine(args.engine)
     # Drama 3 keeps each voice's encoded reference in an LRU of 4: a cast of 5+ voices
     # alternating would re-encode and re-prefill on every miss. Hold the whole cast.
     voices: Any = getattr(model, "_voices", None)
@@ -550,8 +592,13 @@ def main() -> None:
     args.takes.mkdir(parents=True, exist_ok=True)
     refs: dict[str, tuple[Any, str]] = {}
     for v, wav in voice_wavs.items():
+        if args.remote is not None:  # the server holds the references
+            refs[v] = (None, "")
+            continue
         transcript = wav.with_suffix(".txt").read_text().strip()
         refs[v] = (load_audio(str(wav), sample_rate=sr), engines.ref_text(args.engine, transcript))
+    if args.remote is not None:
+        fetch_remote([sc, *([intro_sc] if intro_sc else [])], voice_wavs, args, levels)
     STAGES["load"] = time.time() - t0
     clip_log: dict[str, dict[str, Any]] = {}  # what was applied to each clip, so calibrate.py can measure the raw voice
     if args.clips:
