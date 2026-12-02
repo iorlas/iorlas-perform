@@ -57,6 +57,7 @@ them in `structure.json` for its genre.
   new world in a known language and genre starts from the mode, not from nothing.
 - P6. **Short scenes** (a sketch under about a minute, or one scene of an episode) take the
   route in 7c: card, intents, line check. The beat sheet and joke density below are for episodes.
+  A **talk short** (a vertical short carried by two characters arguing) takes 7d.
 
 ## 1. Premise
 Rules and procedure: `${CLAUDE_SKILL_DIR}/design.md` under this heading.
@@ -86,6 +87,9 @@ Rules and procedure: `${CLAUDE_SKILL_DIR}/writing.md` under this heading.
 Rules and procedure: `${CLAUDE_SKILL_DIR}/writing.md` under this heading.
 
 ## 7c. Short scenes: card, intents, lines
+Rules and procedure: `${CLAUDE_SKILL_DIR}/writing.md` under this heading.
+
+## 7d. Talk shorts: one game, argued in rungs
 Rules and procedure: `${CLAUDE_SKILL_DIR}/writing.md` under this heading.
 
 ## 8. Lint

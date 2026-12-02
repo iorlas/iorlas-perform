@@ -27,7 +27,7 @@ Remotion component built from the word timeline (`@remotion/captions`), rules in
 - a printed hook <= 6 words and <= 1.5 s reading time, or a spoken hook;
 - no greeting words in the first turn (configurable stop-list);
 - a shot change or cue at least every 3 s (a static frame > 3 s is an error; warn at 2.5 s);
-- a re-hook (new shot type, new speaker, or screen state) between 8 and 15 s;
+- a cut on every line (to the speaker, or a two-shot), so the picture changes every 2-3 s;
 - first and last frame comparable for the loop (warn when the last shot's focus differs from the first shot's focus and the last line does not complete the first).
 
 ## 5. Length gate

@@ -119,3 +119,38 @@ line check (8b) → fix (L7) → closer (L6) → show the user. The lint is buil
 warns on a sketch about missing beats, laugh marks and a map; those are expected, and kept with
 `<!-- lint-ok: ... -->` and the reason, or ignored for a scene under a minute. The language's mode adds its own rules
 and checks (`profiles.py modes` lists the modes).
+
+## 7d. Talk shorts: one game, argued in rungs
+
+A vertical short (25-45 s) carried by two characters talking. The recipe that produced dialogue
+the owner liked (series «Ванна», round 3, 2026-12-02), after slot-filled scripts (a chain of
+ideas) and silent physical gags (unreadable in cut-out animation) failed.
+
+- TK1. **The engine is a pair with opposite attitudes to one ridiculous thing.** One treats the
+  insane as routine: calm, flat, short sentences, airtight absurd logic stated as common
+  knowledge, never joking on purpose (his seriousness is the joke). The other is the only sane
+  one: says what the viewer thinks, is right, and loses every round.
+- TK2. **Talk sheet before writing.** The profile gives each of the pair how they talk (pace,
+  sentence length, what they hold sacred, how they dodge) and 4-6 sample lines in register.
+  The writer reads them for the voice and never reuses them. Without the sheet, a writer gets
+  the looks and invents the voice.
+- TK3. **Six versions first.** Six one-line versions (situation + the game of the argument),
+  each scored 1-5 on: the first line hooks with zero context; one game only; how ridiculous the
+  talk gets; escalation; the punch line; producible as talk. Pick one and say why in two lines.
+- TK4. **Rungs.** Every exchange is the same game, bigger: the sane one's objection more
+  desperate, the calm one's answer calmer and worse. 4-7 rungs. A line on a second idea is cut,
+  however funny.
+- TK5. **Short answers.** The calm one answers in 3-8 words (KN7); the punch is the shortest
+  line of the short (PN3) and the last (PN2).
+- TK6. **Zero context.** No lore, no arc guns (R3a), no term a stranger would not know, no
+  guest unless the game needs one. The first line states the situation itself.
+- TK7. **Size.** 60-110 words. Budget at about 2 words per second for slow cloned voices
+  (80 words rendered as 40-48 s), so 110 words is the ceiling for 45 s.
+- TK8. **Producible as talk.** One place; two shot types (both in frame, or the speaker close);
+  at most one physical event, best at the punch. Nobody handles props or walks.
+- TK9. **Script table.** `| # | shot | who | face | line | English |`: every line names the
+  speaker's face (and the listener's in a two-shot) and starts with its delivery tag. A silent
+  beat is a row with its length.
+- TK10. **Cut pass.** Read every line aloud at pace; cut what is not the game, every word the
+  character would not say, every term a stranger would not know; count the words; check the
+  last line is the punch.

@@ -10,7 +10,7 @@ Moved verbatim from SKILL.md. Steps 1 Premise to 6 Scene plan; rule ids (P, R, C
   join at the turn. Five unrelated gags are not a game.
 - R3. Each episode stands alone: a listener who missed the others follows it. Nothing outside
   this file (earlier episodes, the series intro) counts as setup.
-- R3a. **Three cycles.** An episode is a complete cycle; it also takes one step of the
+- R3a. **Three cycles** (episodes only; a short plants and fires no guns, see 7d). An episode is a complete cycle; it also takes one step of the
   season's cycle, and the season one step of the series' (`arcs.md`). Each episode plants at
   most two season guns (`<!-- arc: KEY -->`), each a joke or a fact that works in this episode
   on its own, so a new listener misses nothing, and fires at most two open ones. A fired gun

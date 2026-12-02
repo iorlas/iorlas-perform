@@ -21,16 +21,16 @@ Strongest asset for a voice comedy: open on the funniest or most absurd *sentenc
 ## Audio at the start
 Audio at t=0, no pre-roll silence (trim the first 100-200 ms), sound slightly before picture, one distinct SFX is fine (a paper rip), no music bed under the first line, start mid-breath, no greeting, the speaker's name never first.
 
-## Beat sheet (<60 s, target 40-50 s)
+## Beat sheet (one game, 25-50 s)
 ```
-0.0-1.5   HOOK      strongest line / odd image / question. no context
-1.5-6     SETUP     who, where, what is wrong. one fast exchange (1 premise, 2 characters max)
-6-15      ESCALATE  2-3 rapid beats, each worse; re-hook at ~8-15 s (new info, new voice, visual change)
-15-35     TURN      the complication; the "rule" gets broken
-35-45     TWIST     the hook's answer, or the hook re-contextualised
-45-50     TAG       a 2-4 s button / second joke that also bridges the loop
+0-2 s    HOOK     the first line states the ridiculous situation itself; zero context, no greeting
+2-45 s   LADDER   the same game, 4-7 rungs; each rung is one exchange, bigger than the last
+end      PUNCH    the biggest, shortest version of the same game; nothing after it
 ```
-A new visual or audio beat every 2-3 s (a static frame > 3 s is a defect); twist in the last 20 % but not in the last second (leave room for the laugh); loop ending: last line or frame matches the opening frame or ends mid-sentence the first line completes.
+A **beat is a new line or a new picture on the same game, never a new idea.** The re-hook at 8-15 s is the next rung, not new information. The picture changes every 2-3 s by cutting on each line (a static frame > 3 s is a defect). End on the punch: no tag, no stinger, no teaser; a loop only when the punch itself bridges to the first line.
+A dialogue short follows the talk-short recipe in the scenario skill (`writing.md`, 7d).
+
+Why (2026-12-02): the old slot sheet (HOOK, SETUP, ESCALATE, TURN, TWIST, TAG), plus a world's arc schedule, made two writers (GPT and Claude) fill every slot with a new idea: 6-11 ideas in 45 s, an arc stinger after the punch, and nine popular reference shorts doing the opposite (one game, end on the punch). Writers briefed with one game and no slots wrote the dialogue the owner liked.
 
 ## The 15-line hook checklist
 1. First frame is a character in motion, not a title card, logo or empty paper.
@@ -39,9 +39,9 @@ A new visual or audio beat every 2-3 s (a static frame > 3 s is a defect); twist
 4. Readable in <= 1.5 s with sound off (image + <= 6 words).
 5. First frame matches what the video delivers (no fake-out).
 6. One premise, <= 2 characters, clear by 6 s.
-7. New beat every 2-3 s; one re-hook at 8-15 s.
-8. Twist in the last 20 %, then a 2-4 s tag; nothing after the laugh except the loop bridge.
-9. Last frame/line links to the first; play twice and check the seam.
+7. Every line is a rung of the same game; a line on a second idea is cut. A cut on every line keeps the picture moving.
+8. The punch is the last line; no tag, no stinger, no arc tease after it.
+9. Loop only if the punch bridges to the first line; never at the cost of 8.
 10. Burned-in subtitles: 2-4 words, speaker colours, punch word highlighted, 55-70 % height.
 11. Nothing important in the top 12 %, bottom 30 %, right 15 %.
 12. No spoken CTA; comment bait only as a real question in on-screen text.

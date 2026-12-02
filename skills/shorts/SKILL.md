@@ -21,6 +21,7 @@ Facts and numbers carry tags: **FACT** primary source, **3P** third-party/unveri
 3. **Hook line:** the funniest standalone sentence, or an open question; readable in <= 1.5 s silent (image + <= 6 words).
 4. **Muted viewing:** plan for 30-50 % muted (JUDGE): burned-in subtitles are mandatory.
 5. **Intro:** none. A <= 0.5 s sting on the punchline or last frame; a 1 s corner mark; the series name in the title and a corner number.
-6. **Ending:** twist in the last 20 %, a 2-4 s tag, a loop bridge; play the file twice and listen for the seam.
+6. **Ending:** the punch line is the last thing heard; no tag, no stinger. A loop only when the punch itself bridges to the first line.
+6a. **One game.** A dialogue short is one ridiculous situation argued in rising rungs (scenario skill, 7d); a beat is a new line on that game, never a new idea.
 7. **Originality:** every episode passes the distinctness gate (`${CLAUDE_SKILL_DIR}/../world-bootstrap/distinctness.md`) before script approval and before delivery.
 8. **Honesty:** the first frame matches what the video delivers; each episode has an original script, voices and scenes (policy).
