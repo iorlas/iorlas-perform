@@ -18,6 +18,9 @@ The cache key includes the format name, size and fps. Loudness target is a forma
 - Set tiers A/B/C get a `portrait` check: the crop must not cut a set into nonsense; sets with a strong horizontal composition need a tall variant (flagged in the census).
 - Inserts (screens, cards) are drawn full-width in the portrait frame; text >= 34 px; never in the safe-zone margins.
 
+### 2a. Letterbox alternative
+A `shorts-letterbox-1080x1920` profile renders the landscape camera unchanged into a 1080x608 band centred in the 1920 frame, with the top title and bottom caption bars of `packaging.md` (Letterbox). No crop window, no tall set variants. Default for talk shorts.
+
 ## 3. Subtitles component
 Remotion component built from the word timeline (`@remotion/captions`), rules in `packaging.md`; speaker colours from the world layout; a lint fails if any element enters the subtitle band while a caption is on.
 

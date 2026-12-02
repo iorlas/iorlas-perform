@@ -144,8 +144,11 @@ ideas) and silent physical gags (unreadable in cut-out animation) failed.
   line of the short (PN3) and the last (PN2).
 - TK6. **Zero context.** No lore, no arc guns (R3a), no term a stranger would not know, no
   guest unless the game needs one. The first line states the situation itself.
-- TK7. **Size.** 60-110 words. Budget at about 2 words per second for slow cloned voices
-  (80 words rendered as 40-48 s), so 110 words is the ceiling for 45 s.
+- TK7. **Size.** 30-60 words, 4-8 lines, 15-35 s. Budget at about 2 words per second for slow
+  cloned voices. Why (2026-12-02): the four hit talk shorts of one channel sampled (Miss Chiff,
+  0.3-1.9M views, 5-30x that channel's typical short) used 8-69 words, 39 on average; a test talk short
+  of 80 words ran 49 s and was cut to 39 words / 23 s keeping the game whole. One channel, not
+  cross-checked: retest when more evidence comes in. Over 60 words, cut rungs, never the punch.
 - TK8. **Producible as talk.** One place; two shot types (both in frame, or the speaker close);
   at most one physical event, best at the punch. Nobody handles props or walks.
 - TK9. **Script table.** `| # | shot | who | face | line | English |`: every line names the

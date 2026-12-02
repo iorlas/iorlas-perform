@@ -9,6 +9,14 @@
 - YouTube's auto-captions are not designed and sit in the UI zone: do not rely on them.
 - Build with `@remotion/captions` `createTikTokStyleCaptions` from the word timeline: one `Sequence` per page, highlight the current token.
 
+## Letterbox layout (talk shorts)
+Evidence (2026-12-02): every Short sampled from the Miss Chiff channel (8, one channel, not cross-checked) uses it, its 1.9M and 1.4M hits included.
+- **Picture:** 16:9, full width, centred vertically: it covers 31.6 % of the height (34-66 %). Frame two-shots and close-ups for 16:9; no portrait crop.
+- **Top bar:** one fixed title for the whole Short, <= 6 words plus at most one emoji, naming the joke as a viewer's comment ("She never stood a chance 😂"), never the plot. White, regular weight, about 3 % of height, sitting just above the picture.
+- **Bottom bar:** the captions, starting just below the picture: bold caps, the whole line shown with words not yet spoken dimmed, the current word in the speaker's colour and slightly larger; a small translation line under it if the world has one. This replaces the 55-70 % subtitle band; the bar sits above the bottom 30 % UI zone.
+- **Bars are black** and hold nothing else (no logo, no second text).
+- Built once in the world's engine as a format option (captions timed from the word timeline, or spread over the clip by character count when there is none).
+
 ## Safe zones (1080x1920; no official pixel spec, JUDGE: use the stricter)
 ```
  top 12 %      status bar / search          nothing important
