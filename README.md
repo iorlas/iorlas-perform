@@ -74,7 +74,7 @@ python3 scripts/record_refs.py
 | `engines.py` | engine list (`--engine drama3\|s2`), first-use download log |
 | `design_voice.py` | voice from a text description |
 | `record_refs.py` | guided recording of your own voice, space to start/stop |
-| `scripts/remote.py` | `scene.py --remote URL`: the raw takes are rendered by a [voicebox](https://github.com/yoselabs/voicebox) server (token in `$VOICEBOX_TOKEN`), the mix stays local |
+| `scripts/remote.py` | `scene.py --remote URL`: the raw takes are rendered by a [voicebox](https://github.com/yoselabs/voicebox) server, the mix stays local |
 
 Voices are `<name>.wav` + `<name>.txt` (transcript), looked up in the scenario's profile
 `voices/`, then `$PERFORM_VOICES` (else `./voices`), then the bundled `narrator`, `vadik`, `rajesh`, `praporshchik`, `girl`, `starik`

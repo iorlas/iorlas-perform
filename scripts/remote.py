@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Any, Callable
 if TYPE_CHECKING:
     from voicebox.client import Client
 
-URL_ENV, TOKEN_ENV = "VOICEBOX", "VOICEBOX_TOKEN"
+URL_ENV = "VOICEBOX"
 VERSION = "1"  # bump when the server's takes change meaning
 
 
@@ -23,11 +23,10 @@ def client(url: str | None) -> Client:
     from voicebox.client import Client  # noqa: PLC0415  # only a --remote render needs it
 
     url = url or os.environ.get(URL_ENV)
-    token = os.environ.get(TOKEN_ENV)
-    if not url or not token:
-        msg = f"--remote needs a server: pass its URL (or set {URL_ENV}) and set {TOKEN_ENV}"
+    if not url:
+        msg = f"--remote needs a server: pass its URL or set {URL_ENV}"
         raise SystemExit(msg)
-    return Client(url, token)
+    return Client(url)
 
 
 def raw_key(voice: str, ref_hash: str, text: str, *, check_speech: bool, free_seed: bool) -> str:

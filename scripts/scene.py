@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
-# dependencies = ["mlx-audio>=0.6.2", "mlx-whisper", "soundfile", "pyloudnorm", "scipy", "voicebox @ git+https://github.com/yoselabs/voicebox@v0.2.0"]
+# dependencies = ["mlx-audio>=0.6.2", "mlx-whisper", "soundfile", "pyloudnorm", "scipy", "voicebox @ git+https://github.com/yoselabs/voicebox@v0.6.0"]
 # ///
 """Render a multi-voice scene: one line per speaker turn, each in its own voice.
 
@@ -143,7 +143,7 @@ def parse_args() -> argparse.Namespace:
         nargs="?",
         const="",
         metavar="URL",
-        help="render the raw takes on a voicebox server (URL, or $VOICEBOX; token in $VOICEBOX_TOKEN) instead of loading the model here",
+        help="render the raw takes on a voicebox server (URL, or $VOICEBOX) instead of loading the model here",
     )
     p.add_argument("--fresh-intro", action="store_true", help="render the intro again instead of reusing its cached takes")
     return p.parse_args()
